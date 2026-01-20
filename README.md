@@ -56,7 +56,7 @@ A smart Flutter application for the Brazilian Lotofácil lottery. Features a loc
 1. Clone the repository:
 ```bash
 git clone <repository-url>
-cd LotoFacilRepo
+cd LotoFacil
 ```
 
 2. Install dependencies:
