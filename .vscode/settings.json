@@ -1,0 +1,9 @@
+{
+  "dart.flutterSdkPath": null,
+  "dart.flutterHotReloadOnSave": "always",
+  "dart.flutterHotRestartOnSave": false,
+  "dart.previewFlutterUiGuides": true,
+  "dart.previewFlutterUiGuidesCustomTracking": true,
+  "dart.showMainCodeLens": true,
+  "dart.showTestCodeLens": true
+}

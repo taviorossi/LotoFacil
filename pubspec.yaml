@@ -1,0 +1,56 @@
+name: lotofacil
+description: LotoGenius - Aplicativo inteligente para gerar jogos da Lotofácil baseado em estatísticas avançadas
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  provider: ^6.0.0
+  shared_preferences: ^2.2.0
+  share_plus: ^7.0.0
+  intl: ^0.20.2
+  cupertino_icons: ^1.0.2
+  http: ^1.1.0
+  path_provider: ^2.1.0
+  pdf: ^3.10.0
+  qr_flutter: ^4.1.0
+  image: ^4.1.0
+  connectivity_plus: ^5.0.0
+  flutter_local_notifications: ^17.0.0
+  timezone: ^0.9.4
+  package_info_plus: ^9.0.0
+  fl_chart: ^0.66.0
+  file_picker: ^8.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^2.0.0
+  flutter_launcher_icons: ^0.13.1
+
+flutter:
+  uses-material-design: true
+  generate: true
+  
+  assets:
+    - assets/icon/
+
+flutter_intl:
+  enabled: true
+  class_name: AppLocalizations
+  main_locale: pt
+  arb_dir: lib/l10n
+  output_dir: lib/generated
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/icon/icon.png"
+  adaptive_icon_background: "#00A859"
+  adaptive_icon_foreground: "assets/icon/icon.png"
