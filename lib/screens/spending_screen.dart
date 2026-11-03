@@ -19,32 +19,11 @@ class SpendingScreen extends StatelessWidget {
 
   Future<void> _editLimit(BuildContext context, double? current) async {
     HapticService.lightImpact();
-    final l10n = AppLocalizations.of(context);
     final spending = context.read<SpendingProvider>();
-    final controller = TextEditingController(text: current == null ? '' : current.toStringAsFixed(0));
     final value = await showDialog<double?>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(l10n.spendingLimitTitle),
-        content: TextField(
-          controller: controller,
-          autofocus: true,
-          keyboardType: TextInputType.number,
-          inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-          decoration: InputDecoration(prefixText: 'R\$ ', hintText: l10n.spendingLimitHint),
-        ),
-        actions: [
-          if (current != null)
-            TextButton(onPressed: () => Navigator.of(ctx).pop(0.0), child: Text(l10n.spendingLimitRemove)),
-          TextButton(onPressed: () => Navigator.of(ctx).pop(), child: Text(l10n.cancel)),
-          FilledButton(
-            onPressed: () => Navigator.of(ctx).pop(double.tryParse(controller.text) ?? 0),
-            child: Text(l10n.save),
-          ),
-        ],
-      ),
+      builder: (_) => _LimitDialog(current: current),
     );
-    controller.dispose();
     if (value != null) await spending.setMonthlyLimit(value);
   }
 
@@ -175,6 +154,53 @@ class _MonthRow extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Monthly limit editor. Owns its controller so it is disposed only when the
+/// dialog leaves the tree: disposing it right after showDialog returns broke
+/// the closing animation, which still rebuilds the field.
+class _LimitDialog extends StatefulWidget {
+  final double? current;
+  const _LimitDialog({required this.current});
+
+  @override
+  State<_LimitDialog> createState() => _LimitDialogState();
+}
+
+class _LimitDialogState extends State<_LimitDialog> {
+  late final TextEditingController _controller = TextEditingController(
+    text: widget.current == null ? '' : widget.current!.toStringAsFixed(0),
+  );
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return AlertDialog(
+      title: Text(l10n.spendingLimitTitle),
+      content: TextField(
+        controller: _controller,
+        autofocus: true,
+        keyboardType: TextInputType.number,
+        inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+        decoration: InputDecoration(prefixText: 'R\$ ', hintText: l10n.spendingLimitHint),
+      ),
+      actions: [
+        if (widget.current != null)
+          TextButton(onPressed: () => Navigator.of(context).pop(0.0), child: Text(l10n.spendingLimitRemove)),
+        TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(l10n.cancel)),
+        FilledButton(
+          onPressed: () => Navigator.of(context).pop(double.tryParse(_controller.text) ?? 0),
+          child: Text(l10n.save),
+        ),
+      ],
     );
   }
 }
