@@ -7,8 +7,6 @@ import 'gap_analyzer.dart';
 import 'position_analyzer.dart';
 import 'pattern_analyzer.dart';
 import 'trend_analyzer.dart';
-import 'correlation_analyzer.dart';
-import 'pattern_predictor.dart';
 import 'statistics_cache_service.dart';
 import 'notification_service.dart';
 
@@ -58,8 +56,6 @@ class StatisticsService {
   final PositionAnalyzer _positionAnalyzer = PositionAnalyzer();
   final PatternAnalyzer _patternAnalyzer = PatternAnalyzer();
   final TrendAnalyzer _trendAnalyzer = TrendAnalyzer();
-  final CorrelationAnalyzer _correlationAnalyzer = CorrelationAnalyzer();
-  final PatternPredictor _patternPredictor = PatternPredictor();
   final StatisticsCacheService _cacheService = StatisticsCacheService();
 
   StatisticsService({LotteryApiService? apiService})
@@ -303,10 +299,4 @@ class StatisticsService {
 
   /// Retorna o analisador de tendências
   TrendAnalyzer get trendAnalyzer => _trendAnalyzer;
-
-  /// Retorna o analisador de correlação
-  CorrelationAnalyzer get correlationAnalyzer => _correlationAnalyzer;
-
-  /// Retorna o preditor de padrões
-  PatternPredictor get patternPredictor => _patternPredictor;
 }

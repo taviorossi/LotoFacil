@@ -14,10 +14,8 @@ import '../../services/haptic_service.dart';
 import '../../theme/design_tokens.dart';
 import '../../widgets/design/loto_widgets.dart';
 import '../contest_selector_screen.dart';
-import '../correlation_analysis_screen.dart';
 import '../export_import_screen.dart';
 import '../ticket_import_screen.dart';
-import '../pattern_predictions_screen.dart';
 import '../settings_screen.dart';
 import '../strategy_comparison_screen.dart';
 
@@ -181,18 +179,6 @@ class MoreTab extends StatelessWidget {
                   label: l.strategyComparison,
                   trailing: const _ChevronTrail(),
                   onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const StrategyComparisonScreen())),
-                ),
-                _SettingsRow(
-                  icon: Icons.scatter_plot,
-                  label: l.correlationAnalysis,
-                  trailing: const _ChevronTrail(),
-                  onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CorrelationAnalysisScreen())),
-                ),
-                _SettingsRow(
-                  icon: Icons.gps_fixed,
-                  label: l.morePatternPredictions,
-                  trailing: const _ChevronTrail(),
-                  onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const PatternPredictionsScreen())),
                 ),
               ],
             ),

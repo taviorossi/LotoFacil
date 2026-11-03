@@ -910,12 +910,6 @@ abstract class AppLocalizations {
   /// **'Análise de performance por estratégia'**
   String get strategyComparisonDescription;
 
-  /// Título de análise de correlação
-  ///
-  /// In pt, this message translates to:
-  /// **'Análise de Correlação'**
-  String get correlationAnalysis;
-
   /// Descrição de análise de correlação
   ///
   /// In pt, this message translates to:
@@ -1270,12 +1264,6 @@ abstract class AppLocalizations {
   /// **'Análises'**
   String get moreAnalysisSection;
 
-  /// No description provided for @morePatternPredictions.
-  ///
-  /// In pt, this message translates to:
-  /// **'Previsões de padrões'**
-  String get morePatternPredictions;
-
   /// No description provided for @moreDataSection.
   ///
   /// In pt, this message translates to:
@@ -1420,18 +1408,6 @@ abstract class AppLocalizations {
   /// **'Limpar todos os filtros'**
   String get clearAllFilters;
 
-  /// correlationAnalysisTitle
-  ///
-  /// In pt, this message translates to:
-  /// **'Análise de Correlação'**
-  String get correlationAnalysisTitle;
-
-  /// patternPredictionsTitle
-  ///
-  /// In pt, this message translates to:
-  /// **'Predições de Padrões'**
-  String get patternPredictionsTitle;
-
   /// exportImportTitle
   ///
   /// In pt, this message translates to:
@@ -1455,132 +1431,6 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Nenhum dado disponível'**
   String get noDataAvailable;
-
-  /// selectNumber
-  ///
-  /// In pt, this message translates to:
-  /// **'Selecione um número'**
-  String get selectNumber;
-
-  /// pairs
-  ///
-  /// In pt, this message translates to:
-  /// **'Pares'**
-  String get pairs;
-
-  /// triplets
-  ///
-  /// In pt, this message translates to:
-  /// **'Triplas'**
-  String get triplets;
-
-  /// correlationNoSignificant
-  ///
-  /// In pt, this message translates to:
-  /// **'Nenhuma correlação significativa encontrada'**
-  String get correlationNoSignificant;
-
-  /// correlationSignificantTitle
-  ///
-  /// In pt, this message translates to:
-  /// **'Correlações Significativas'**
-  String get correlationSignificantTitle;
-
-  /// correlationCorrelatedNumbers
-  ///
-  /// In pt, this message translates to:
-  /// **'Números Correlacionados'**
-  String get correlationCorrelatedNumbers;
-
-  /// correlationNoTriplets
-  ///
-  /// In pt, this message translates to:
-  /// **'Nenhuma tripla correlacionada encontrada'**
-  String get correlationNoTriplets;
-
-  /// correlationTopTriplets
-  ///
-  /// In pt, this message translates to:
-  /// **'Top Triplas Correlacionadas'**
-  String get correlationTopTriplets;
-
-  /// correlationLabel
-  ///
-  /// In pt, this message translates to:
-  /// **'Correlação'**
-  String get correlationLabel;
-
-  /// expectedLabel
-  ///
-  /// In pt, this message translates to:
-  /// **'Esperado'**
-  String get expectedLabel;
-
-  /// correlationAppearTogether
-  ///
-  /// In pt, this message translates to:
-  /// **'Estes números tendem a aparecer juntos'**
-  String get correlationAppearTogether;
-
-  /// correlationRarelyTogether
-  ///
-  /// In pt, this message translates to:
-  /// **'Estes números raramente aparecem juntos'**
-  String get correlationRarelyTogether;
-
-  /// patternsInsufficientData
-  ///
-  /// In pt, this message translates to:
-  /// **'Dados insuficientes'**
-  String get patternsInsufficientData;
-
-  /// patternsInsufficientDataSubtitle
-  ///
-  /// In pt, this message translates to:
-  /// **'São necessários pelo menos 10 resultados\nhistóricos para gerar predições'**
-  String get patternsInsufficientDataSubtitle;
-
-  /// patternsNoPredictions
-  ///
-  /// In pt, this message translates to:
-  /// **'Nenhuma predição disponível'**
-  String get patternsNoPredictions;
-
-  /// patternsDescriptionShort
-  ///
-  /// In pt, this message translates to:
-  /// **'Padrões previstos para o próximo sorteio baseados em análise histórica e tendências'**
-  String get patternsDescriptionShort;
-
-  /// patternTypeSequence
-  ///
-  /// In pt, this message translates to:
-  /// **'Sequência'**
-  String get patternTypeSequence;
-
-  /// patternTypeCluster
-  ///
-  /// In pt, this message translates to:
-  /// **'Cluster'**
-  String get patternTypeCluster;
-
-  /// patternTypePair
-  ///
-  /// In pt, this message translates to:
-  /// **'Par'**
-  String get patternTypePair;
-
-  /// confidence2
-  ///
-  /// In pt, this message translates to:
-  /// **'Confiança'**
-  String get confidence2;
-
-  /// typeLabel
-  ///
-  /// In pt, this message translates to:
-  /// **'Tipo'**
-  String get typeLabel;
 
   /// strategyNoData
   ///
@@ -2782,83 +2632,11 @@ abstract class AppLocalizations {
   /// **'SUA SORTE, CALCULADA'**
   String get splashTagline;
 
-  /// patternsTopN
-  ///
-  /// In pt, this message translates to:
-  /// **'Top {count} Predições'**
-  String patternsTopN(int count);
-
-  /// patternsPredictedNumbers
-  ///
-  /// In pt, this message translates to:
-  /// **'Números Previstos'**
-  String get patternsPredictedNumbers;
-
-  /// patternsReason
-  ///
-  /// In pt, this message translates to:
-  /// **'Razão'**
-  String get patternsReason;
-
-  /// patternReasonSequence
-  ///
-  /// In pt, this message translates to:
-  /// **'Sequência frequente ({count}x) com números em alta'**
-  String patternReasonSequence(int count);
-
-  /// patternReasonCluster
-  ///
-  /// In pt, this message translates to:
-  /// **'Cluster frequente ({count}x) com números em alta'**
-  String patternReasonCluster(int count);
-
-  /// patternReasonPair
-  ///
-  /// In pt, this message translates to:
-  /// **'Par frequente ({count}x) com números em alta'**
-  String patternReasonPair(int count);
-
-  /// corrLoadStatsHint
-  ///
-  /// In pt, this message translates to:
-  /// **'Carregue estatísticas para ver\nanálises de correlação'**
-  String get corrLoadStatsHint;
-
-  /// corrAntiCorrelated
-  ///
-  /// In pt, this message translates to:
-  /// **'Números Anti-Correlacionados'**
-  String get corrAntiCorrelated;
-
-  /// corrNoneForNumber
-  ///
-  /// In pt, this message translates to:
-  /// **'Nenhuma correlação significativa encontrada\npara o número {number}'**
-  String corrNoneForNumber(int number);
-
-  /// corrCorrelationValue
-  ///
-  /// In pt, this message translates to:
-  /// **'Correlação: {value}%'**
-  String corrCorrelationValue(String value);
-
-  /// corrCoOccurrencesValue
-  ///
-  /// In pt, this message translates to:
-  /// **'Co-ocorrências: {count}x'**
-  String corrCoOccurrencesValue(int count);
-
   /// corrCorrelationLower
   ///
   /// In pt, this message translates to:
   /// **'correlação'**
   String get corrCorrelationLower;
-
-  /// corrCoOccurrences
-  ///
-  /// In pt, this message translates to:
-  /// **'Co-ocorrências'**
-  String get corrCoOccurrences;
 
   /// scWinsPercent
   ///

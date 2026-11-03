@@ -190,7 +190,6 @@
   "chooseContestToCheck": "Choose contest to check games",
   "strategyComparison": "Strategy Comparison",
   "strategyComparisonDescription": "Performance analysis by strategy",
-  "correlationAnalysis": "Correlation Analysis",
   "correlationAnalysisDescription": "Correlations between numbers",
   "patternPredictions": "Pattern Predictions",
   "patternPredictionsDescription": "Predicted patterns for next draws",
@@ -346,7 +345,6 @@
   },
   "moreSmartBalance": "Automatic balance",
   "moreAnalysisSection": "Analytics",
-  "morePatternPredictions": "Pattern predictions",
   "moreDataSection": "Data",
   "moreExportImport": "Export / Import games",
   "moreSelectContest": "Select contest",
@@ -423,14 +421,6 @@
   "@clearAllFilters": {
     "description": "clearAllFilters"
   },
-  "correlationAnalysisTitle": "Correlation Analysis",
-  "@correlationAnalysisTitle": {
-    "description": "correlationAnalysisTitle"
-  },
-  "patternPredictionsTitle": "Pattern Predictions",
-  "@patternPredictionsTitle": {
-    "description": "patternPredictionsTitle"
-  },
   "exportImportTitle": "Export/Import Games",
   "@exportImportTitle": {
     "description": "exportImportTitle"
@@ -446,90 +436,6 @@
   "noDataAvailable": "No data available",
   "@noDataAvailable": {
     "description": "noDataAvailable"
-  },
-  "selectNumber": "Select a number",
-  "@selectNumber": {
-    "description": "selectNumber"
-  },
-  "pairs": "Pairs",
-  "@pairs": {
-    "description": "pairs"
-  },
-  "triplets": "Triplets",
-  "@triplets": {
-    "description": "triplets"
-  },
-  "correlationNoSignificant": "No significant correlations found",
-  "@correlationNoSignificant": {
-    "description": "correlationNoSignificant"
-  },
-  "correlationSignificantTitle": "Significant Correlations",
-  "@correlationSignificantTitle": {
-    "description": "correlationSignificantTitle"
-  },
-  "correlationCorrelatedNumbers": "Correlated Numbers",
-  "@correlationCorrelatedNumbers": {
-    "description": "correlationCorrelatedNumbers"
-  },
-  "correlationNoTriplets": "No correlated triplets found",
-  "@correlationNoTriplets": {
-    "description": "correlationNoTriplets"
-  },
-  "correlationTopTriplets": "Top Correlated Triplets",
-  "@correlationTopTriplets": {
-    "description": "correlationTopTriplets"
-  },
-  "correlationLabel": "Correlation",
-  "@correlationLabel": {
-    "description": "correlationLabel"
-  },
-  "expectedLabel": "Expected",
-  "@expectedLabel": {
-    "description": "expectedLabel"
-  },
-  "correlationAppearTogether": "These numbers tend to appear together",
-  "@correlationAppearTogether": {
-    "description": "correlationAppearTogether"
-  },
-  "correlationRarelyTogether": "These numbers rarely appear together",
-  "@correlationRarelyTogether": {
-    "description": "correlationRarelyTogether"
-  },
-  "patternsInsufficientData": "Insufficient data",
-  "@patternsInsufficientData": {
-    "description": "patternsInsufficientData"
-  },
-  "patternsInsufficientDataSubtitle": "At least 10 historical results are needed to generate predictions",
-  "@patternsInsufficientDataSubtitle": {
-    "description": "patternsInsufficientDataSubtitle"
-  },
-  "patternsNoPredictions": "No predictions available",
-  "@patternsNoPredictions": {
-    "description": "patternsNoPredictions"
-  },
-  "patternsDescriptionShort": "Patterns predicted for the next draw based on historical analysis and trends",
-  "@patternsDescriptionShort": {
-    "description": "patternsDescriptionShort"
-  },
-  "patternTypeSequence": "Sequence",
-  "@patternTypeSequence": {
-    "description": "patternTypeSequence"
-  },
-  "patternTypeCluster": "Cluster",
-  "@patternTypeCluster": {
-    "description": "patternTypeCluster"
-  },
-  "patternTypePair": "Pair",
-  "@patternTypePair": {
-    "description": "patternTypePair"
-  },
-  "confidence2": "Confidence",
-  "@confidence2": {
-    "description": "confidence2"
-  },
-  "typeLabel": "Type",
-  "@typeLabel": {
-    "description": "typeLabel"
   },
   "strategyNoData": "No data available",
   "@strategyNoData": {
@@ -1017,19 +923,7 @@
   "cmpPtsUnit": "pts",
   "cmpNoPrize": "No prize",
   "splashTagline": "YOUR LUCK, CALCULATED",
-  "patternsTopN": "Top {count} Predictions",
-  "patternsPredictedNumbers": "Predicted Numbers",
-  "patternsReason": "Reason",
-  "patternReasonSequence": "Frequent sequence ({count}x) with rising numbers",
-  "patternReasonCluster": "Frequent cluster ({count}x) with rising numbers",
-  "patternReasonPair": "Frequent pair ({count}x) with rising numbers",
-  "corrLoadStatsHint": "Load statistics to see\ncorrelation analyses",
-  "corrAntiCorrelated": "Anti-Correlated Numbers",
-  "corrNoneForNumber": "No significant correlation found\nfor number {number}",
-  "corrCorrelationValue": "Correlation: {value}%",
-  "corrCoOccurrencesValue": "Co-occurrences: {count}x",
   "corrCorrelationLower": "correlation",
-  "corrCoOccurrences": "Co-occurrences",
   "scWinsPercent": "{rate}% wins",
   "ptsValue": "{value} pts",
   "scWinningGamesCount": "{count} winning games (11+ points)",

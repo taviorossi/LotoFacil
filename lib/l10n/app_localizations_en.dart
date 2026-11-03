@@ -448,9 +448,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Performance analysis by strategy';
 
   @override
-  String get correlationAnalysis => 'Correlation Analysis';
-
-  @override
   String get correlationAnalysisDescription => 'Correlations between numbers';
 
   @override
@@ -637,9 +634,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get moreAnalysisSection => 'Analytics';
 
   @override
-  String get morePatternPredictions => 'Pattern predictions';
-
-  @override
   String get moreDataSection => 'Data';
 
   @override
@@ -719,12 +713,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clearAllFilters => 'Clear all filters';
 
   @override
-  String get correlationAnalysisTitle => 'Correlation Analysis';
-
-  @override
-  String get patternPredictionsTitle => 'Pattern Predictions';
-
-  @override
   String get exportImportTitle => 'Export/Import Games';
 
   @override
@@ -735,73 +723,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noDataAvailable => 'No data available';
-
-  @override
-  String get selectNumber => 'Select a number';
-
-  @override
-  String get pairs => 'Pairs';
-
-  @override
-  String get triplets => 'Triplets';
-
-  @override
-  String get correlationNoSignificant => 'No significant correlations found';
-
-  @override
-  String get correlationSignificantTitle => 'Significant Correlations';
-
-  @override
-  String get correlationCorrelatedNumbers => 'Correlated Numbers';
-
-  @override
-  String get correlationNoTriplets => 'No correlated triplets found';
-
-  @override
-  String get correlationTopTriplets => 'Top Correlated Triplets';
-
-  @override
-  String get correlationLabel => 'Correlation';
-
-  @override
-  String get expectedLabel => 'Expected';
-
-  @override
-  String get correlationAppearTogether =>
-      'These numbers tend to appear together';
-
-  @override
-  String get correlationRarelyTogether =>
-      'These numbers rarely appear together';
-
-  @override
-  String get patternsInsufficientData => 'Insufficient data';
-
-  @override
-  String get patternsInsufficientDataSubtitle =>
-      'At least 10 historical results are needed to generate predictions';
-
-  @override
-  String get patternsNoPredictions => 'No predictions available';
-
-  @override
-  String get patternsDescriptionShort =>
-      'Patterns predicted for the next draw based on historical analysis and trends';
-
-  @override
-  String get patternTypeSequence => 'Sequence';
-
-  @override
-  String get patternTypeCluster => 'Cluster';
-
-  @override
-  String get patternTypePair => 'Pair';
-
-  @override
-  String get confidence2 => 'Confidence';
-
-  @override
-  String get typeLabel => 'Type';
 
   @override
   String get strategyNoData => 'No data available';
@@ -1501,58 +1422,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get splashTagline => 'YOUR LUCK, CALCULATED';
 
   @override
-  String patternsTopN(int count) {
-    return 'Top $count Predictions';
-  }
-
-  @override
-  String get patternsPredictedNumbers => 'Predicted Numbers';
-
-  @override
-  String get patternsReason => 'Reason';
-
-  @override
-  String patternReasonSequence(int count) {
-    return 'Frequent sequence (${count}x) with rising numbers';
-  }
-
-  @override
-  String patternReasonCluster(int count) {
-    return 'Frequent cluster (${count}x) with rising numbers';
-  }
-
-  @override
-  String patternReasonPair(int count) {
-    return 'Frequent pair (${count}x) with rising numbers';
-  }
-
-  @override
-  String get corrLoadStatsHint =>
-      'Load statistics to see\ncorrelation analyses';
-
-  @override
-  String get corrAntiCorrelated => 'Anti-Correlated Numbers';
-
-  @override
-  String corrNoneForNumber(int number) {
-    return 'No significant correlation found\nfor number $number';
-  }
-
-  @override
-  String corrCorrelationValue(String value) {
-    return 'Correlation: $value%';
-  }
-
-  @override
-  String corrCoOccurrencesValue(int count) {
-    return 'Co-occurrences: ${count}x';
-  }
-
-  @override
   String get corrCorrelationLower => 'correlation';
-
-  @override
-  String get corrCoOccurrences => 'Co-occurrences';
 
   @override
   String scWinsPercent(String rate) {

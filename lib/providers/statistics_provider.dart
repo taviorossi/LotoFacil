@@ -4,8 +4,6 @@ import '../models/number_statistics.dart';
 import '../services/statistics_service.dart';
 import '../services/pattern_analyzer.dart';
 import '../services/trend_analyzer.dart';
-import '../services/correlation_analyzer.dart';
-import '../services/pattern_predictor.dart';
 
 class StatisticsProvider with ChangeNotifier {
   final StatisticsService _service;
@@ -77,10 +75,4 @@ class StatisticsProvider with ChangeNotifier {
 
   /// Retorna o analisador de tendências
   TrendAnalyzer get trendAnalyzer => _service.trendAnalyzer;
-
-  /// Retorna o analisador de correlação
-  CorrelationAnalyzer get correlationAnalyzer => _service.correlationAnalyzer;
-
-  /// Retorna o preditor de padrões
-  PatternPredictor get patternPredictor => _service.patternPredictor;
 }

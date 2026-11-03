@@ -607,10 +607,6 @@
   "@strategyComparisonDescription": {
     "description": "Descrição de comparação de estratégias"
   },
-  "correlationAnalysis": "Análise de Correlação",
-  "@correlationAnalysis": {
-    "description": "Título de análise de correlação"
-  },
   "correlationAnalysisDescription": "Correlações entre números",
   "@correlationAnalysisDescription": {
     "description": "Descrição de análise de correlação"
@@ -835,7 +831,6 @@
   },
   "moreSmartBalance": "Equilíbrio automático",
   "moreAnalysisSection": "Análises",
-  "morePatternPredictions": "Previsões de padrões",
   "moreDataSection": "Dados",
   "moreExportImport": "Exportar / Importar jogos",
   "moreSelectContest": "Selecionar concurso",
@@ -912,14 +907,6 @@
   "@clearAllFilters": {
     "description": "clearAllFilters"
   },
-  "correlationAnalysisTitle": "Análise de Correlação",
-  "@correlationAnalysisTitle": {
-    "description": "correlationAnalysisTitle"
-  },
-  "patternPredictionsTitle": "Predições de Padrões",
-  "@patternPredictionsTitle": {
-    "description": "patternPredictionsTitle"
-  },
   "exportImportTitle": "Exportar/Importar Jogos",
   "@exportImportTitle": {
     "description": "exportImportTitle"
@@ -935,90 +922,6 @@
   "noDataAvailable": "Nenhum dado disponível",
   "@noDataAvailable": {
     "description": "noDataAvailable"
-  },
-  "selectNumber": "Selecione um número",
-  "@selectNumber": {
-    "description": "selectNumber"
-  },
-  "pairs": "Pares",
-  "@pairs": {
-    "description": "pairs"
-  },
-  "triplets": "Triplas",
-  "@triplets": {
-    "description": "triplets"
-  },
-  "correlationNoSignificant": "Nenhuma correlação significativa encontrada",
-  "@correlationNoSignificant": {
-    "description": "correlationNoSignificant"
-  },
-  "correlationSignificantTitle": "Correlações Significativas",
-  "@correlationSignificantTitle": {
-    "description": "correlationSignificantTitle"
-  },
-  "correlationCorrelatedNumbers": "Números Correlacionados",
-  "@correlationCorrelatedNumbers": {
-    "description": "correlationCorrelatedNumbers"
-  },
-  "correlationNoTriplets": "Nenhuma tripla correlacionada encontrada",
-  "@correlationNoTriplets": {
-    "description": "correlationNoTriplets"
-  },
-  "correlationTopTriplets": "Top Triplas Correlacionadas",
-  "@correlationTopTriplets": {
-    "description": "correlationTopTriplets"
-  },
-  "correlationLabel": "Correlação",
-  "@correlationLabel": {
-    "description": "correlationLabel"
-  },
-  "expectedLabel": "Esperado",
-  "@expectedLabel": {
-    "description": "expectedLabel"
-  },
-  "correlationAppearTogether": "Estes números tendem a aparecer juntos",
-  "@correlationAppearTogether": {
-    "description": "correlationAppearTogether"
-  },
-  "correlationRarelyTogether": "Estes números raramente aparecem juntos",
-  "@correlationRarelyTogether": {
-    "description": "correlationRarelyTogether"
-  },
-  "patternsInsufficientData": "Dados insuficientes",
-  "@patternsInsufficientData": {
-    "description": "patternsInsufficientData"
-  },
-  "patternsInsufficientDataSubtitle": "São necessários pelo menos 10 resultados\nhistóricos para gerar predições",
-  "@patternsInsufficientDataSubtitle": {
-    "description": "patternsInsufficientDataSubtitle"
-  },
-  "patternsNoPredictions": "Nenhuma predição disponível",
-  "@patternsNoPredictions": {
-    "description": "patternsNoPredictions"
-  },
-  "patternsDescriptionShort": "Padrões previstos para o próximo sorteio baseados em análise histórica e tendências",
-  "@patternsDescriptionShort": {
-    "description": "patternsDescriptionShort"
-  },
-  "patternTypeSequence": "Sequência",
-  "@patternTypeSequence": {
-    "description": "patternTypeSequence"
-  },
-  "patternTypeCluster": "Cluster",
-  "@patternTypeCluster": {
-    "description": "patternTypeCluster"
-  },
-  "patternTypePair": "Par",
-  "@patternTypePair": {
-    "description": "patternTypePair"
-  },
-  "confidence2": "Confiança",
-  "@confidence2": {
-    "description": "confidence2"
-  },
-  "typeLabel": "Tipo",
-  "@typeLabel": {
-    "description": "typeLabel"
   },
   "strategyNoData": "Nenhum dado disponível",
   "@strategyNoData": {
@@ -2041,92 +1944,9 @@
   "@splashTagline": {
     "description": "splashTagline"
   },
-  "patternsTopN": "Top {count} Predições",
-  "@patternsTopN": {
-    "description": "patternsTopN",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "patternsPredictedNumbers": "Números Previstos",
-  "@patternsPredictedNumbers": {
-    "description": "patternsPredictedNumbers"
-  },
-  "patternsReason": "Razão",
-  "@patternsReason": {
-    "description": "patternsReason"
-  },
-  "patternReasonSequence": "Sequência frequente ({count}x) com números em alta",
-  "@patternReasonSequence": {
-    "description": "patternReasonSequence",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "patternReasonCluster": "Cluster frequente ({count}x) com números em alta",
-  "@patternReasonCluster": {
-    "description": "patternReasonCluster",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "patternReasonPair": "Par frequente ({count}x) com números em alta",
-  "@patternReasonPair": {
-    "description": "patternReasonPair",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "corrLoadStatsHint": "Carregue estatísticas para ver\nanálises de correlação",
-  "@corrLoadStatsHint": {
-    "description": "corrLoadStatsHint"
-  },
-  "corrAntiCorrelated": "Números Anti-Correlacionados",
-  "@corrAntiCorrelated": {
-    "description": "corrAntiCorrelated"
-  },
-  "corrNoneForNumber": "Nenhuma correlação significativa encontrada\npara o número {number}",
-  "@corrNoneForNumber": {
-    "description": "corrNoneForNumber",
-    "placeholders": {
-      "number": {
-        "type": "int"
-      }
-    }
-  },
-  "corrCorrelationValue": "Correlação: {value}%",
-  "@corrCorrelationValue": {
-    "description": "corrCorrelationValue",
-    "placeholders": {
-      "value": {
-        "type": "String"
-      }
-    }
-  },
-  "corrCoOccurrencesValue": "Co-ocorrências: {count}x",
-  "@corrCoOccurrencesValue": {
-    "description": "corrCoOccurrencesValue",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "corrCorrelationLower": "correlação",
   "@corrCorrelationLower": {
     "description": "corrCorrelationLower"
-  },
-  "corrCoOccurrences": "Co-ocorrências",
-  "@corrCoOccurrences": {
-    "description": "corrCoOccurrences"
   },
   "scWinsPercent": "{rate}% vitórias",
   "@scWinsPercent": {

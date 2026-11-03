@@ -53,7 +53,7 @@ Strategies (`GenerationStrategy`, persisted **by index** — append only, never 
 
 ### Statistics
 
-`StatisticsService` is the facade that composes the analyzers and predictors (`PatternPredictor`, `GapAnalyzer`, `PositionAnalyzer`, `TrendAnalyzer`, `CorrelationAnalyzer`, `PatternAnalyzer`) and caches results through `StatisticsCacheService`. `StatisticsProvider` exposes it to the UI; `LotofacilService` reads `latestResult` and frequencies from it.
+`StatisticsService` is the facade that composes the analyzers (`GapAnalyzer`, `PositionAnalyzer`, `TrendAnalyzer`, `PatternAnalyzer`) — descriptive only; pattern "predictions" and pair correlations were removed for presenting noise as signal — and caches results through `StatisticsCacheService`. `StatisticsProvider` exposes it to the UI; `LotofacilService` reads `latestResult` and frequencies from it.
 
 ### Data & caching
 

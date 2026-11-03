@@ -190,7 +190,6 @@
   "chooseContestToCheck": "Elegir concurso para verificar juegos",
   "strategyComparison": "Comparación de Estrategias",
   "strategyComparisonDescription": "Análisis de rendimiento por estrategia",
-  "correlationAnalysis": "Análisis de Correlación",
   "correlationAnalysisDescription": "Correlaciones entre números",
   "patternPredictions": "Predicciones de Patrones",
   "patternPredictionsDescription": "Patrones previstos para próximos sorteos",
@@ -346,7 +345,6 @@
   },
   "moreSmartBalance": "Equilibrio automático",
   "moreAnalysisSection": "Análisis",
-  "morePatternPredictions": "Predicciones de patrones",
   "moreDataSection": "Datos",
   "moreExportImport": "Exportar / Importar juegos",
   "moreSelectContest": "Seleccionar concurso",
@@ -423,14 +421,6 @@
   "@clearAllFilters": {
     "description": "clearAllFilters"
   },
-  "correlationAnalysisTitle": "Análisis de Correlación",
-  "@correlationAnalysisTitle": {
-    "description": "correlationAnalysisTitle"
-  },
-  "patternPredictionsTitle": "Predicciones de Patrones",
-  "@patternPredictionsTitle": {
-    "description": "patternPredictionsTitle"
-  },
   "exportImportTitle": "Exportar/Importar Juegos",
   "@exportImportTitle": {
     "description": "exportImportTitle"
@@ -446,90 +436,6 @@
   "noDataAvailable": "No hay datos disponibles",
   "@noDataAvailable": {
     "description": "noDataAvailable"
-  },
-  "selectNumber": "Selecciona un número",
-  "@selectNumber": {
-    "description": "selectNumber"
-  },
-  "pairs": "Pares",
-  "@pairs": {
-    "description": "pairs"
-  },
-  "triplets": "Tripletas",
-  "@triplets": {
-    "description": "triplets"
-  },
-  "correlationNoSignificant": "No se encontraron correlaciones significativas",
-  "@correlationNoSignificant": {
-    "description": "correlationNoSignificant"
-  },
-  "correlationSignificantTitle": "Correlaciones Significativas",
-  "@correlationSignificantTitle": {
-    "description": "correlationSignificantTitle"
-  },
-  "correlationCorrelatedNumbers": "Números Correlacionados",
-  "@correlationCorrelatedNumbers": {
-    "description": "correlationCorrelatedNumbers"
-  },
-  "correlationNoTriplets": "No se encontraron tripletas correlacionadas",
-  "@correlationNoTriplets": {
-    "description": "correlationNoTriplets"
-  },
-  "correlationTopTriplets": "Top Tripletas Correlacionadas",
-  "@correlationTopTriplets": {
-    "description": "correlationTopTriplets"
-  },
-  "correlationLabel": "Correlación",
-  "@correlationLabel": {
-    "description": "correlationLabel"
-  },
-  "expectedLabel": "Esperado",
-  "@expectedLabel": {
-    "description": "expectedLabel"
-  },
-  "correlationAppearTogether": "Estos números tienden a aparecer juntos",
-  "@correlationAppearTogether": {
-    "description": "correlationAppearTogether"
-  },
-  "correlationRarelyTogether": "Estos números raramente aparecen juntos",
-  "@correlationRarelyTogether": {
-    "description": "correlationRarelyTogether"
-  },
-  "patternsInsufficientData": "Datos insuficientes",
-  "@patternsInsufficientData": {
-    "description": "patternsInsufficientData"
-  },
-  "patternsInsufficientDataSubtitle": "Se necesitan al menos 10 resultados históricos para generar predicciones",
-  "@patternsInsufficientDataSubtitle": {
-    "description": "patternsInsufficientDataSubtitle"
-  },
-  "patternsNoPredictions": "No hay predicciones disponibles",
-  "@patternsNoPredictions": {
-    "description": "patternsNoPredictions"
-  },
-  "patternsDescriptionShort": "Patrones previstos para el próximo sorteo basados en análisis histórico y tendencias",
-  "@patternsDescriptionShort": {
-    "description": "patternsDescriptionShort"
-  },
-  "patternTypeSequence": "Secuencia",
-  "@patternTypeSequence": {
-    "description": "patternTypeSequence"
-  },
-  "patternTypeCluster": "Cluster",
-  "@patternTypeCluster": {
-    "description": "patternTypeCluster"
-  },
-  "patternTypePair": "Par",
-  "@patternTypePair": {
-    "description": "patternTypePair"
-  },
-  "confidence2": "Confianza",
-  "@confidence2": {
-    "description": "confidence2"
-  },
-  "typeLabel": "Tipo",
-  "@typeLabel": {
-    "description": "typeLabel"
   },
   "strategyNoData": "No hay datos disponibles",
   "@strategyNoData": {
@@ -1017,19 +923,7 @@
   "cmpPtsUnit": "pts",
   "cmpNoPrize": "Sin premio",
   "splashTagline": "TU SUERTE, CALCULADA",
-  "patternsTopN": "Top {count} Predicciones",
-  "patternsPredictedNumbers": "Números Previstos",
-  "patternsReason": "Razón",
-  "patternReasonSequence": "Secuencia frecuente ({count}x) con números en alza",
-  "patternReasonCluster": "Cluster frecuente ({count}x) con números en alza",
-  "patternReasonPair": "Par frecuente ({count}x) con números en alza",
-  "corrLoadStatsHint": "Carga las estadísticas para ver\nanálisis de correlación",
-  "corrAntiCorrelated": "Números Anticorrelacionados",
-  "corrNoneForNumber": "No se encontró ninguna correlación significativa\npara el número {number}",
-  "corrCorrelationValue": "Correlación: {value}%",
-  "corrCoOccurrencesValue": "Coocurrencias: {count}x",
   "corrCorrelationLower": "correlación",
-  "corrCoOccurrences": "Coocurrencias",
   "scWinsPercent": "{rate}% victorias",
   "ptsValue": "{value} pts",
   "scWinningGamesCount": "{count} juegos premiados (11+ puntos)",
