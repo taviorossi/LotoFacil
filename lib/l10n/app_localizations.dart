@@ -2643,6 +2643,36 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Gerar jogo'**
   String get gamesGenerateFirst;
+
+  /// genCustomCount
+  ///
+  /// In pt, this message translates to:
+  /// **'OUTRA QUANTIDADE (ATÉ {max})'**
+  String genCustomCount(int max);
+
+  /// genGenerateCount
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =0{Gerar 0 jogos} =1{Gerar 1 jogo} other{Gerar {count} jogos}} · {cost}'**
+  String genGenerateCount(int count, String cost);
+
+  /// genGamesAmount
+  ///
+  /// In pt, this message translates to:
+  /// **'Quantidade de jogos'**
+  String get genGamesAmount;
+
+  /// genDecrease
+  ///
+  /// In pt, this message translates to:
+  /// **'Diminuir'**
+  String get genDecrease;
+
+  /// genIncrease
+  ///
+  /// In pt, this message translates to:
+  /// **'Aumentar'**
+  String get genIncrease;
 }
 
 class _AppLocalizationsDelegate

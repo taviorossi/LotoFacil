@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import '../exceptions/game_exception.dart';
@@ -252,6 +253,14 @@ class _GeneratorScreenState extends State<GeneratorScreen> {
                   Expanded(child: _MultiPill(count: n, onTap: () => _generate(context, count: n))),
                 ],
               ],
+            ),
+          ),
+          const SizedBox(height: 16),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: _CustomBatch(
+              quantity: games.quantity,
+              onGenerate: (n) => _generate(context, count: n),
             ),
           ),
           const SizedBox(height: 16),
@@ -589,6 +598,222 @@ class _FilterGrid extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Any batch size from 1 to [GameProvider.maxBatch]: a slider for quick
+/// picks next to a − / + stepper whose middle field accepts typing. Both
+/// always show the same value.
+class _CustomBatch extends StatefulWidget {
+  /// Numbers per game, for the batch's total cost.
+  final int quantity;
+  final ValueChanged<int> onGenerate;
+  const _CustomBatch({required this.quantity, required this.onGenerate});
+
+  @override
+  State<_CustomBatch> createState() => _CustomBatchState();
+}
+
+class _CustomBatchState extends State<_CustomBatch> {
+  static const int _min = 1;
+  static const int _max = GameProvider.maxBatch;
+
+  int _count = 5;
+  late final TextEditingController _controller = TextEditingController(text: '$_count');
+  final FocusNode _focus = FocusNode();
+
+  @override
+  void initState() {
+    super.initState();
+    // Leaving the field with it empty (or 0) shows the value in use again.
+    _focus.addListener(() {
+      if (!_focus.hasFocus) _syncText();
+    });
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    _focus.dispose();
+    super.dispose();
+  }
+
+  void _syncText() {
+    final text = '$_count';
+    if (_controller.text != text) {
+      _controller.value = TextEditingValue(
+        text: text,
+        selection: TextSelection.collapsed(offset: text.length),
+      );
+    }
+  }
+
+  /// From the slider or the buttons: updates the field too.
+  void _set(int value) {
+    final clamped = value.clamp(_min, _max);
+    if (clamped != _count) HapticService.selectionClick();
+    setState(() => _count = clamped);
+    _syncText();
+  }
+
+  /// From typing: an empty field keeps the last value until focus leaves;
+  /// anything above the limit snaps to it right away.
+  void _onTyped(String text) {
+    final parsed = int.tryParse(text);
+    if (parsed == null) return;
+    setState(() => _count = parsed.clamp(_min, _max));
+    if (parsed > _max) _syncText();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = LotoSurface.of(context);
+    final l10n = AppLocalizations.of(context);
+    final cost = formatBrl(BetOdds.cost(widget.quantity) * _count);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Eyebrow(l10n.genCustomCount(_max), size: 10),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            Expanded(
+              flex: 65,
+              child: SliderTheme(
+                data: SliderTheme.of(context).copyWith(
+                  trackHeight: 6,
+                  activeTrackColor: s.textPrimary,
+                  inactiveTrackColor: s.softTint,
+                  thumbColor: LotoTokens.lime,
+                  overlayColor: LotoTokens.lime.withValues(alpha: 0.25),
+                  thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 11, elevation: 2),
+                  tickMarkShape: SliderTickMarkShape.noTickMark,
+                  // Track starts at the page margin, aligned with the pills above.
+                  padding: const EdgeInsets.symmetric(horizontal: 11),
+                ),
+                child: Semantics(
+                  label: l10n.genGamesAmount,
+                  child: Slider(
+                    value: _count.toDouble(),
+                    min: _min.toDouble(),
+                    max: _max.toDouble(),
+                    divisions: _max - _min,
+                    onChanged: (v) {
+                      _focus.unfocus();
+                      _set(v.round());
+                    },
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              flex: 35,
+              child: Container(
+                height: 44,
+                decoration: BoxDecoration(
+                  color: s.surface,
+                  borderRadius: BorderRadius.circular(999),
+                  border: Border.all(color: s.cardBorder, width: 1.5),
+                ),
+                child: Row(
+                  children: [
+                    _StepButton(
+                      icon: Icons.remove,
+                      tooltip: l10n.genDecrease,
+                      onTap: _count > _min ? () => _set(_count - 1) : null,
+                    ),
+                    Expanded(
+                      child: Semantics(
+                        label: l10n.genGamesAmount,
+                        child: TextField(
+                          controller: _controller,
+                          focusNode: _focus,
+                          keyboardType: TextInputType.number,
+                          textInputAction: TextInputAction.done,
+                          textAlign: TextAlign.center,
+                          inputFormatters: [
+                            FilteringTextInputFormatter.digitsOnly,
+                            LengthLimitingTextInputFormatter(2),
+                          ],
+                          style: LotoTokens.mono(size: 16, color: s.textPrimary),
+                          cursorColor: s.textPrimary,
+                          decoration: const InputDecoration(
+                            isDense: true,
+                            border: InputBorder.none,
+                            contentPadding: EdgeInsets.zero,
+                          ),
+                          onChanged: _onTyped,
+                          onSubmitted: (_) => _syncText(),
+                        ),
+                      ),
+                    ),
+                    _StepButton(
+                      icon: Icons.add,
+                      tooltip: l10n.genIncrease,
+                      onTap: _count < _max ? () => _set(_count + 1) : null,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 10),
+        GestureDetector(
+          onTap: () {
+            _focus.unfocus();
+            _syncText();
+            widget.onGenerate(_count);
+          },
+          child: Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(vertical: 13),
+            // --ink / --cream, which flip in dark mode (like the points pill).
+            decoration: BoxDecoration(
+              color: s.textPrimary,
+              borderRadius: BorderRadius.circular(999),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(Icons.casino_outlined, size: 16, color: s.pageBg),
+                const SizedBox(width: 8),
+                Text(
+                  l10n.genGenerateCount(_count, cost),
+                  style: LotoTokens.sans(size: 13, weight: FontWeight.w700, color: s.pageBg),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _StepButton extends StatelessWidget {
+  final IconData icon;
+  final String tooltip;
+
+  /// Null disables the button (at the limit).
+  final VoidCallback? onTap;
+  const _StepButton({required this.icon, required this.tooltip, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final s = LotoSurface.of(context);
+    return IconButton(
+      onPressed: onTap,
+      tooltip: tooltip,
+      icon: Icon(icon, size: 18),
+      color: s.textPrimary,
+      disabledColor: s.textMuted.withValues(alpha: 0.4),
+      visualDensity: VisualDensity.compact,
+      padding: EdgeInsets.zero,
+      constraints: const BoxConstraints(minWidth: 36, minHeight: 40),
     );
   }
 }

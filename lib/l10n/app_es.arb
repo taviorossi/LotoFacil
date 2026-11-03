@@ -828,5 +828,10 @@
   "gamesCheckOne": "Verificar en {contest}",
   "gamesCheckedOne": "Juego #{index}: {points} puntos en el concurso {contest}",
   "gamesGenerate": "Generar",
-  "gamesGenerateFirst": "Generar juego"
+  "gamesGenerateFirst": "Generar juego",
+  "genCustomCount": "OTRA CANTIDAD (HASTA {max})",
+  "genGenerateCount": "{count, plural, =1{Generar 1 juego} other{Generar {count} juegos}} · {cost}",
+  "genGamesAmount": "Cantidad de juegos",
+  "genDecrease": "Disminuir",
+  "genIncrease": "Aumentar"
 }

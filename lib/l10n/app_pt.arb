@@ -2147,5 +2147,38 @@
   "gamesGenerateFirst": "Gerar jogo",
   "@gamesGenerateFirst": {
     "description": "gamesGenerateFirst"
+  },
+  "genCustomCount": "OUTRA QUANTIDADE (ATÉ {max})",
+  "@genCustomCount": {
+    "description": "genCustomCount",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "genGenerateCount": "{count, plural, =0{Gerar 0 jogos} =1{Gerar 1 jogo} other{Gerar {count} jogos}} · {cost}",
+  "@genGenerateCount": {
+    "description": "genGenerateCount",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
+  "genGamesAmount": "Quantidade de jogos",
+  "@genGamesAmount": {
+    "description": "genGamesAmount"
+  },
+  "genDecrease": "Diminuir",
+  "@genDecrease": {
+    "description": "genDecrease"
+  },
+  "genIncrease": "Aumentar",
+  "@genIncrease": {
+    "description": "genIncrease"
   }
 }

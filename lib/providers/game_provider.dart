@@ -269,6 +269,9 @@ class GameProvider with ChangeNotifier {
   Game generateGame() => _generateDistinct(1).single;
 
   /// Returns the games actually added; may be fewer than [count].
+  /// Most games the generator screen offers in one batch.
+  static const int maxBatch = 20;
+
   List<Game> generateMultipleGames(int count) => _generateDistinct(count);
 
   void clearGames() {
