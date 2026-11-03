@@ -156,5 +156,23 @@ void main() {
       expect(provider.winningGames, 1);
       expect(provider.bestScore, 13);
     });
+
+    test('checkGame checks only the chosen game', () async {
+      final provider = await newProvider();
+      provider.addGames([
+        Game(numbers: List.generate(15, (i) => i + 3)), // 3..17 → 13 hits
+        Game(numbers: List.generate(15, (i) => i + 11)),
+      ]);
+      final result = LotteryResult(
+        number: 3001,
+        date: DateTime(2024, 1, 3),
+        drawnNumbers: List.generate(15, (i) => i + 1),
+      );
+      final checked = provider.checkGame(0, result);
+      expect(checked?.matchesCount, 13);
+      expect(provider.generatedGames[0].checkedContestNumber, 3001);
+      expect(provider.generatedGames[1].matchesCount, isNull);
+      expect(provider.checkGame(5, result), isNull);
+    });
   });
 }

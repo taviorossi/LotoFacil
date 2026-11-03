@@ -803,6 +803,7 @@ class AppLocalizationsPt extends AppLocalizations {
       locale: localeName,
       other: '$count ganhadores',
       one: '1 ganhador',
+      zero: '0 ganhadores',
     );
     return '$_temp0';
   }
@@ -1130,6 +1131,7 @@ class AppLocalizationsPt extends AppLocalizations {
       locale: localeName,
       other: '$count JOGOS',
       one: '1 JOGO',
+      zero: '0 JOGOS',
     );
     return '$_temp0';
   }
@@ -1268,6 +1270,7 @@ class AppLocalizationsPt extends AppLocalizations {
       locale: localeName,
       other: 'Salvar $count jogos',
       one: 'Salvar jogo',
+      zero: 'Salvar 0 jogos',
     );
     return '$_temp0';
   }
@@ -1279,6 +1282,7 @@ class AppLocalizationsPt extends AppLocalizations {
       locale: localeName,
       other: '$count jogos importados',
       one: '1 jogo importado',
+      zero: '0 jogos importados',
     );
     return '$_temp0';
   }
@@ -1290,6 +1294,7 @@ class AppLocalizationsPt extends AppLocalizations {
       locale: localeName,
       other: '$count jogos importados',
       one: '1 jogo importado',
+      zero: '0 jogos importados',
     );
     return '$_temp0 e conferido(s) no concurso $contest';
   }
@@ -1319,6 +1324,7 @@ class AppLocalizationsPt extends AppLocalizations {
       locale: localeName,
       other: '$bets apostas',
       one: '1 aposta',
+      zero: '0 apostas',
     );
     return '$price · $_temp0';
   }
@@ -1363,6 +1369,7 @@ class AppLocalizationsPt extends AppLocalizations {
       locale: localeName,
       other: '$count jogos',
       one: '1 jogo',
+      zero: '0 jogos',
     );
     return '$_temp0';
   }
@@ -1408,6 +1415,7 @@ class AppLocalizationsPt extends AppLocalizations {
       locale: localeName,
       other: '$count jogos',
       one: '1 jogo',
+      zero: '0 jogos',
     );
     return '$_temp0 · total $total';
   }
@@ -1439,6 +1447,7 @@ class AppLocalizationsPt extends AppLocalizations {
       locale: localeName,
       other: '$count jogos',
       one: '1 jogo',
+      zero: '0 jogos',
     );
     return 'Bolão Lotofácil · $_temp0 · $people participantes';
   }
@@ -1502,6 +1511,7 @@ class AppLocalizationsPt extends AppLocalizations {
       locale: localeName,
       other: '$count jogos',
       one: '1 jogo',
+      zero: '0 jogos',
     );
     return '$_temp0 · apostado $staked · ganho $won';
   }
@@ -1524,4 +1534,20 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get save => 'Salvar';
+
+  @override
+  String gamesCheckOne(int contest) {
+    return 'Conferir no $contest';
+  }
+
+  @override
+  String gamesCheckedOne(int index, int points, int contest) {
+    return 'Jogo #$index: $points pontos no concurso $contest';
+  }
+
+  @override
+  String get gamesGenerate => 'Gerar';
+
+  @override
+  String get gamesGenerateFirst => 'Gerar jogo';
 }

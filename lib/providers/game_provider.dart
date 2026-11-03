@@ -307,6 +307,17 @@ class GameProvider with ChangeNotifier {
     notifyListeners();
   }
 
+  /// Checks only the game at [index] against [result] (the per-card
+  /// "Conferir" button). Returns the checked game, or null for a bad index.
+  Game? checkGame(int index, LotteryResult result) {
+    if (index < 0 || index >= _generatedGames.length) return null;
+    final checked = _checkedAgainst(_generatedGames[index], result);
+    _generatedGames[index] = checked;
+    _saveGames();
+    notifyListeners();
+    return checked;
+  }
+
   Game _checkedAgainst(Game game, LotteryResult result) {
     final matches = game.numbers
         .where((n) => result.drawnNumbers.contains(n))

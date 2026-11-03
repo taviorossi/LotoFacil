@@ -1507,7 +1507,7 @@ abstract class AppLocalizations {
   /// homeWinners
   ///
   /// In pt, this message translates to:
-  /// **'{count, plural, =1{1 ganhador} other{{count} ganhadores}}'**
+  /// **'{count, plural, =0{0 ganhadores} =1{1 ganhador} other{{count} ganhadores}}'**
   String homeWinners(int count);
 
   /// hotEyebrow
@@ -2053,7 +2053,7 @@ abstract class AppLocalizations {
   /// gamesCountLabel
   ///
   /// In pt, this message translates to:
-  /// **'{count, plural, =1{1 JOGO} other{{count} JOGOS}}'**
+  /// **'{count, plural, =0{0 JOGOS} =1{1 JOGO} other{{count} JOGOS}}'**
   String gamesCountLabel(int count);
 
   /// gamesSortDate
@@ -2287,19 +2287,19 @@ abstract class AppLocalizations {
   /// ticketSave
   ///
   /// In pt, this message translates to:
-  /// **'{count, plural, =1{Salvar jogo} other{Salvar {count} jogos}}'**
+  /// **'{count, plural, =0{Salvar 0 jogos} =1{Salvar jogo} other{Salvar {count} jogos}}'**
   String ticketSave(int count);
 
   /// ticketSaved
   ///
   /// In pt, this message translates to:
-  /// **'{count, plural, =1{1 jogo importado} other{{count} jogos importados}}'**
+  /// **'{count, plural, =0{0 jogos importados} =1{1 jogo importado} other{{count} jogos importados}}'**
   String ticketSaved(int count);
 
   /// ticketSavedChecked
   ///
   /// In pt, this message translates to:
-  /// **'{count, plural, =1{1 jogo importado} other{{count} jogos importados}} e conferido(s) no concurso {contest}'**
+  /// **'{count, plural, =0{0 jogos importados} =1{1 jogo importado} other{{count} jogos importados}} e conferido(s) no concurso {contest}'**
   String ticketSavedChecked(int count, int contest);
 
   /// ticketNothingNew
@@ -2335,7 +2335,7 @@ abstract class AppLocalizations {
   /// genCost
   ///
   /// In pt, this message translates to:
-  /// **'{price} · {bets, plural, =1{1 aposta} other{{bets} apostas}}'**
+  /// **'{price} · {bets, plural, =0{0 apostas} =1{1 aposta} other{{bets} apostas}}'**
   String genCost(String price, int bets);
 
   /// genOdds
@@ -2395,7 +2395,7 @@ abstract class AppLocalizations {
   /// wheelGames
   ///
   /// In pt, this message translates to:
-  /// **'{count, plural, =1{1 jogo} other{{count} jogos}}'**
+  /// **'{count, plural, =0{0 jogos} =1{1 jogo} other{{count} jogos}}'**
   String wheelGames(int count);
 
   /// wheelCondition
@@ -2455,7 +2455,7 @@ abstract class AppLocalizations {
   /// poolTotalLine
   ///
   /// In pt, this message translates to:
-  /// **'{count, plural, =1{1 jogo} other{{count} jogos}} · total {total}'**
+  /// **'{count, plural, =0{0 jogos} =1{1 jogo} other{{count} jogos}} · total {total}'**
   String poolTotalLine(int count, String total);
 
   /// poolPrizeLine
@@ -2497,7 +2497,7 @@ abstract class AppLocalizations {
   /// poolShareHeader
   ///
   /// In pt, this message translates to:
-  /// **'Bolão Lotofácil · {count, plural, =1{1 jogo} other{{count} jogos}} · {people} participantes'**
+  /// **'Bolão Lotofácil · {count, plural, =0{0 jogos} =1{1 jogo} other{{count} jogos}} · {people} participantes'**
   String poolShareHeader(int count, int people);
 
   /// poolShareTotal
@@ -2587,7 +2587,7 @@ abstract class AppLocalizations {
   /// spendingMonthLine
   ///
   /// In pt, this message translates to:
-  /// **'{count, plural, =1{1 jogo} other{{count} jogos}} · apostado {staked} · ganho {won}'**
+  /// **'{count, plural, =0{0 jogos} =1{1 jogo} other{{count} jogos}} · apostado {staked} · ganho {won}'**
   String spendingMonthLine(int count, String staked, String won);
 
   /// spendingEmpty
@@ -2619,6 +2619,30 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Salvar'**
   String get save;
+
+  /// gamesCheckOne
+  ///
+  /// In pt, this message translates to:
+  /// **'Conferir no {contest}'**
+  String gamesCheckOne(int contest);
+
+  /// gamesCheckedOne
+  ///
+  /// In pt, this message translates to:
+  /// **'Jogo #{index}: {points} pontos no concurso {contest}'**
+  String gamesCheckedOne(int index, int points, int contest);
+
+  /// gamesGenerate
+  ///
+  /// In pt, this message translates to:
+  /// **'Gerar'**
+  String get gamesGenerate;
+
+  /// gamesGenerateFirst
+  ///
+  /// In pt, this message translates to:
+  /// **'Gerar jogo'**
+  String get gamesGenerateFirst;
 }
 
 class _AppLocalizationsDelegate

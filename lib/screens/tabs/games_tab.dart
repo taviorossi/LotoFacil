@@ -13,6 +13,7 @@ import '../../widgets/design/loto_widgets.dart';
 import '../../l10n/app_localizations.dart';
 import '../../l10n/strategy_labels.dart';
 import '../game_detail_screen.dart';
+import '../generator_screen.dart';
 import '../pool_screen.dart';
 import '../ticket_import_screen.dart';
 
@@ -137,6 +138,13 @@ class _GamesTabState extends State<GamesTab> {
     }).toList();
   }
 
+  void _openGenerator(BuildContext context) {
+    HapticService.mediumImpact();
+    Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => const GeneratorScreen()),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Consumer2<GameProvider, StatisticsProvider>(
@@ -202,6 +210,11 @@ class _GamesTabState extends State<GamesTab> {
             child: Row(
               children: [
                 Expanded(child: Eyebrow(l10n.gamesCountLabel(filtered.length), size: 10)),
+                // With no games the empty state carries the call to action.
+                if (all.isNotEmpty) ...[
+                  _GenerateButton(label: l10n.gamesGenerate, onTap: () => _openGenerator(context)),
+                  const SizedBox(width: 4),
+                ],
                 TextButton.icon(
                   onPressed: () {
                     HapticService.lightImpact();
@@ -258,7 +271,8 @@ class _GamesTabState extends State<GamesTab> {
                 ],
               ),
             ),
-          if (filtered.isEmpty) _Empty(),
+          if (filtered.isEmpty)
+            _Empty(onGenerate: all.isEmpty ? () => _openGenerator(context) : null),
         ];
 
         // Built lazily: a wheel can add hundreds of games.
@@ -276,6 +290,21 @@ class _GamesTabState extends State<GamesTab> {
                 index: position + 1,
                 checkedResult: stats.resultForContest(g.checkedContestNumber),
                 quality: games.qualityAnalyzer.calculateQualityScore(g),
+                // Per-card check against the latest contest, so one game can
+                // be checked without "Conferir tudo" at the top.
+                checkContest: last != null && g.checkedContestNumber != last.number
+                    ? last.number
+                    : null,
+                onCheck: () {
+                  HapticService.mediumImpact();
+                  final checked = games.checkGame(position, last!);
+                  if (checked == null) return;
+                  ScaffoldMessenger.of(context)
+                    ..hideCurrentSnackBar()
+                    ..showSnackBar(SnackBar(
+                      content: Text(l10n.gamesCheckedOne(position + 1, checked.matchesCount!, last.number)),
+                    ));
+                },
                 onTap: () {
                   Navigator.of(context).push(
                     MaterialPageRoute(
@@ -414,12 +443,19 @@ class _GameRow extends StatelessWidget {
   /// The contest this game was checked against, when it is loaded.
   final LotteryResult? checkedResult;
   final int quality;
+
+  /// Latest contest this game can still be checked against; null hides the
+  /// card's "Conferir" button (no result loaded, or already checked).
+  final int? checkContest;
+  final VoidCallback onCheck;
   final VoidCallback onTap;
   const _GameRow({
     required this.game,
     required this.index,
     required this.checkedResult,
     required this.quality,
+    required this.checkContest,
+    required this.onCheck,
     required this.onTap,
   });
 
@@ -530,6 +566,13 @@ class _GameRow extends StatelessWidget {
                   ),
               ],
             ),
+            if (checkContest != null) ...[
+              const SizedBox(height: 12),
+              Align(
+                alignment: Alignment.centerRight,
+                child: _CheckButton(contest: checkContest!, onTap: onCheck),
+              ),
+            ],
             if (win) ...[
               const SizedBox(height: 12),
               const DashedDivider(),
@@ -552,7 +595,85 @@ class _GameRow extends StatelessWidget {
   }
 }
 
+/// Card-level "Conferir no N" pill (lime, like the "Conferir tudo" banner).
+class _CheckButton extends StatelessWidget {
+  final int contest;
+  final VoidCallback onTap;
+  const _CheckButton({required this.contest, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Semantics(
+      button: true,
+      child: GestureDetector(
+        // Opaque so a tap on the pill never falls through to the card.
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+          decoration: BoxDecoration(
+            color: LotoTokens.lime,
+            borderRadius: BorderRadius.circular(999),
+            border: Border.all(color: LotoTokens.ink, width: 1.5),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.fact_check_outlined, size: 14, color: LotoTokens.ink),
+              const SizedBox(width: 6),
+              Text(
+                l10n.gamesCheckOne(contest),
+                style: LotoTokens.sans(size: 12, weight: FontWeight.w700, color: LotoTokens.ink),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Lime "+ Gerar" pill opening the generator from the games list.
+class _GenerateButton extends StatelessWidget {
+  final String label;
+  final VoidCallback onTap;
+  const _GenerateButton({required this.label, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+          decoration: BoxDecoration(
+            color: LotoTokens.lime,
+            borderRadius: BorderRadius.circular(999),
+            border: Border.all(color: LotoTokens.ink, width: 1.5),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.add, size: 16, color: LotoTokens.ink),
+              const SizedBox(width: 4),
+              Text(label, style: LotoTokens.sans(size: 12, weight: FontWeight.w700, color: LotoTokens.ink)),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _Empty extends StatelessWidget {
+  /// Shown only when there are no saved games at all (not for an empty
+  /// filter result).
+  final VoidCallback? onGenerate;
+  const _Empty({this.onGenerate});
+
   @override
   Widget build(BuildContext context) {
     final s = LotoSurface.of(context);
@@ -587,6 +708,19 @@ class _Empty extends StatelessWidget {
             l10n.gamesEmptySubtitle,
             style: LotoTokens.sans(size: 13, color: s.textMuted),
           ),
+          if (onGenerate != null) ...[
+            const SizedBox(height: 20),
+            FilledButton.icon(
+              onPressed: onGenerate,
+              style: FilledButton.styleFrom(
+                backgroundColor: LotoTokens.lime,
+                foregroundColor: LotoTokens.ink,
+                side: const BorderSide(color: LotoTokens.ink, width: 1.5),
+              ),
+              icon: const Icon(Icons.auto_awesome, size: 18),
+              label: Text(l10n.gamesGenerateFirst, style: LotoTokens.sans(size: 14, weight: FontWeight.w800, color: LotoTokens.ink)),
+            ),
+          ],
         ],
       ),
     );

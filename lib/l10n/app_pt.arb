@@ -1054,7 +1054,7 @@
   "@homeAccumulated": {
     "description": "homeAccumulated"
   },
-  "homeWinners": "{count, plural, =1{1 ganhador} other{{count} ganhadores}}",
+  "homeWinners": "{count, plural, =0{0 ganhadores} =1{1 ganhador} other{{count} ganhadores}}",
   "@homeWinners": {
     "description": "homeWinners",
     "placeholders": {
@@ -1562,7 +1562,7 @@
       }
     }
   },
-  "gamesCountLabel": "{count, plural, =1{1 JOGO} other{{count} JOGOS}}",
+  "gamesCountLabel": "{count, plural, =0{0 JOGOS} =1{1 JOGO} other{{count} JOGOS}}",
   "@gamesCountLabel": {
     "description": "gamesCountLabel",
     "placeholders": {
@@ -1754,7 +1754,7 @@
   "@ticketInvalidCount": {
     "description": "ticketInvalidCount"
   },
-  "ticketSave": "{count, plural, =1{Salvar jogo} other{Salvar {count} jogos}}",
+  "ticketSave": "{count, plural, =0{Salvar 0 jogos} =1{Salvar jogo} other{Salvar {count} jogos}}",
   "@ticketSave": {
     "description": "ticketSave",
     "placeholders": {
@@ -1763,7 +1763,7 @@
       }
     }
   },
-  "ticketSaved": "{count, plural, =1{1 jogo importado} other{{count} jogos importados}}",
+  "ticketSaved": "{count, plural, =0{0 jogos importados} =1{1 jogo importado} other{{count} jogos importados}}",
   "@ticketSaved": {
     "description": "ticketSaved",
     "placeholders": {
@@ -1772,7 +1772,7 @@
       }
     }
   },
-  "ticketSavedChecked": "{count, plural, =1{1 jogo importado} other{{count} jogos importados}} e conferido(s) no concurso {contest}",
+  "ticketSavedChecked": "{count, plural, =0{0 jogos importados} =1{1 jogo importado} other{{count} jogos importados}} e conferido(s) no concurso {contest}",
   "@ticketSavedChecked": {
     "description": "ticketSavedChecked",
     "placeholders": {
@@ -1809,7 +1809,7 @@
   "@detailBalanceNote": {
     "description": "detailBalanceNote"
   },
-  "genCost": "{price} · {bets, plural, =1{1 aposta} other{{bets} apostas}}",
+  "genCost": "{price} · {bets, plural, =0{0 apostas} =1{1 aposta} other{{bets} apostas}}",
   "@genCost": {
     "description": "genCost",
     "placeholders": {
@@ -1870,7 +1870,7 @@
       }
     }
   },
-  "wheelGames": "{count, plural, =1{1 jogo} other{{count} jogos}}",
+  "wheelGames": "{count, plural, =0{0 jogos} =1{1 jogo} other{{count} jogos}}",
   "@wheelGames": {
     "description": "wheelGames",
     "placeholders": {
@@ -1933,7 +1933,7 @@
   "@poolPerPerson": {
     "description": "poolPerPerson"
   },
-  "poolTotalLine": "{count, plural, =1{1 jogo} other{{count} jogos}} · total {total}",
+  "poolTotalLine": "{count, plural, =0{0 jogos} =1{1 jogo} other{{count} jogos}} · total {total}",
   "@poolTotalLine": {
     "description": "poolTotalLine",
     "placeholders": {
@@ -1977,7 +1977,7 @@
   "@poolShare": {
     "description": "poolShare"
   },
-  "poolShareHeader": "Bolão Lotofácil · {count, plural, =1{1 jogo} other{{count} jogos}} · {people} participantes",
+  "poolShareHeader": "Bolão Lotofácil · {count, plural, =0{0 jogos} =1{1 jogo} other{{count} jogos}} · {people} participantes",
   "@poolShareHeader": {
     "description": "poolShareHeader",
     "placeholders": {
@@ -2076,7 +2076,7 @@
   "@spendingHistoryEyebrow": {
     "description": "spendingHistoryEyebrow"
   },
-  "spendingMonthLine": "{count, plural, =1{1 jogo} other{{count} jogos}} · apostado {staked} · ganho {won}",
+  "spendingMonthLine": "{count, plural, =0{0 jogos} =1{1 jogo} other{{count} jogos}} · apostado {staked} · ganho {won}",
   "@spendingMonthLine": {
     "description": "spendingMonthLine",
     "placeholders": {
@@ -2115,5 +2115,37 @@
   "save": "Salvar",
   "@save": {
     "description": "save"
+  },
+  "gamesCheckOne": "Conferir no {contest}",
+  "@gamesCheckOne": {
+    "description": "gamesCheckOne",
+    "placeholders": {
+      "contest": {
+        "type": "int"
+      }
+    }
+  },
+  "gamesCheckedOne": "Jogo #{index}: {points} pontos no concurso {contest}",
+  "@gamesCheckedOne": {
+    "description": "gamesCheckedOne",
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "points": {
+        "type": "int"
+      },
+      "contest": {
+        "type": "int"
+      }
+    }
+  },
+  "gamesGenerate": "Gerar",
+  "@gamesGenerate": {
+    "description": "gamesGenerate"
+  },
+  "gamesGenerateFirst": "Gerar jogo",
+  "@gamesGenerateFirst": {
+    "description": "gamesGenerateFirst"
   }
 }

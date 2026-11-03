@@ -824,5 +824,9 @@
   "spendingResponsible": "La lotería es entretenimiento, no inversión: a largo plazo se apuesta más de lo que se gana. Juega solo lo que puedas perder.",
   "detailPlayed": "Jugué este juego",
   "detailPlayedHint": "Cuenta en el control de gastos · {cost}",
-  "save": "Guardar"
+  "save": "Guardar",
+  "gamesCheckOne": "Verificar en {contest}",
+  "gamesCheckedOne": "Juego #{index}: {points} puntos en el concurso {contest}",
+  "gamesGenerate": "Generar",
+  "gamesGenerateFirst": "Generar juego"
 }

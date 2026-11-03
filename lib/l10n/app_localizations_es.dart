@@ -1525,4 +1525,20 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get save => 'Guardar';
+
+  @override
+  String gamesCheckOne(int contest) {
+    return 'Verificar en $contest';
+  }
+
+  @override
+  String gamesCheckedOne(int index, int points, int contest) {
+    return 'Juego #$index: $points puntos en el concurso $contest';
+  }
+
+  @override
+  String get gamesGenerate => 'Generar';
+
+  @override
+  String get gamesGenerateFirst => 'Generar juego';
 }

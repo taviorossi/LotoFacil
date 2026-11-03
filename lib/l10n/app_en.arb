@@ -824,5 +824,9 @@
   "spendingResponsible": "Lotteries are entertainment, not investment: over time you'll bet more than you win. Only play what you can afford to lose.",
   "detailPlayed": "I played this game",
   "detailPlayedHint": "Counts toward spending control · {cost}",
-  "save": "Save"
+  "save": "Save",
+  "gamesCheckOne": "Check vs {contest}",
+  "gamesCheckedOne": "Game #{index}: {points} points in contest {contest}",
+  "gamesGenerate": "Generate",
+  "gamesGenerateFirst": "Generate game"
 }

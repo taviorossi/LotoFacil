@@ -64,7 +64,7 @@ Strategies (`GenerationStrategy`, persisted **by index** — append only, never 
 
 ### Localization
 
-Configured by `l10n.yaml`: ARBs in `lib/l10n/`, template `app_pt.arb`, output class `AppLocalizations` with `nullable-getter: false`. The generated `lib/l10n/app_localizations*.dart` files are checked in — edit the ARBs (all three locales) and run `flutter gen-l10n` rather than hand-editing them. An empty `lib/l10n/intl_en.arb` stub (gitignored) and an untracked `lib/generated/` folder can appear locally (Flutter Intl IDE plugin output); nothing imports them, and the stub makes `flutter gen-l10n` fail with "Multiple arb files with the same 'en' locale" — delete it before regenerating. Runtime locale is controlled by `LocaleProvider`.
+Configured by `l10n.yaml`: ARBs in `lib/l10n/`, template `app_pt.arb`, output class `AppLocalizations` with `nullable-getter: false`. The generated `lib/l10n/app_localizations*.dart` files are checked in — edit the ARBs (all three locales) and run `flutter gen-l10n` rather than hand-editing them. An empty `lib/l10n/intl_en.arb` stub (gitignored) and an untracked `lib/generated/` folder can appear locally (Flutter Intl IDE plugin output); nothing imports them, and the stub makes `flutter gen-l10n` fail with "Multiple arb files with the same 'en' locale" — delete it before regenerating. Runtime locale is controlled by `LocaleProvider`. In pt, CLDR's "one" category includes 0, so a plural with only `=1{…}`/`other{…}` renders the singular for zero ("1 JOGO" with no games) — give pt plurals an explicit `=0{…}`.
 
 ### Platform
 
