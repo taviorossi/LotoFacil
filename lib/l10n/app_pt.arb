@@ -1,20 +1,8 @@
 {
   "@@locale": "pt",
-  "appTitle": "Lotofácil Pro",
-  "@appTitle": {
-    "description": "Título do aplicativo"
-  },
-  "home": "Início",
-  "@home": {
-    "description": "Título da tela inicial"
-  },
   "games": "Jogos",
   "@games": {
     "description": "Título da aba de jogos"
-  },
-  "statistics": "Estatísticas",
-  "@statistics": {
-    "description": "Título da aba de estatísticas"
   },
   "more": "Mais",
   "@more": {
@@ -24,26 +12,9 @@
   "@generateGame": {
     "description": "Botão para gerar um jogo"
   },
-  "generateMultiple": "MÚLTIPLOS",
-  "@generateMultiple": {
-    "description": "Botão para gerar múltiplos jogos"
-  },
   "generateMultipleGames": "Gerar Múltiplos Jogos",
   "@generateMultipleGames": {
     "description": "Título do diálogo para gerar múltiplos jogos"
-  },
-  "gamesGenerated": "{count} jogos gerados com sucesso!",
-  "@gamesGenerated": {
-    "description": "Mensagem de sucesso ao gerar jogos",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "gameGenerated": "Jogo gerado com sucesso!",
-  "@gameGenerated": {
-    "description": "Mensagem de sucesso ao gerar um jogo"
   },
   "quantity": "Quantidade",
   "@quantity": {
@@ -53,42 +24,17 @@
   "@numbers": {
     "description": "Palavra números"
   },
-  "filters": "Filtros Avançados",
-  "@filters": {
-    "description": "Título dos filtros avançados"
-  },
   "fixedNumbers": "Números Fixos (Teimosinha)",
   "@fixedNumbers": {
     "description": "Título da seção de números fixos"
-  },
-  "fixedNumbersDescription": "Estes números SEMPRE aparecerão nos jogos.",
-  "@fixedNumbersDescription": {
-    "description": "Descrição dos números fixos"
   },
   "excludedNumbers": "Números Excluídos",
   "@excludedNumbers": {
     "description": "Título da seção de números excluídos"
   },
-  "excludedNumbersDescription": "Estes números NUNCA aparecerão nos jogos.",
-  "@excludedNumbersDescription": {
-    "description": "Descrição dos números excluídos"
-  },
   "clearFilters": "Limpar Filtros",
   "@clearFilters": {
     "description": "Botão para limpar filtros"
-  },
-  "confirm": "Confirmar",
-  "@confirm": {
-    "description": "Botão de confirmar"
-  },
-  "adjustFilters": "Ajuste os filtros para ter pelo menos {needed} números disponíveis",
-  "@adjustFilters": {
-    "description": "Mensagem para ajustar filtros",
-    "placeholders": {
-      "needed": {
-        "type": "int"
-      }
-    }
   },
   "strategy": "Estratégia",
   "@strategy": {
@@ -119,10 +65,6 @@
       }
     }
   },
-  "noGames": "Nenhum jogo gerado ainda",
-  "@noGames": {
-    "description": "Mensagem quando não há jogos"
-  },
   "checkGames": "Conferir jogos",
   "@checkGames": {
     "description": "Tooltip para conferir jogos"
@@ -140,10 +82,6 @@
       }
     }
   },
-  "updateStatistics": "Atualize as estatísticas para obter o último resultado",
-  "@updateStatistics": {
-    "description": "Mensagem para atualizar estatísticas"
-  },
   "selectContest": "Selecionar Concurso",
   "@selectContest": {
     "description": "Título da tela de seleção de concurso"
@@ -157,29 +95,9 @@
       }
     }
   },
-  "noContestsAvailable": "Nenhum concurso disponível",
-  "@noContestsAvailable": {
-    "description": "Mensagem quando não há concursos"
-  },
   "couldNotLoadContests": "Não foi possível carregar os concursos",
   "@couldNotLoadContests": {
     "description": "Mensagem de erro ao carregar concursos"
-  },
-  "detailedStatistics": "Estatísticas detalhadas",
-  "@detailedStatistics": {
-    "description": "Tooltip para estatísticas detalhadas"
-  },
-  "understood": "Entendi",
-  "@understood": {
-    "description": "Botão entendi"
-  },
-  "exportImport": "Exportar/Importar",
-  "@exportImport": {
-    "description": "Título da tela de exportar/importar"
-  },
-  "export": "Exportar",
-  "@export": {
-    "description": "Botão exportar"
   },
   "import": "Importar",
   "@import": {
@@ -193,21 +111,9 @@
   "@importSuccess": {
     "description": "Mensagem de sucesso ao importar"
   },
-  "exportError": "Erro ao exportar jogos",
-  "@exportError": {
-    "description": "Mensagem de erro ao exportar"
-  },
-  "importError": "Erro ao importar jogos",
-  "@importError": {
-    "description": "Mensagem de erro ao importar"
-  },
   "settings": "Configurações",
   "@settings": {
     "description": "Título da tela de configurações"
-  },
-  "appearance": "Aparência",
-  "@appearance": {
-    "description": "Título da seção de aparência"
   },
   "lightMode": "Modo Claro",
   "@lightMode": {
@@ -237,75 +143,9 @@
   "@spanish": {
     "description": "Espanhol"
   },
-  "wheelGenerator": "Gerar Sistema de Rodízio",
-  "@wheelGenerator": {
-    "description": "Título do diálogo de rodízio"
-  },
-  "abbreviatedWheel": "Rodízio Abreviado",
-  "@abbreviatedWheel": {
-    "description": "Rodízio abreviado"
-  },
-  "fullWheel": "Rodízio Completo",
-  "@fullWheel": {
-    "description": "Rodízio completo"
-  },
-  "maxGames": "Máximo de Jogos",
-  "@maxGames": {
-    "description": "Label para máximo de jogos"
-  },
-  "selectNumbers": "Selecione os números para o rodízio",
-  "@selectNumbers": {
-    "description": "Instrução para selecionar números"
-  },
-  "attention": "Atenção!",
-  "@attention": {
-    "description": "Título de atenção"
-  },
-  "fullWheelWillGenerate": "Rodízio completo gerará {count} jogos.",
-  "@fullWheelWillGenerate": {
-    "description": "Mensagem sobre rodízio completo",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "considerAbbreviated": "Isso pode ser muito! Considere usar rodízio abreviado.",
-  "@considerAbbreviated": {
-    "description": "Aviso sobre rodízio completo"
-  },
-  "wheelGeneratedSuccess": "Rodízio {type} gerado com sucesso!",
-  "@wheelGeneratedSuccess": {
-    "description": "Mensagem de sucesso ao gerar rodízio",
-    "placeholders": {
-      "type": {
-        "type": "String"
-      }
-    }
-  },
-  "abbreviated": "abreviado",
-  "@abbreviated": {
-    "description": "Abreviado"
-  },
-  "full": "completo",
-  "@full": {
-    "description": "Completo"
-  },
-  "aboutPatterns": "Sobre os Padrões",
-  "@aboutPatterns": {
-    "description": "Título do diálogo sobre padrões"
-  },
-  "patternsDescription": "Esta análise identifica padrões frequentes nos resultados históricos da Lotofácil, como sequências, clusters e pares de números que aparecem juntos com frequência. Use essas informações para criar jogos mais estratégicos.",
-  "@patternsDescription": {
-    "description": "Descrição dos padrões"
-  },
   "close": "Fechar",
   "@close": {
     "description": "Botão fechar"
-  },
-  "information": "Informações",
-  "@information": {
-    "description": "Tooltip de informações"
   },
   "error": "Erro",
   "@error": {
@@ -319,109 +159,9 @@
   "@noConnection": {
     "description": "Mensagem de sem conexão"
   },
-  "connectionTimeout": "Tempo de conexão esgotado",
-  "@connectionTimeout": {
-    "description": "Mensagem de timeout"
-  },
-  "errorLoadingData": "Erro ao buscar dados",
-  "@errorLoadingData": {
-    "description": "Mensagem de erro ao buscar dados"
-  },
-  "anErrorOccurred": "Ocorreu um erro",
-  "@anErrorOccurred": {
-    "description": "Mensagem genérica de erro"
-  },
-  "duplicateGame": "Jogo duplicado. Tente novamente.",
-  "@duplicateGame": {
-    "description": "Mensagem de jogo duplicado"
-  },
-  "similarGame": "Jogo muito similar. Tente novamente.",
-  "@similarGame": {
-    "description": "Mensagem de jogo similar"
-  },
-  "insufficientNumbers": "Não há números suficientes disponíveis",
-  "@insufficientNumbers": {
-    "description": "Mensagem de números insuficientes"
-  },
-  "selectMoreNumbers": "Selecione mais números",
-  "@selectMoreNumbers": {
-    "description": "Mensagem para selecionar mais números"
-  },
-  "quantityBetween": "Quantidade deve estar entre 15 e 20",
-  "@quantityBetween": {
-    "description": "Mensagem de validação de quantidade"
-  },
-  "fullWheelTooMany": "Rodízio completo geraria muitos jogos. Use rodízio abreviado ou selecione menos números.",
-  "@fullWheelTooMany": {
-    "description": "Mensagem de rodízio completo muito grande"
-  },
-  "fixedExcludedSame": "Números fixos e excluídos não podem ser os mesmos",
-  "@fixedExcludedSame": {
-    "description": "Mensagem de validação"
-  },
-  "fixedExceedsQuantity": "Quantidade de números fixos excede o tamanho do jogo",
-  "@fixedExceedsQuantity": {
-    "description": "Mensagem de validação"
-  },
-  "noNumbersAvailable": "Nenhum número disponível para seleção",
-  "@noNumbersAvailable": {
-    "description": "Mensagem de nenhum número disponível"
-  },
-  "errorImportingJSON": "Erro ao importar arquivo JSON",
-  "@errorImportingJSON": {
-    "description": "Mensagem de erro ao importar JSON"
-  },
-  "errorImportingCSV": "Erro ao importar arquivo CSV",
-  "@errorImportingCSV": {
-    "description": "Mensagem de erro ao importar CSV"
-  },
-  "needHistoricalResults": "É necessário ter resultados históricos para simulação",
-  "@needHistoricalResults": {
-    "description": "Mensagem de necessidade de resultados históricos"
-  },
-  "availableNumbers": "Números Disponíveis",
-  "@availableNumbers": {
-    "description": "Título de números disponíveis"
-  },
-  "insufficientNumbersWarning": "Atenção: Números Insuficientes",
-  "@insufficientNumbersWarning": {
-    "description": "Aviso de números insuficientes"
-  },
-  "available": "Disponíveis",
-  "@available": {
-    "description": "Label disponíveis"
-  },
-  "needed": "Necessários",
-  "@needed": {
-    "description": "Label necessários"
-  },
-  "attentionFilters": "Atenção: Com estes filtros, apenas {available} números estarão disponíveis, mas você precisa de {needed}. Ative outros filtros ou reduza a quantidade do jogo.",
-  "@attentionFilters": {
-    "description": "Mensagem de atenção sobre filtros",
-    "placeholders": {
-      "available": {
-        "type": "int"
-      },
-      "needed": {
-        "type": "int"
-      }
-    }
-  },
-  "quantityOfNumbers": "Quantidade de Números",
-  "@quantityOfNumbers": {
-    "description": "Título da quantidade de números"
-  },
   "generationStrategy": "Estratégia de Geração",
   "@generationStrategy": {
     "description": "Título da estratégia de geração"
-  },
-  "chooseStrategy": "Escolha como os números serão selecionados",
-  "@chooseStrategy": {
-    "description": "Descrição da escolha de estratégia"
-  },
-  "recentGames": "Jogos Recentes",
-  "@recentGames": {
-    "description": "Título de jogos recentes"
   },
   "totalGames": "Total de Jogos",
   "@totalGames": {
@@ -430,38 +170,6 @@
   "wins": "Vitórias",
   "@wins": {
     "description": "Label vitórias"
-  },
-  "bestScore": "Melhor Pontuação",
-  "@bestScore": {
-    "description": "Label melhor pontuação"
-  },
-  "myGames": "Meus Jogos",
-  "@myGames": {
-    "description": "Título da aba meus jogos"
-  },
-  "emptyStateNoGamesSubtitle": "Use os botões acima para gerar seus jogos",
-  "@emptyStateNoGamesSubtitle": {
-    "description": "Subtítulo do estado vazio quando não há jogos"
-  },
-  "emptyStateNoSearchResults": "Nenhum jogo encontrado",
-  "@emptyStateNoSearchResults": {
-    "description": "Título quando não há resultados de busca"
-  },
-  "emptyStateNoSearchResultsSubtitle": "Tente ajustar os filtros ou busca",
-  "@emptyStateNoSearchResultsSubtitle": {
-    "description": "Subtítulo quando não há resultados de busca"
-  },
-  "emptyStateClearFilters": "Limpar Filtros",
-  "@emptyStateClearFilters": {
-    "description": "Botão para limpar filtros no estado vazio"
-  },
-  "emptyStateNoData": "Nenhum dado disponível",
-  "@emptyStateNoData": {
-    "description": "Título quando não há dados"
-  },
-  "emptyStateNoDataSubtitle": "Atualize para carregar os dados mais recentes",
-  "@emptyStateNoDataSubtitle": {
-    "description": "Subtítulo quando não há dados"
   },
   "notifications": "Notificações",
   "@notifications": {
@@ -555,10 +263,6 @@
   "@theme": {
     "description": "Título do tema"
   },
-  "selectTheme": "Selecionar Tema",
-  "@selectTheme": {
-    "description": "Título do diálogo de seleção de tema"
-  },
   "hapticFeedback": "Feedback Háptico",
   "@hapticFeedback": {
     "description": "Título do feedback háptico"
@@ -583,41 +287,9 @@
   "@loading": {
     "description": "Texto de carregamento"
   },
-  "actions": "Ações",
-  "@actions": {
-    "description": "Título da seção de ações"
-  },
-  "settingsAndPreferences": "Ajustes e preferências",
-  "@settingsAndPreferences": {
-    "description": "Descrição de configurações"
-  },
-  "shareAndImportGames": "Compartilhar e importar jogos",
-  "@shareAndImportGames": {
-    "description": "Descrição de exportar/importar"
-  },
-  "chooseContestToCheck": "Escolher concurso para conferir jogos",
-  "@chooseContestToCheck": {
-    "description": "Descrição de selecionar concurso"
-  },
   "strategyComparison": "Comparação de Estratégias",
   "@strategyComparison": {
     "description": "Título de comparação de estratégias"
-  },
-  "strategyComparisonDescription": "Análise de performance por estratégia",
-  "@strategyComparisonDescription": {
-    "description": "Descrição de comparação de estratégias"
-  },
-  "correlationAnalysisDescription": "Correlações entre números",
-  "@correlationAnalysisDescription": {
-    "description": "Descrição de análise de correlação"
-  },
-  "patternPredictions": "Predições de Padrões",
-  "@patternPredictions": {
-    "description": "Título de predições de padrões"
-  },
-  "patternPredictionsDescription": "Padrões previstos para próximos sorteios",
-  "@patternPredictionsDescription": {
-    "description": "Descrição de predições de padrões"
   },
   "hot": "Quentes",
   "@hot": {
@@ -627,50 +299,6 @@
   "@cold": {
     "description": "Label de números frios"
   },
-  "numberThermometer": "Termômetro de Números",
-  "@numberThermometer": {
-    "description": "Título do termômetro de números"
-  },
-  "intelligenceXRay": "Raio-X da Inteligência",
-  "@intelligenceXRay": {
-    "description": "Título da tela de raio-x"
-  },
-  "trainingModel": "TREINANDO MODELO...",
-  "@trainingModel": {
-    "description": "Texto de treinamento do modelo"
-  },
-  "modelUpdated": "MODELO ATUALIZADO",
-  "@modelUpdated": {
-    "description": "Texto de modelo atualizado"
-  },
-  "contestLabel": "Concurso:",
-  "@contestLabel": {
-    "description": "Label de concurso"
-  },
-  "confidence": "CONFIANÇA",
-  "@confidence": {
-    "description": "Label de confiança"
-  },
-  "numberLabel": "Número",
-  "@numberLabel": {
-    "description": "Label de número"
-  },
-  "probability": "Prob:",
-  "@probability": {
-    "description": "Label de probabilidade"
-  },
-  "processing": "PROCESSANDO...",
-  "@processing": {
-    "description": "Texto de processamento"
-  },
-  "replayLearning": "REPRODUZIR APRENDIZADO",
-  "@replayLearning": {
-    "description": "Botão de reproduzir aprendizado"
-  },
-  "sortBy": "Ordenar por:",
-  "@sortBy": {
-    "description": "Label de ordenar por"
-  },
   "date": "Data",
   "@date": {
     "description": "Label de data"
@@ -678,18 +306,6 @@
   "points": "Pontos",
   "@points": {
     "description": "Label de pontos"
-  },
-  "numbersLabel": "Números",
-  "@numbersLabel": {
-    "description": "Label de números"
-  },
-  "showCoverageAnalysis": "Mostrar análise de cobertura",
-  "@showCoverageAnalysis": {
-    "description": "Texto de mostrar análise de cobertura"
-  },
-  "searchByNumbers": "Buscar por números...",
-  "@searchByNumbers": {
-    "description": "Placeholder de busca"
   },
   "share": "Compartilhar",
   "@share": {
@@ -702,10 +318,6 @@
   "lastResult": "Último resultado",
   "@lastResult": {
     "description": "Texto de último resultado"
-  },
-  "selectContestLabel": "Selecionar concurso",
-  "@selectContestLabel": {
-    "description": "Texto de selecionar concurso"
   },
   "gamesLabel": "jogo",
   "@gamesLabel": {
@@ -739,46 +351,6 @@
   "@pdfContest": {
     "description": "Label de concurso no PDF"
   },
-  "appSubtitle": "Gerador Inteligente de Jogos",
-  "@appSubtitle": {
-    "description": "Subtítulo do aplicativo na splash screen"
-  },
-  "loadingLocalData": "Carregando dados locais...",
-  "@loadingLocalData": {
-    "description": "Mensagem de carregamento de dados locais"
-  },
-  "loadingStatistics": "Carregando estatísticas...",
-  "@loadingStatistics": {
-    "description": "Mensagem de carregamento de estatísticas"
-  },
-  "finalizing": "Finalizando...",
-  "@finalizing": {
-    "description": "Mensagem de finalização do carregamento"
-  },
-  "loadingError": "Erro ao carregar. Continuando...",
-  "@loadingError": {
-    "description": "Mensagem de erro durante o carregamento"
-  },
-  "toggleTheme": "Alternar tema",
-  "@toggleTheme": {
-    "description": "Tooltip para alternar tema"
-  },
-  "updateStatisticsAPI": "Atualizar estatísticas da API",
-  "@updateStatisticsAPI": {
-    "description": "Tooltip para atualizar estatísticas da API"
-  },
-  "filtersAdvancedFormat": "Filtros Avançados ({fixed} Fixos, {excluded} Excluídos)",
-  "@filtersAdvancedFormat": {
-    "description": "Formato do botão de filtros avançados",
-    "placeholders": {
-      "fixed": {
-        "type": "int"
-      },
-      "excluded": {
-        "type": "int"
-      }
-    }
-  },
   "gameCount": "{count} jogos",
   "@gameCount": {
     "description": "Contagem de jogos",
@@ -787,10 +359,6 @@
         "type": "int"
       }
     }
-  },
-  "shareGamesTitle": "Meus Jogos da Lotofácil:\n\n",
-  "@shareGamesTitle": {
-    "description": "Título para compartilhar jogos"
   },
   "moreHello": "Olá!",
   "moreStartFirstGame": "COMECE GERANDO SEU PRIMEIRO JOGO",
@@ -827,12 +395,9 @@
   "moreExportImport": "Exportar / Importar jogos",
   "moreSelectContest": "Selecionar concurso",
   "moreAboutApp": "Sobre o app",
-  "moreRateApp": "Avalie o app",
   "aboutVersion": "Versão",
   "aboutDisclaimerTitle": "Aviso legal",
   "aboutDisclaimerBody": "O LotoGenius é um aplicativo independente, sem qualquer vínculo com a Caixa Econômica Federal ou com a Lotofácil. Os jogos gerados têm caráter exclusivamente recreativo e estatístico — não há garantia de prêmios. Jogue com responsabilidade.",
-  "aboutPrivacyPolicy": "Política de Privacidade",
-  "aboutOpenSourceLicenses": "Licenças de software",
   "shareAppMessage": "Confira o LotoGenius — gerador inteligente de jogos da Lotofácil!",
   "general": "Geral",
   "@general": {
@@ -886,15 +451,6 @@
   "@filterExcludeDecade3": {
     "description": "filterExcludeDecade3"
   },
-  "filterMaxGap": "Distância máxima: {gap}",
-  "@filterMaxGap": {
-    "description": "filterMaxGap",
-    "placeholders": {
-      "gap": {
-        "type": "int"
-      }
-    }
-  },
   "clearAllFilters": "Limpar todos os filtros",
   "@clearAllFilters": {
     "description": "clearAllFilters"
@@ -914,10 +470,6 @@
   "noDataAvailable": "Nenhum dado disponível",
   "@noDataAvailable": {
     "description": "noDataAvailable"
-  },
-  "strategyNoData": "Nenhum dado disponível",
-  "@strategyNoData": {
-    "description": "strategyNoData"
   },
   "strategyNoDataSubtitle": "Gere jogos com diferentes estratégias\npara ver comparações",
   "@strategyNoDataSubtitle": {
@@ -1166,10 +718,6 @@
   "gameDetailNotPrized": "Não premiado\ndesta vez",
   "@gameDetailNotPrized": {
     "description": "gameDetailNotPrized"
-  },
-  "compare": "Comparar",
-  "@compare": {
-    "description": "compare"
   },
   "delete": "Excluir",
   "@delete": {
@@ -1927,10 +1475,6 @@
   "splashTagline": "SUA SORTE, CALCULADA",
   "@splashTagline": {
     "description": "splashTagline"
-  },
-  "corrCorrelationLower": "correlação",
-  "@corrCorrelationLower": {
-    "description": "corrCorrelationLower"
   },
   "scWinsPercent": "{rate}% vitórias",
   "@scWinsPercent": {

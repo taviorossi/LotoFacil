@@ -46,3 +46,7 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Generated locally (Flutter Intl IDE plugin output, Android build dir).
+/lib/generated/
+/android/build/

@@ -1,51 +1,20 @@
 {
   "@@locale": "en",
-  "appTitle": "Lotofácil Pro",
-  "home": "Home",
-  "@home": {
-    "description": "Home screen title"
-  },
   "games": "Games",
   "@games": {
     "description": "Games tab title"
-  },
-  "statistics": "Statistics",
-  "@statistics": {
-    "description": "Statistics tab title"
   },
   "more": "More",
   "@more": {
     "description": "More tab title"
   },
   "generateGame": "GENERATE GAME",
-  "generateMultiple": "MULTIPLE",
   "generateMultipleGames": "Generate Multiple Games",
-  "gamesGenerated": "{count} games generated successfully!",
-  "@gamesGenerated": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "gameGenerated": "Game generated successfully!",
   "quantity": "Quantity",
   "numbers": "numbers",
-  "filters": "Advanced Filters",
   "fixedNumbers": "Fixed Numbers (Stubborn)",
-  "fixedNumbersDescription": "These numbers will ALWAYS appear in games.",
   "excludedNumbers": "Excluded Numbers",
-  "excludedNumbersDescription": "These numbers will NEVER appear in games.",
   "clearFilters": "Clear Filters",
-  "confirm": "Confirm",
-  "adjustFilters": "Adjust filters to have at least {needed} numbers available",
-  "@adjustFilters": {
-    "placeholders": {
-      "needed": {
-        "type": "int"
-      }
-    }
-  },
   "strategy": "Strategy",
   "conservative": "Conservative",
   "balanced": "Balanced",
@@ -59,7 +28,6 @@
       }
     }
   },
-  "noGames": "No games generated yet",
   "checkGames": "Check games",
   "clearChecks": "Clear checks",
   "checkWithContest": "Games checked with contest {number}",
@@ -70,7 +38,6 @@
       }
     }
   },
-  "updateStatistics": "Update statistics to get the latest result",
   "selectContest": "Select Contest",
   "contest": "Contest {number}",
   "@contest": {
@@ -80,19 +47,11 @@
       }
     }
   },
-  "noContestsAvailable": "No contests available",
   "couldNotLoadContests": "Could not load contests",
-  "detailedStatistics": "Detailed statistics",
-  "understood": "Got it",
-  "exportImport": "Export/Import",
-  "export": "Export",
   "import": "Import",
   "exportSuccess": "Games exported successfully!",
   "importSuccess": "Games imported successfully!",
-  "exportError": "Error exporting games",
-  "importError": "Error importing games",
   "settings": "Settings",
-  "appearance": "Appearance",
   "lightMode": "Light Mode",
   "darkMode": "Dark Mode",
   "systemMode": "Follow System",
@@ -100,121 +59,28 @@
   "portuguese": "Portuguese",
   "english": "English",
   "spanish": "Spanish",
-  "wheelGenerator": "Generate Wheel System",
-  "abbreviatedWheel": "Abbreviated Wheel",
-  "fullWheel": "Full Wheel",
-  "maxGames": "Max Games",
-  "selectNumbers": "Select numbers for the wheel",
-  "attention": "Attention!",
-  "fullWheelWillGenerate": "Full wheel will generate {count} games.",
-  "@fullWheelWillGenerate": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "considerAbbreviated": "This might be too much! Consider using abbreviated wheel.",
-  "wheelGeneratedSuccess": "{type} wheel generated successfully!",
-  "@wheelGeneratedSuccess": {
-    "placeholders": {
-      "type": {
-        "type": "String"
-      }
-    }
-  },
-  "abbreviated": "abbreviated",
-  "full": "full",
-  "aboutPatterns": "About Patterns",
-  "patternsDescription": "This analysis identifies frequent patterns in historical Lotofácil results, such as sequences, clusters, and number pairs that appear together frequently. Use this information to create more strategic games.",
   "close": "Close",
-  "information": "Information",
   "error": "Error",
   "tryAgain": "Try Again",
   "noConnection": "No internet connection",
-  "connectionTimeout": "Connection timeout",
-  "errorLoadingData": "Error loading data",
-  "anErrorOccurred": "An error occurred",
-  "duplicateGame": "Duplicate game. Try again.",
-  "similarGame": "Game too similar. Try again.",
-  "insufficientNumbers": "Insufficient numbers available",
-  "selectMoreNumbers": "Select more numbers",
-  "quantityBetween": "Quantity must be between 15 and 20",
-  "fullWheelTooMany": "Full wheel would generate too many games. Use abbreviated wheel or select fewer numbers.",
-  "fixedExcludedSame": "Fixed and excluded numbers cannot be the same",
-  "fixedExceedsQuantity": "Number of fixed numbers exceeds game size",
-  "noNumbersAvailable": "No numbers available for selection",
-  "errorImportingJSON": "Error importing JSON file",
-  "errorImportingCSV": "Error importing CSV file",
-  "needHistoricalResults": "Historical results are needed for simulation",
-  "availableNumbers": "Available Numbers",
-  "insufficientNumbersWarning": "Warning: Insufficient Numbers",
-  "available": "Available",
-  "needed": "Needed",
-  "attentionFilters": "Attention: With these filters, only {available} numbers will be available, but you need {needed}. Enable other filters or reduce the game quantity.",
-  "@attentionFilters": {
-    "placeholders": {
-      "available": {
-        "type": "int"
-      },
-      "needed": {
-        "type": "int"
-      }
-    }
-  },
-  "quantityOfNumbers": "Number Quantity",
   "generationStrategy": "Generation Strategy",
-  "chooseStrategy": "Choose how numbers will be selected",
-  "recentGames": "Recent Games",
   "totalGames": "Total Games",
   "wins": "Wins",
-  "bestScore": "Best Score",
-  "myGames": "My Games",
-  "emptyStateNoGamesSubtitle": "Use the buttons above to generate your games",
-  "emptyStateNoSearchResults": "No games found",
-  "emptyStateNoSearchResultsSubtitle": "Try adjusting filters or search",
-  "emptyStateClearFilters": "Clear Filters",
-  "emptyStateNoData": "No data available",
-  "emptyStateNoDataSubtitle": "Refresh to load the latest data",
   "theme": "Theme",
-  "selectTheme": "Select Theme",
   "hapticFeedback": "Haptic Feedback",
   "hapticFeedbackDescription": "Vibration when touching elements",
   "about": "About",
   "appDescription": "Statistics-based game generator",
   "version": "Version",
   "loading": "Loading...",
-  "actions": "Actions",
-  "settingsAndPreferences": "Settings and preferences",
-  "shareAndImportGames": "Share and import games",
-  "chooseContestToCheck": "Choose contest to check games",
   "strategyComparison": "Strategy Comparison",
-  "strategyComparisonDescription": "Performance analysis by strategy",
-  "correlationAnalysisDescription": "Correlations between numbers",
-  "patternPredictions": "Pattern Predictions",
-  "patternPredictionsDescription": "Predicted patterns for next draws",
   "hot": "Hot",
   "cold": "Cold",
-  "numberThermometer": "Number Thermometer",
-  "intelligenceXRay": "Intelligence X-Ray",
-  "trainingModel": "TRAINING MODEL...",
-  "modelUpdated": "MODEL UPDATED",
-  "contestLabel": "Contest:",
-  "confidence": "CONFIDENCE",
-  "numberLabel": "Number",
-  "probability": "Prob:",
-  "processing": "PROCESSING...",
-  "replayLearning": "REPLAY LEARNING",
-  "sortBy": "Sort by:",
   "date": "Date",
   "points": "Points",
-  "numbersLabel": "Numbers",
-  "showCoverageAnalysis": "Show coverage analysis",
-  "searchByNumbers": "Search by numbers...",
   "share": "Share",
   "clear": "Clear",
   "lastResult": "Last result",
-  "selectContestLabel": "Select contest",
   "gamesLabel": "game",
   "gamesLabelPlural": "games",
   "csvHeader": "Game,Numbers,Creation Date,Points,Contest",
@@ -223,26 +89,6 @@
   "pdfGeneratedBy": "Generated by LotoGenius",
   "pdfNumbers": "Numbers",
   "pdfContest": "Contest",
-  "appSubtitle": "Smart Game Generator",
-  "@appSubtitle": {
-    "description": "App subtitle on splash screen"
-  },
-  "loadingLocalData": "Loading local data...",
-  "@loadingLocalData": {
-    "description": "Loading local data message"
-  },
-  "loadingStatistics": "Loading statistics...",
-  "@loadingStatistics": {
-    "description": "Loading statistics message"
-  },
-  "finalizing": "Finalizing...",
-  "@finalizing": {
-    "description": "Finalizing loading message"
-  },
-  "loadingError": "Error loading. Continuing...",
-  "@loadingError": {
-    "description": "Error during loading message"
-  },
   "notifications": "Notifications",
   "@notifications": {
     "description": "Notifications section title"
@@ -279,26 +125,6 @@
   "@prizeNotificationsDescription": {
     "description": "Prize notifications description"
   },
-  "toggleTheme": "Toggle theme",
-  "@toggleTheme": {
-    "description": "Tooltip to toggle theme"
-  },
-  "updateStatisticsAPI": "Update statistics from API",
-  "@updateStatisticsAPI": {
-    "description": "Tooltip to update statistics from API"
-  },
-  "filtersAdvancedFormat": "Advanced Filters ({fixed} Fixed, {excluded} Excluded)",
-  "@filtersAdvancedFormat": {
-    "description": "Advanced filters button format",
-    "placeholders": {
-      "fixed": {
-        "type": "int"
-      },
-      "excluded": {
-        "type": "int"
-      }
-    }
-  },
   "gameCount": "{count} games",
   "@gameCount": {
     "description": "Game count",
@@ -307,10 +133,6 @@
         "type": "int"
       }
     }
-  },
-  "shareGamesTitle": "My Lotofácil Games:\n\n",
-  "@shareGamesTitle": {
-    "description": "Title for sharing games"
   },
   "moreHello": "Hello!",
   "moreStartFirstGame": "START BY GENERATING YOUR FIRST GAME",
@@ -347,12 +169,9 @@
   "moreExportImport": "Export / Import games",
   "moreSelectContest": "Select contest",
   "moreAboutApp": "About the app",
-  "moreRateApp": "Rate the app",
   "aboutVersion": "Version",
   "aboutDisclaimerTitle": "Disclaimer",
   "aboutDisclaimerBody": "LotoGenius is an independent app and is not affiliated with Caixa Econômica Federal or Lotofácil. Generated games are for entertainment and statistical analysis only — no prizes are guaranteed. Play responsibly.",
-  "aboutPrivacyPolicy": "Privacy Policy",
-  "aboutOpenSourceLicenses": "Open-source licenses",
   "shareAppMessage": "Check out LotoGenius — a smart Lotofácil game generator!",
   "general": "General",
   "@general": {
@@ -406,15 +225,6 @@
   "@filterExcludeDecade3": {
     "description": "filterExcludeDecade3"
   },
-  "filterMaxGap": "Max gap: {gap}",
-  "@filterMaxGap": {
-    "description": "filterMaxGap",
-    "placeholders": {
-      "gap": {
-        "type": "int"
-      }
-    }
-  },
   "clearAllFilters": "Clear all filters",
   "@clearAllFilters": {
     "description": "clearAllFilters"
@@ -434,10 +244,6 @@
   "noDataAvailable": "No data available",
   "@noDataAvailable": {
     "description": "noDataAvailable"
-  },
-  "strategyNoData": "No data available",
-  "@strategyNoData": {
-    "description": "strategyNoData"
   },
   "strategyNoDataSubtitle": "Generate games with different strategies\nto see comparisons",
   "@strategyNoDataSubtitle": {
@@ -687,10 +493,6 @@
   "@gameDetailNotPrized": {
     "description": "gameDetailNotPrized"
   },
-  "compare": "Compare",
-  "@compare": {
-    "description": "compare"
-  },
   "delete": "Delete",
   "@delete": {
     "description": "delete"
@@ -916,7 +718,6 @@
   "cmpPtsUnit": "pts",
   "cmpNoPrize": "No prize",
   "splashTagline": "YOUR LUCK, CALCULATED",
-  "corrCorrelationLower": "correlation",
   "scWinsPercent": "{rate}% wins",
   "ptsValue": "{value} pts",
   "scWinningGamesCount": "{count} winning games (11+ points)",

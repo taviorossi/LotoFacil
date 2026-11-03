@@ -9,16 +9,7 @@ class AppLocalizationsPt extends AppLocalizations {
   AppLocalizationsPt([String locale = 'pt']) : super(locale);
 
   @override
-  String get appTitle => 'Lotofácil Pro';
-
-  @override
-  String get home => 'Início';
-
-  @override
   String get games => 'Jogos';
-
-  @override
-  String get statistics => 'Estatísticas';
 
   @override
   String get more => 'Mais';
@@ -27,18 +18,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get generateGame => 'GERAR JOGO';
 
   @override
-  String get generateMultiple => 'MÚLTIPLOS';
-
-  @override
   String get generateMultipleGames => 'Gerar Múltiplos Jogos';
-
-  @override
-  String gamesGenerated(int count) {
-    return '$count jogos gerados com sucesso!';
-  }
-
-  @override
-  String get gameGenerated => 'Jogo gerado com sucesso!';
 
   @override
   String get quantity => 'Quantidade';
@@ -47,32 +27,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get numbers => 'números';
 
   @override
-  String get filters => 'Filtros Avançados';
-
-  @override
   String get fixedNumbers => 'Números Fixos (Teimosinha)';
-
-  @override
-  String get fixedNumbersDescription =>
-      'Estes números SEMPRE aparecerão nos jogos.';
 
   @override
   String get excludedNumbers => 'Números Excluídos';
 
   @override
-  String get excludedNumbersDescription =>
-      'Estes números NUNCA aparecerão nos jogos.';
-
-  @override
   String get clearFilters => 'Limpar Filtros';
-
-  @override
-  String get confirm => 'Confirmar';
-
-  @override
-  String adjustFilters(int needed) {
-    return 'Ajuste os filtros para ter pelo menos $needed números disponíveis';
-  }
 
   @override
   String get strategy => 'Estratégia';
@@ -95,9 +56,6 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get noGames => 'Nenhum jogo gerado ainda';
-
-  @override
   String get checkGames => 'Conferir jogos';
 
   @override
@@ -109,10 +67,6 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get updateStatistics =>
-      'Atualize as estatísticas para obter o último resultado';
-
-  @override
   String get selectContest => 'Selecionar Concurso';
 
   @override
@@ -121,22 +75,7 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get noContestsAvailable => 'Nenhum concurso disponível';
-
-  @override
   String get couldNotLoadContests => 'Não foi possível carregar os concursos';
-
-  @override
-  String get detailedStatistics => 'Estatísticas detalhadas';
-
-  @override
-  String get understood => 'Entendi';
-
-  @override
-  String get exportImport => 'Exportar/Importar';
-
-  @override
-  String get export => 'Exportar';
 
   @override
   String get import => 'Importar';
@@ -148,16 +87,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get importSuccess => 'Jogos importados com sucesso!';
 
   @override
-  String get exportError => 'Erro ao exportar jogos';
-
-  @override
-  String get importError => 'Erro ao importar jogos';
-
-  @override
   String get settings => 'Configurações';
-
-  @override
-  String get appearance => 'Aparência';
 
   @override
   String get lightMode => 'Modo Claro';
@@ -181,55 +111,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get spanish => 'Espanhol';
 
   @override
-  String get wheelGenerator => 'Gerar Sistema de Rodízio';
-
-  @override
-  String get abbreviatedWheel => 'Rodízio Abreviado';
-
-  @override
-  String get fullWheel => 'Rodízio Completo';
-
-  @override
-  String get maxGames => 'Máximo de Jogos';
-
-  @override
-  String get selectNumbers => 'Selecione os números para o rodízio';
-
-  @override
-  String get attention => 'Atenção!';
-
-  @override
-  String fullWheelWillGenerate(int count) {
-    return 'Rodízio completo gerará $count jogos.';
-  }
-
-  @override
-  String get considerAbbreviated =>
-      'Isso pode ser muito! Considere usar rodízio abreviado.';
-
-  @override
-  String wheelGeneratedSuccess(String type) {
-    return 'Rodízio $type gerado com sucesso!';
-  }
-
-  @override
-  String get abbreviated => 'abreviado';
-
-  @override
-  String get full => 'completo';
-
-  @override
-  String get aboutPatterns => 'Sobre os Padrões';
-
-  @override
-  String get patternsDescription =>
-      'Esta análise identifica padrões frequentes nos resultados históricos da Lotofácil, como sequências, clusters e pares de números que aparecem juntos com frequência. Use essas informações para criar jogos mais estratégicos.';
-
-  @override
   String get close => 'Fechar';
-
-  @override
-  String get information => 'Informações';
 
   @override
   String get error => 'Erro';
@@ -241,115 +123,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get noConnection => 'Sem conexão com a internet';
 
   @override
-  String get connectionTimeout => 'Tempo de conexão esgotado';
-
-  @override
-  String get errorLoadingData => 'Erro ao buscar dados';
-
-  @override
-  String get anErrorOccurred => 'Ocorreu um erro';
-
-  @override
-  String get duplicateGame => 'Jogo duplicado. Tente novamente.';
-
-  @override
-  String get similarGame => 'Jogo muito similar. Tente novamente.';
-
-  @override
-  String get insufficientNumbers => 'Não há números suficientes disponíveis';
-
-  @override
-  String get selectMoreNumbers => 'Selecione mais números';
-
-  @override
-  String get quantityBetween => 'Quantidade deve estar entre 15 e 20';
-
-  @override
-  String get fullWheelTooMany =>
-      'Rodízio completo geraria muitos jogos. Use rodízio abreviado ou selecione menos números.';
-
-  @override
-  String get fixedExcludedSame =>
-      'Números fixos e excluídos não podem ser os mesmos';
-
-  @override
-  String get fixedExceedsQuantity =>
-      'Quantidade de números fixos excede o tamanho do jogo';
-
-  @override
-  String get noNumbersAvailable => 'Nenhum número disponível para seleção';
-
-  @override
-  String get errorImportingJSON => 'Erro ao importar arquivo JSON';
-
-  @override
-  String get errorImportingCSV => 'Erro ao importar arquivo CSV';
-
-  @override
-  String get needHistoricalResults =>
-      'É necessário ter resultados históricos para simulação';
-
-  @override
-  String get availableNumbers => 'Números Disponíveis';
-
-  @override
-  String get insufficientNumbersWarning => 'Atenção: Números Insuficientes';
-
-  @override
-  String get available => 'Disponíveis';
-
-  @override
-  String get needed => 'Necessários';
-
-  @override
-  String attentionFilters(int available, int needed) {
-    return 'Atenção: Com estes filtros, apenas $available números estarão disponíveis, mas você precisa de $needed. Ative outros filtros ou reduza a quantidade do jogo.';
-  }
-
-  @override
-  String get quantityOfNumbers => 'Quantidade de Números';
-
-  @override
   String get generationStrategy => 'Estratégia de Geração';
-
-  @override
-  String get chooseStrategy => 'Escolha como os números serão selecionados';
-
-  @override
-  String get recentGames => 'Jogos Recentes';
 
   @override
   String get totalGames => 'Total de Jogos';
 
   @override
   String get wins => 'Vitórias';
-
-  @override
-  String get bestScore => 'Melhor Pontuação';
-
-  @override
-  String get myGames => 'Meus Jogos';
-
-  @override
-  String get emptyStateNoGamesSubtitle =>
-      'Use os botões acima para gerar seus jogos';
-
-  @override
-  String get emptyStateNoSearchResults => 'Nenhum jogo encontrado';
-
-  @override
-  String get emptyStateNoSearchResultsSubtitle =>
-      'Tente ajustar os filtros ou busca';
-
-  @override
-  String get emptyStateClearFilters => 'Limpar Filtros';
-
-  @override
-  String get emptyStateNoData => 'Nenhum dado disponível';
-
-  @override
-  String get emptyStateNoDataSubtitle =>
-      'Atualize para carregar os dados mais recentes';
 
   @override
   String get notifications => 'Notificações';
@@ -412,9 +192,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get theme => 'Tema';
 
   @override
-  String get selectTheme => 'Selecionar Tema';
-
-  @override
   String get hapticFeedback => 'Feedback Háptico';
 
   @override
@@ -433,33 +210,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get loading => 'Carregando...';
 
   @override
-  String get actions => 'Ações';
-
-  @override
-  String get settingsAndPreferences => 'Ajustes e preferências';
-
-  @override
-  String get shareAndImportGames => 'Compartilhar e importar jogos';
-
-  @override
-  String get chooseContestToCheck => 'Escolher concurso para conferir jogos';
-
-  @override
   String get strategyComparison => 'Comparação de Estratégias';
-
-  @override
-  String get strategyComparisonDescription =>
-      'Análise de performance por estratégia';
-
-  @override
-  String get correlationAnalysisDescription => 'Correlações entre números';
-
-  @override
-  String get patternPredictions => 'Predições de Padrões';
-
-  @override
-  String get patternPredictionsDescription =>
-      'Padrões previstos para próximos sorteios';
 
   @override
   String get hot => 'Quentes';
@@ -468,52 +219,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get cold => 'Frios';
 
   @override
-  String get numberThermometer => 'Termômetro de Números';
-
-  @override
-  String get intelligenceXRay => 'Raio-X da Inteligência';
-
-  @override
-  String get trainingModel => 'TREINANDO MODELO...';
-
-  @override
-  String get modelUpdated => 'MODELO ATUALIZADO';
-
-  @override
-  String get contestLabel => 'Concurso:';
-
-  @override
-  String get confidence => 'CONFIANÇA';
-
-  @override
-  String get numberLabel => 'Número';
-
-  @override
-  String get probability => 'Prob:';
-
-  @override
-  String get processing => 'PROCESSANDO...';
-
-  @override
-  String get replayLearning => 'REPRODUZIR APRENDIZADO';
-
-  @override
-  String get sortBy => 'Ordenar por:';
-
-  @override
   String get date => 'Data';
 
   @override
   String get points => 'Pontos';
-
-  @override
-  String get numbersLabel => 'Números';
-
-  @override
-  String get showCoverageAnalysis => 'Mostrar análise de cobertura';
-
-  @override
-  String get searchByNumbers => 'Buscar por números...';
 
   @override
   String get share => 'Compartilhar';
@@ -523,9 +232,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get lastResult => 'Último resultado';
-
-  @override
-  String get selectContestLabel => 'Selecionar concurso';
 
   @override
   String get gamesLabel => 'jogo';
@@ -552,38 +258,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get pdfContest => 'Concurso';
 
   @override
-  String get appSubtitle => 'Gerador Inteligente de Jogos';
-
-  @override
-  String get loadingLocalData => 'Carregando dados locais...';
-
-  @override
-  String get loadingStatistics => 'Carregando estatísticas...';
-
-  @override
-  String get finalizing => 'Finalizando...';
-
-  @override
-  String get loadingError => 'Erro ao carregar. Continuando...';
-
-  @override
-  String get toggleTheme => 'Alternar tema';
-
-  @override
-  String get updateStatisticsAPI => 'Atualizar estatísticas da API';
-
-  @override
-  String filtersAdvancedFormat(int fixed, int excluded) {
-    return 'Filtros Avançados ($fixed Fixos, $excluded Excluídos)';
-  }
-
-  @override
   String gameCount(int count) {
     return '$count jogos';
   }
-
-  @override
-  String get shareGamesTitle => 'Meus Jogos da Lotofácil:\n\n';
 
   @override
   String get moreHello => 'Olá!';
@@ -644,9 +321,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get moreAboutApp => 'Sobre o app';
 
   @override
-  String get moreRateApp => 'Avalie o app';
-
-  @override
   String get aboutVersion => 'Versão';
 
   @override
@@ -655,12 +329,6 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get aboutDisclaimerBody =>
       'O LotoGenius é um aplicativo independente, sem qualquer vínculo com a Caixa Econômica Federal ou com a Lotofácil. Os jogos gerados têm caráter exclusivamente recreativo e estatístico — não há garantia de prêmios. Jogue com responsabilidade.';
-
-  @override
-  String get aboutPrivacyPolicy => 'Política de Privacidade';
-
-  @override
-  String get aboutOpenSourceLicenses => 'Licenças de software';
 
   @override
   String get shareAppMessage =>
@@ -703,11 +371,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get filterExcludeDecade3 => 'Excluir 3ª dezena (20–25)';
 
   @override
-  String filterMaxGap(int gap) {
-    return 'Distância máxima: $gap';
-  }
-
-  @override
   String get clearAllFilters => 'Limpar todos os filtros';
 
   @override
@@ -721,9 +384,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get noDataAvailable => 'Nenhum dado disponível';
-
-  @override
-  String get strategyNoData => 'Nenhum dado disponível';
 
   @override
   String get strategyNoDataSubtitle =>
@@ -892,9 +552,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get gameDetailNotPrized => 'Não premiado\ndesta vez';
-
-  @override
-  String get compare => 'Comparar';
 
   @override
   String get delete => 'Excluir';
@@ -1415,9 +1072,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get splashTagline => 'SUA SORTE, CALCULADA';
-
-  @override
-  String get corrCorrelationLower => 'correlação';
 
   @override
   String scWinsPercent(String rate) {

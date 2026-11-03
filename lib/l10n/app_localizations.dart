@@ -100,29 +100,11 @@ abstract class AppLocalizations {
     Locale('pt')
   ];
 
-  /// Título do aplicativo
-  ///
-  /// In pt, this message translates to:
-  /// **'Lotofácil Pro'**
-  String get appTitle;
-
-  /// Título da tela inicial
-  ///
-  /// In pt, this message translates to:
-  /// **'Início'**
-  String get home;
-
   /// Título da aba de jogos
   ///
   /// In pt, this message translates to:
   /// **'Jogos'**
   String get games;
-
-  /// Título da aba de estatísticas
-  ///
-  /// In pt, this message translates to:
-  /// **'Estatísticas'**
-  String get statistics;
 
   /// Título da aba mais
   ///
@@ -136,29 +118,11 @@ abstract class AppLocalizations {
   /// **'GERAR JOGO'**
   String get generateGame;
 
-  /// Botão para gerar múltiplos jogos
-  ///
-  /// In pt, this message translates to:
-  /// **'MÚLTIPLOS'**
-  String get generateMultiple;
-
   /// Título do diálogo para gerar múltiplos jogos
   ///
   /// In pt, this message translates to:
   /// **'Gerar Múltiplos Jogos'**
   String get generateMultipleGames;
-
-  /// Mensagem de sucesso ao gerar jogos
-  ///
-  /// In pt, this message translates to:
-  /// **'{count} jogos gerados com sucesso!'**
-  String gamesGenerated(int count);
-
-  /// Mensagem de sucesso ao gerar um jogo
-  ///
-  /// In pt, this message translates to:
-  /// **'Jogo gerado com sucesso!'**
-  String get gameGenerated;
 
   /// Label para quantidade de números
   ///
@@ -172,23 +136,11 @@ abstract class AppLocalizations {
   /// **'números'**
   String get numbers;
 
-  /// Título dos filtros avançados
-  ///
-  /// In pt, this message translates to:
-  /// **'Filtros Avançados'**
-  String get filters;
-
   /// Título da seção de números fixos
   ///
   /// In pt, this message translates to:
   /// **'Números Fixos (Teimosinha)'**
   String get fixedNumbers;
-
-  /// Descrição dos números fixos
-  ///
-  /// In pt, this message translates to:
-  /// **'Estes números SEMPRE aparecerão nos jogos.'**
-  String get fixedNumbersDescription;
 
   /// Título da seção de números excluídos
   ///
@@ -196,29 +148,11 @@ abstract class AppLocalizations {
   /// **'Números Excluídos'**
   String get excludedNumbers;
 
-  /// Descrição dos números excluídos
-  ///
-  /// In pt, this message translates to:
-  /// **'Estes números NUNCA aparecerão nos jogos.'**
-  String get excludedNumbersDescription;
-
   /// Botão para limpar filtros
   ///
   /// In pt, this message translates to:
   /// **'Limpar Filtros'**
   String get clearFilters;
-
-  /// Botão de confirmar
-  ///
-  /// In pt, this message translates to:
-  /// **'Confirmar'**
-  String get confirm;
-
-  /// Mensagem para ajustar filtros
-  ///
-  /// In pt, this message translates to:
-  /// **'Ajuste os filtros para ter pelo menos {needed} números disponíveis'**
-  String adjustFilters(int needed);
 
   /// Label para estratégia
   ///
@@ -256,12 +190,6 @@ abstract class AppLocalizations {
   /// **'Jogos Gerados ({count})'**
   String generatedGames(int count);
 
-  /// Mensagem quando não há jogos
-  ///
-  /// In pt, this message translates to:
-  /// **'Nenhum jogo gerado ainda'**
-  String get noGames;
-
   /// Tooltip para conferir jogos
   ///
   /// In pt, this message translates to:
@@ -280,12 +208,6 @@ abstract class AppLocalizations {
   /// **'Jogos conferidos com concurso {number}'**
   String checkWithContest(int number);
 
-  /// Mensagem para atualizar estatísticas
-  ///
-  /// In pt, this message translates to:
-  /// **'Atualize as estatísticas para obter o último resultado'**
-  String get updateStatistics;
-
   /// Título da tela de seleção de concurso
   ///
   /// In pt, this message translates to:
@@ -298,41 +220,11 @@ abstract class AppLocalizations {
   /// **'Concurso {number}'**
   String contest(int number);
 
-  /// Mensagem quando não há concursos
-  ///
-  /// In pt, this message translates to:
-  /// **'Nenhum concurso disponível'**
-  String get noContestsAvailable;
-
   /// Mensagem de erro ao carregar concursos
   ///
   /// In pt, this message translates to:
   /// **'Não foi possível carregar os concursos'**
   String get couldNotLoadContests;
-
-  /// Tooltip para estatísticas detalhadas
-  ///
-  /// In pt, this message translates to:
-  /// **'Estatísticas detalhadas'**
-  String get detailedStatistics;
-
-  /// Botão entendi
-  ///
-  /// In pt, this message translates to:
-  /// **'Entendi'**
-  String get understood;
-
-  /// Título da tela de exportar/importar
-  ///
-  /// In pt, this message translates to:
-  /// **'Exportar/Importar'**
-  String get exportImport;
-
-  /// Botão exportar
-  ///
-  /// In pt, this message translates to:
-  /// **'Exportar'**
-  String get export;
 
   /// Botão importar
   ///
@@ -352,29 +244,11 @@ abstract class AppLocalizations {
   /// **'Jogos importados com sucesso!'**
   String get importSuccess;
 
-  /// Mensagem de erro ao exportar
-  ///
-  /// In pt, this message translates to:
-  /// **'Erro ao exportar jogos'**
-  String get exportError;
-
-  /// Mensagem de erro ao importar
-  ///
-  /// In pt, this message translates to:
-  /// **'Erro ao importar jogos'**
-  String get importError;
-
   /// Título da tela de configurações
   ///
   /// In pt, this message translates to:
   /// **'Configurações'**
   String get settings;
-
-  /// Título da seção de aparência
-  ///
-  /// In pt, this message translates to:
-  /// **'Aparência'**
-  String get appearance;
 
   /// Modo claro
   ///
@@ -418,95 +292,11 @@ abstract class AppLocalizations {
   /// **'Espanhol'**
   String get spanish;
 
-  /// Título do diálogo de rodízio
-  ///
-  /// In pt, this message translates to:
-  /// **'Gerar Sistema de Rodízio'**
-  String get wheelGenerator;
-
-  /// Rodízio abreviado
-  ///
-  /// In pt, this message translates to:
-  /// **'Rodízio Abreviado'**
-  String get abbreviatedWheel;
-
-  /// Rodízio completo
-  ///
-  /// In pt, this message translates to:
-  /// **'Rodízio Completo'**
-  String get fullWheel;
-
-  /// Label para máximo de jogos
-  ///
-  /// In pt, this message translates to:
-  /// **'Máximo de Jogos'**
-  String get maxGames;
-
-  /// Instrução para selecionar números
-  ///
-  /// In pt, this message translates to:
-  /// **'Selecione os números para o rodízio'**
-  String get selectNumbers;
-
-  /// Título de atenção
-  ///
-  /// In pt, this message translates to:
-  /// **'Atenção!'**
-  String get attention;
-
-  /// Mensagem sobre rodízio completo
-  ///
-  /// In pt, this message translates to:
-  /// **'Rodízio completo gerará {count} jogos.'**
-  String fullWheelWillGenerate(int count);
-
-  /// Aviso sobre rodízio completo
-  ///
-  /// In pt, this message translates to:
-  /// **'Isso pode ser muito! Considere usar rodízio abreviado.'**
-  String get considerAbbreviated;
-
-  /// Mensagem de sucesso ao gerar rodízio
-  ///
-  /// In pt, this message translates to:
-  /// **'Rodízio {type} gerado com sucesso!'**
-  String wheelGeneratedSuccess(String type);
-
-  /// Abreviado
-  ///
-  /// In pt, this message translates to:
-  /// **'abreviado'**
-  String get abbreviated;
-
-  /// Completo
-  ///
-  /// In pt, this message translates to:
-  /// **'completo'**
-  String get full;
-
-  /// Título do diálogo sobre padrões
-  ///
-  /// In pt, this message translates to:
-  /// **'Sobre os Padrões'**
-  String get aboutPatterns;
-
-  /// Descrição dos padrões
-  ///
-  /// In pt, this message translates to:
-  /// **'Esta análise identifica padrões frequentes nos resultados históricos da Lotofácil, como sequências, clusters e pares de números que aparecem juntos com frequência. Use essas informações para criar jogos mais estratégicos.'**
-  String get patternsDescription;
-
   /// Botão fechar
   ///
   /// In pt, this message translates to:
   /// **'Fechar'**
   String get close;
-
-  /// Tooltip de informações
-  ///
-  /// In pt, this message translates to:
-  /// **'Informações'**
-  String get information;
 
   /// Título de erro
   ///
@@ -526,149 +316,11 @@ abstract class AppLocalizations {
   /// **'Sem conexão com a internet'**
   String get noConnection;
 
-  /// Mensagem de timeout
-  ///
-  /// In pt, this message translates to:
-  /// **'Tempo de conexão esgotado'**
-  String get connectionTimeout;
-
-  /// Mensagem de erro ao buscar dados
-  ///
-  /// In pt, this message translates to:
-  /// **'Erro ao buscar dados'**
-  String get errorLoadingData;
-
-  /// Mensagem genérica de erro
-  ///
-  /// In pt, this message translates to:
-  /// **'Ocorreu um erro'**
-  String get anErrorOccurred;
-
-  /// Mensagem de jogo duplicado
-  ///
-  /// In pt, this message translates to:
-  /// **'Jogo duplicado. Tente novamente.'**
-  String get duplicateGame;
-
-  /// Mensagem de jogo similar
-  ///
-  /// In pt, this message translates to:
-  /// **'Jogo muito similar. Tente novamente.'**
-  String get similarGame;
-
-  /// Mensagem de números insuficientes
-  ///
-  /// In pt, this message translates to:
-  /// **'Não há números suficientes disponíveis'**
-  String get insufficientNumbers;
-
-  /// Mensagem para selecionar mais números
-  ///
-  /// In pt, this message translates to:
-  /// **'Selecione mais números'**
-  String get selectMoreNumbers;
-
-  /// Mensagem de validação de quantidade
-  ///
-  /// In pt, this message translates to:
-  /// **'Quantidade deve estar entre 15 e 20'**
-  String get quantityBetween;
-
-  /// Mensagem de rodízio completo muito grande
-  ///
-  /// In pt, this message translates to:
-  /// **'Rodízio completo geraria muitos jogos. Use rodízio abreviado ou selecione menos números.'**
-  String get fullWheelTooMany;
-
-  /// Mensagem de validação
-  ///
-  /// In pt, this message translates to:
-  /// **'Números fixos e excluídos não podem ser os mesmos'**
-  String get fixedExcludedSame;
-
-  /// Mensagem de validação
-  ///
-  /// In pt, this message translates to:
-  /// **'Quantidade de números fixos excede o tamanho do jogo'**
-  String get fixedExceedsQuantity;
-
-  /// Mensagem de nenhum número disponível
-  ///
-  /// In pt, this message translates to:
-  /// **'Nenhum número disponível para seleção'**
-  String get noNumbersAvailable;
-
-  /// Mensagem de erro ao importar JSON
-  ///
-  /// In pt, this message translates to:
-  /// **'Erro ao importar arquivo JSON'**
-  String get errorImportingJSON;
-
-  /// Mensagem de erro ao importar CSV
-  ///
-  /// In pt, this message translates to:
-  /// **'Erro ao importar arquivo CSV'**
-  String get errorImportingCSV;
-
-  /// Mensagem de necessidade de resultados históricos
-  ///
-  /// In pt, this message translates to:
-  /// **'É necessário ter resultados históricos para simulação'**
-  String get needHistoricalResults;
-
-  /// Título de números disponíveis
-  ///
-  /// In pt, this message translates to:
-  /// **'Números Disponíveis'**
-  String get availableNumbers;
-
-  /// Aviso de números insuficientes
-  ///
-  /// In pt, this message translates to:
-  /// **'Atenção: Números Insuficientes'**
-  String get insufficientNumbersWarning;
-
-  /// Label disponíveis
-  ///
-  /// In pt, this message translates to:
-  /// **'Disponíveis'**
-  String get available;
-
-  /// Label necessários
-  ///
-  /// In pt, this message translates to:
-  /// **'Necessários'**
-  String get needed;
-
-  /// Mensagem de atenção sobre filtros
-  ///
-  /// In pt, this message translates to:
-  /// **'Atenção: Com estes filtros, apenas {available} números estarão disponíveis, mas você precisa de {needed}. Ative outros filtros ou reduza a quantidade do jogo.'**
-  String attentionFilters(int available, int needed);
-
-  /// Título da quantidade de números
-  ///
-  /// In pt, this message translates to:
-  /// **'Quantidade de Números'**
-  String get quantityOfNumbers;
-
   /// Título da estratégia de geração
   ///
   /// In pt, this message translates to:
   /// **'Estratégia de Geração'**
   String get generationStrategy;
-
-  /// Descrição da escolha de estratégia
-  ///
-  /// In pt, this message translates to:
-  /// **'Escolha como os números serão selecionados'**
-  String get chooseStrategy;
-
-  /// Título de jogos recentes
-  ///
-  /// In pt, this message translates to:
-  /// **'Jogos Recentes'**
-  String get recentGames;
 
   /// Label total de jogos
   ///
@@ -681,54 +333,6 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Vitórias'**
   String get wins;
-
-  /// Label melhor pontuação
-  ///
-  /// In pt, this message translates to:
-  /// **'Melhor Pontuação'**
-  String get bestScore;
-
-  /// Título da aba meus jogos
-  ///
-  /// In pt, this message translates to:
-  /// **'Meus Jogos'**
-  String get myGames;
-
-  /// Subtítulo do estado vazio quando não há jogos
-  ///
-  /// In pt, this message translates to:
-  /// **'Use os botões acima para gerar seus jogos'**
-  String get emptyStateNoGamesSubtitle;
-
-  /// Título quando não há resultados de busca
-  ///
-  /// In pt, this message translates to:
-  /// **'Nenhum jogo encontrado'**
-  String get emptyStateNoSearchResults;
-
-  /// Subtítulo quando não há resultados de busca
-  ///
-  /// In pt, this message translates to:
-  /// **'Tente ajustar os filtros ou busca'**
-  String get emptyStateNoSearchResultsSubtitle;
-
-  /// Botão para limpar filtros no estado vazio
-  ///
-  /// In pt, this message translates to:
-  /// **'Limpar Filtros'**
-  String get emptyStateClearFilters;
-
-  /// Título quando não há dados
-  ///
-  /// In pt, this message translates to:
-  /// **'Nenhum dado disponível'**
-  String get emptyStateNoData;
-
-  /// Subtítulo quando não há dados
-  ///
-  /// In pt, this message translates to:
-  /// **'Atualize para carregar os dados mais recentes'**
-  String get emptyStateNoDataSubtitle;
 
   /// Título da seção de notificações
   ///
@@ -832,12 +436,6 @@ abstract class AppLocalizations {
   /// **'Tema'**
   String get theme;
 
-  /// Título do diálogo de seleção de tema
-  ///
-  /// In pt, this message translates to:
-  /// **'Selecionar Tema'**
-  String get selectTheme;
-
   /// Título do feedback háptico
   ///
   /// In pt, this message translates to:
@@ -874,59 +472,11 @@ abstract class AppLocalizations {
   /// **'Carregando...'**
   String get loading;
 
-  /// Título da seção de ações
-  ///
-  /// In pt, this message translates to:
-  /// **'Ações'**
-  String get actions;
-
-  /// Descrição de configurações
-  ///
-  /// In pt, this message translates to:
-  /// **'Ajustes e preferências'**
-  String get settingsAndPreferences;
-
-  /// Descrição de exportar/importar
-  ///
-  /// In pt, this message translates to:
-  /// **'Compartilhar e importar jogos'**
-  String get shareAndImportGames;
-
-  /// Descrição de selecionar concurso
-  ///
-  /// In pt, this message translates to:
-  /// **'Escolher concurso para conferir jogos'**
-  String get chooseContestToCheck;
-
   /// Título de comparação de estratégias
   ///
   /// In pt, this message translates to:
   /// **'Comparação de Estratégias'**
   String get strategyComparison;
-
-  /// Descrição de comparação de estratégias
-  ///
-  /// In pt, this message translates to:
-  /// **'Análise de performance por estratégia'**
-  String get strategyComparisonDescription;
-
-  /// Descrição de análise de correlação
-  ///
-  /// In pt, this message translates to:
-  /// **'Correlações entre números'**
-  String get correlationAnalysisDescription;
-
-  /// Título de predições de padrões
-  ///
-  /// In pt, this message translates to:
-  /// **'Predições de Padrões'**
-  String get patternPredictions;
-
-  /// Descrição de predições de padrões
-  ///
-  /// In pt, this message translates to:
-  /// **'Padrões previstos para próximos sorteios'**
-  String get patternPredictionsDescription;
 
   /// Label de números quentes
   ///
@@ -940,72 +490,6 @@ abstract class AppLocalizations {
   /// **'Frios'**
   String get cold;
 
-  /// Título do termômetro de números
-  ///
-  /// In pt, this message translates to:
-  /// **'Termômetro de Números'**
-  String get numberThermometer;
-
-  /// Título da tela de raio-x
-  ///
-  /// In pt, this message translates to:
-  /// **'Raio-X da Inteligência'**
-  String get intelligenceXRay;
-
-  /// Texto de treinamento do modelo
-  ///
-  /// In pt, this message translates to:
-  /// **'TREINANDO MODELO...'**
-  String get trainingModel;
-
-  /// Texto de modelo atualizado
-  ///
-  /// In pt, this message translates to:
-  /// **'MODELO ATUALIZADO'**
-  String get modelUpdated;
-
-  /// Label de concurso
-  ///
-  /// In pt, this message translates to:
-  /// **'Concurso:'**
-  String get contestLabel;
-
-  /// Label de confiança
-  ///
-  /// In pt, this message translates to:
-  /// **'CONFIANÇA'**
-  String get confidence;
-
-  /// Label de número
-  ///
-  /// In pt, this message translates to:
-  /// **'Número'**
-  String get numberLabel;
-
-  /// Label de probabilidade
-  ///
-  /// In pt, this message translates to:
-  /// **'Prob:'**
-  String get probability;
-
-  /// Texto de processamento
-  ///
-  /// In pt, this message translates to:
-  /// **'PROCESSANDO...'**
-  String get processing;
-
-  /// Botão de reproduzir aprendizado
-  ///
-  /// In pt, this message translates to:
-  /// **'REPRODUZIR APRENDIZADO'**
-  String get replayLearning;
-
-  /// Label de ordenar por
-  ///
-  /// In pt, this message translates to:
-  /// **'Ordenar por:'**
-  String get sortBy;
-
   /// Label de data
   ///
   /// In pt, this message translates to:
@@ -1017,24 +501,6 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Pontos'**
   String get points;
-
-  /// Label de números
-  ///
-  /// In pt, this message translates to:
-  /// **'Números'**
-  String get numbersLabel;
-
-  /// Texto de mostrar análise de cobertura
-  ///
-  /// In pt, this message translates to:
-  /// **'Mostrar análise de cobertura'**
-  String get showCoverageAnalysis;
-
-  /// Placeholder de busca
-  ///
-  /// In pt, this message translates to:
-  /// **'Buscar por números...'**
-  String get searchByNumbers;
 
   /// Tooltip de compartilhar
   ///
@@ -1053,12 +519,6 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Último resultado'**
   String get lastResult;
-
-  /// Texto de selecionar concurso
-  ///
-  /// In pt, this message translates to:
-  /// **'Selecionar concurso'**
-  String get selectContestLabel;
 
   /// Label de jogo singular
   ///
@@ -1108,65 +568,11 @@ abstract class AppLocalizations {
   /// **'Concurso'**
   String get pdfContest;
 
-  /// Subtítulo do aplicativo na splash screen
-  ///
-  /// In pt, this message translates to:
-  /// **'Gerador Inteligente de Jogos'**
-  String get appSubtitle;
-
-  /// Mensagem de carregamento de dados locais
-  ///
-  /// In pt, this message translates to:
-  /// **'Carregando dados locais...'**
-  String get loadingLocalData;
-
-  /// Mensagem de carregamento de estatísticas
-  ///
-  /// In pt, this message translates to:
-  /// **'Carregando estatísticas...'**
-  String get loadingStatistics;
-
-  /// Mensagem de finalização do carregamento
-  ///
-  /// In pt, this message translates to:
-  /// **'Finalizando...'**
-  String get finalizing;
-
-  /// Mensagem de erro durante o carregamento
-  ///
-  /// In pt, this message translates to:
-  /// **'Erro ao carregar. Continuando...'**
-  String get loadingError;
-
-  /// Tooltip para alternar tema
-  ///
-  /// In pt, this message translates to:
-  /// **'Alternar tema'**
-  String get toggleTheme;
-
-  /// Tooltip para atualizar estatísticas da API
-  ///
-  /// In pt, this message translates to:
-  /// **'Atualizar estatísticas da API'**
-  String get updateStatisticsAPI;
-
-  /// Formato do botão de filtros avançados
-  ///
-  /// In pt, this message translates to:
-  /// **'Filtros Avançados ({fixed} Fixos, {excluded} Excluídos)'**
-  String filtersAdvancedFormat(int fixed, int excluded);
-
   /// Contagem de jogos
   ///
   /// In pt, this message translates to:
   /// **'{count} jogos'**
   String gameCount(int count);
-
-  /// Título para compartilhar jogos
-  ///
-  /// In pt, this message translates to:
-  /// **'Meus Jogos da Lotofácil:\n\n'**
-  String get shareGamesTitle;
 
   /// No description provided for @moreHello.
   ///
@@ -1276,12 +682,6 @@ abstract class AppLocalizations {
   /// **'Sobre o app'**
   String get moreAboutApp;
 
-  /// No description provided for @moreRateApp.
-  ///
-  /// In pt, this message translates to:
-  /// **'Avalie o app'**
-  String get moreRateApp;
-
   /// No description provided for @aboutVersion.
   ///
   /// In pt, this message translates to:
@@ -1299,18 +699,6 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'O LotoGenius é um aplicativo independente, sem qualquer vínculo com a Caixa Econômica Federal ou com a Lotofácil. Os jogos gerados têm caráter exclusivamente recreativo e estatístico — não há garantia de prêmios. Jogue com responsabilidade.'**
   String get aboutDisclaimerBody;
-
-  /// No description provided for @aboutPrivacyPolicy.
-  ///
-  /// In pt, this message translates to:
-  /// **'Política de Privacidade'**
-  String get aboutPrivacyPolicy;
-
-  /// No description provided for @aboutOpenSourceLicenses.
-  ///
-  /// In pt, this message translates to:
-  /// **'Licenças de software'**
-  String get aboutOpenSourceLicenses;
 
   /// No description provided for @shareAppMessage.
   ///
@@ -1384,12 +772,6 @@ abstract class AppLocalizations {
   /// **'Excluir 3ª dezena (20–25)'**
   String get filterExcludeDecade3;
 
-  /// filterMaxGap
-  ///
-  /// In pt, this message translates to:
-  /// **'Distância máxima: {gap}'**
-  String filterMaxGap(int gap);
-
   /// clearAllFilters
   ///
   /// In pt, this message translates to:
@@ -1419,12 +801,6 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Nenhum dado disponível'**
   String get noDataAvailable;
-
-  /// strategyNoData
-  ///
-  /// In pt, this message translates to:
-  /// **'Nenhum dado disponível'**
-  String get strategyNoData;
 
   /// strategyNoDataSubtitle
   ///
@@ -1707,12 +1083,6 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Não premiado\ndesta vez'**
   String get gameDetailNotPrized;
-
-  /// compare
-  ///
-  /// In pt, this message translates to:
-  /// **'Comparar'**
-  String get compare;
 
   /// delete
   ///
@@ -2607,12 +1977,6 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'SUA SORTE, CALCULADA'**
   String get splashTagline;
-
-  /// corrCorrelationLower
-  ///
-  /// In pt, this message translates to:
-  /// **'correlação'**
-  String get corrCorrelationLower;
 
   /// scWinsPercent
   ///
