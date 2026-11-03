@@ -13,6 +13,7 @@ import '../../widgets/design/loto_widgets.dart';
 import '../../l10n/app_localizations.dart';
 import '../../l10n/strategy_labels.dart';
 import '../game_detail_screen.dart';
+import '../pool_screen.dart';
 import '../ticket_import_screen.dart';
 
 enum _Filter { all, unchecked, checked, wins }
@@ -64,6 +65,11 @@ class _GamesTabState extends State<GamesTab> {
               ),
               if (games.generatedGames.isNotEmpty) ...[
               ListTile(
+                leading: Icon(Icons.groups_outlined, color: s.textPrimary),
+                title: Text(l10n.poolMenuEntry, style: style()),
+                onTap: () => Navigator.of(sheetCtx).pop('pool'),
+              ),
+              ListTile(
                 leading: Icon(Icons.restart_alt, color: s.textPrimary),
                 title: Text(l10n.clearChecks, style: style()),
                 onTap: () => Navigator.of(sheetCtx).pop('checks'),
@@ -80,7 +86,9 @@ class _GamesTabState extends State<GamesTab> {
       },
     );
     if (!context.mounted) return;
-    if (action == 'ticket') {
+    if (action == 'pool') {
+      Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PoolScreen()));
+    } else if (action == 'ticket') {
       Navigator.of(context).push(
         MaterialPageRoute(builder: (_) => const TicketImportScreen()),
       );

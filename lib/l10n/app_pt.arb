@@ -2368,5 +2368,99 @@
   "wheelInfoBody": "Um desdobramento distribui suas dezenas em vários jogos de 15 de forma que, se as 15 sorteadas estiverem todas entre as escolhidas, pelo menos um jogo atinja a pontuação garantida.\n\nA garantia é matemática e verificada para todos os sorteios possíveis — mas só vale nessa condição, que é rara (o app mostra a chance). Ele não aumenta a probabilidade de cada jogo; troca custo por cobertura organizada das suas dezenas.",
   "@wheelInfoBody": {
     "description": "wheelInfoBody"
+  },
+  "poolMenuEntry": "Montar bolão",
+  "@poolMenuEntry": {
+    "description": "poolMenuEntry"
+  },
+  "poolEyebrow": "BOLÃO",
+  "@poolEyebrow": {
+    "description": "poolEyebrow"
+  },
+  "poolTitle": "Dividir jogos",
+  "@poolTitle": {
+    "description": "poolTitle"
+  },
+  "poolParticipants": "PARTICIPANTES",
+  "@poolParticipants": {
+    "description": "poolParticipants"
+  },
+  "poolPerPerson": "CADA UM PAGA",
+  "@poolPerPerson": {
+    "description": "poolPerPerson"
+  },
+  "poolTotalLine": "{count, plural, =1{1 jogo} other{{count} jogos}} · total {total}",
+  "@poolTotalLine": {
+    "description": "poolTotalLine",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "poolPrizeLine": "Prêmios conferidos: {total} · {perPerson} para cada",
+  "@poolPrizeLine": {
+    "description": "poolPrizeLine",
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "perPerson": {
+        "type": "String"
+      }
+    }
+  },
+  "poolGamesEyebrow": "JOGOS DO BOLÃO",
+  "@poolGamesEyebrow": {
+    "description": "poolGamesEyebrow"
+  },
+  "poolSelectAll": "Selecionar todos",
+  "@poolSelectAll": {
+    "description": "poolSelectAll"
+  },
+  "poolSelectNone": "Limpar seleção",
+  "@poolSelectNone": {
+    "description": "poolSelectNone"
+  },
+  "poolNoGames": "Gere ou importe jogos para montar um bolão.",
+  "@poolNoGames": {
+    "description": "poolNoGames"
+  },
+  "poolShare": "Compartilhar com o grupo",
+  "@poolShare": {
+    "description": "poolShare"
+  },
+  "poolShareHeader": "Bolão Lotofácil · {count, plural, =1{1 jogo} other{{count} jogos}} · {people} participantes",
+  "@poolShareHeader": {
+    "description": "poolShareHeader",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "people": {
+        "type": "int"
+      }
+    }
+  },
+  "poolShareTotal": "Total: {total}",
+  "@poolShareTotal": {
+    "description": "poolShareTotal",
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "poolSharePerPerson": "Cada um: {amount}",
+  "@poolSharePerPerson": {
+    "description": "poolSharePerPerson",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
   }
 }

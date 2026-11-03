@@ -3057,6 +3057,96 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Um desdobramento distribui suas dezenas em vários jogos de 15 de forma que, se as 15 sorteadas estiverem todas entre as escolhidas, pelo menos um jogo atinja a pontuação garantida.\n\nA garantia é matemática e verificada para todos os sorteios possíveis — mas só vale nessa condição, que é rara (o app mostra a chance). Ele não aumenta a probabilidade de cada jogo; troca custo por cobertura organizada das suas dezenas.'**
   String get wheelInfoBody;
+
+  /// poolMenuEntry
+  ///
+  /// In pt, this message translates to:
+  /// **'Montar bolão'**
+  String get poolMenuEntry;
+
+  /// poolEyebrow
+  ///
+  /// In pt, this message translates to:
+  /// **'BOLÃO'**
+  String get poolEyebrow;
+
+  /// poolTitle
+  ///
+  /// In pt, this message translates to:
+  /// **'Dividir jogos'**
+  String get poolTitle;
+
+  /// poolParticipants
+  ///
+  /// In pt, this message translates to:
+  /// **'PARTICIPANTES'**
+  String get poolParticipants;
+
+  /// poolPerPerson
+  ///
+  /// In pt, this message translates to:
+  /// **'CADA UM PAGA'**
+  String get poolPerPerson;
+
+  /// poolTotalLine
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{1 jogo} other{{count} jogos}} · total {total}'**
+  String poolTotalLine(int count, String total);
+
+  /// poolPrizeLine
+  ///
+  /// In pt, this message translates to:
+  /// **'Prêmios conferidos: {total} · {perPerson} para cada'**
+  String poolPrizeLine(String total, String perPerson);
+
+  /// poolGamesEyebrow
+  ///
+  /// In pt, this message translates to:
+  /// **'JOGOS DO BOLÃO'**
+  String get poolGamesEyebrow;
+
+  /// poolSelectAll
+  ///
+  /// In pt, this message translates to:
+  /// **'Selecionar todos'**
+  String get poolSelectAll;
+
+  /// poolSelectNone
+  ///
+  /// In pt, this message translates to:
+  /// **'Limpar seleção'**
+  String get poolSelectNone;
+
+  /// poolNoGames
+  ///
+  /// In pt, this message translates to:
+  /// **'Gere ou importe jogos para montar um bolão.'**
+  String get poolNoGames;
+
+  /// poolShare
+  ///
+  /// In pt, this message translates to:
+  /// **'Compartilhar com o grupo'**
+  String get poolShare;
+
+  /// poolShareHeader
+  ///
+  /// In pt, this message translates to:
+  /// **'Bolão Lotofácil · {count, plural, =1{1 jogo} other{{count} jogos}} · {people} participantes'**
+  String poolShareHeader(int count, int people);
+
+  /// poolShareTotal
+  ///
+  /// In pt, this message translates to:
+  /// **'Total: {total}'**
+  String poolShareTotal(String total);
+
+  /// poolSharePerPerson
+  ///
+  /// In pt, this message translates to:
+  /// **'Cada um: {amount}'**
+  String poolSharePerPerson(String amount);
 }
 
 class _AppLocalizationsDelegate

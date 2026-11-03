@@ -990,5 +990,20 @@
   "wheelCondition": "Si los 15 números sorteados están entre tus {numbers}, al menos un juego hace {points} aciertos.",
   "wheelConditionOdds": "Probabilidad de que ocurra en un sorteo: 1 en {oneIn}. Fuera de esa condición no hay garantía: cada juego tiene la probabilidad normal.",
   "wheelTooBig": "Demasiado grande para guardar (máximo {max} juegos). Elige menos números o una garantía menor.",
-  "wheelInfoBody": "Un desdoblamiento reparte tus números en varios juegos de 15 de modo que, si los 15 sorteados están todos entre los elegidos, al menos un juego alcance los aciertos garantizados.\n\nLa garantía es matemática y se verifica para todos los sorteos posibles, pero solo vale en esa condición, que es rara (la app muestra la probabilidad). No aumenta la probabilidad de cada juego; cambia costo por una cobertura organizada de tus números."
+  "wheelInfoBody": "Un desdoblamiento reparte tus números en varios juegos de 15 de modo que, si los 15 sorteados están todos entre los elegidos, al menos un juego alcance los aciertos garantizados.\n\nLa garantía es matemática y se verifica para todos los sorteos posibles, pero solo vale en esa condición, que es rara (la app muestra la probabilidad). No aumenta la probabilidad de cada juego; cambia costo por una cobertura organizada de tus números.",
+  "poolMenuEntry": "Armar una peña",
+  "poolEyebrow": "PEÑA",
+  "poolTitle": "Dividir juegos",
+  "poolParticipants": "PARTICIPANTES",
+  "poolPerPerson": "CADA UNO PAGA",
+  "poolTotalLine": "{count, plural, =1{1 juego} other{{count} juegos}} · total {total}",
+  "poolPrizeLine": "Premios obtenidos: {total} · {perPerson} para cada uno",
+  "poolGamesEyebrow": "JUEGOS DE LA PEÑA",
+  "poolSelectAll": "Seleccionar todos",
+  "poolSelectNone": "Quitar selección",
+  "poolNoGames": "Genera o importa juegos para armar una peña.",
+  "poolShare": "Compartir con el grupo",
+  "poolShareHeader": "Peña Lotofácil · {count, plural, =1{1 juego} other{{count} juegos}} · {people} participantes",
+  "poolShareTotal": "Total: {total}",
+  "poolSharePerPerson": "Cada uno: {amount}"
 }

@@ -1731,4 +1731,71 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get wheelInfoBody =>
       'Um desdobramento distribui suas dezenas em vários jogos de 15 de forma que, se as 15 sorteadas estiverem todas entre as escolhidas, pelo menos um jogo atinja a pontuação garantida.\n\nA garantia é matemática e verificada para todos os sorteios possíveis — mas só vale nessa condição, que é rara (o app mostra a chance). Ele não aumenta a probabilidade de cada jogo; troca custo por cobertura organizada das suas dezenas.';
+
+  @override
+  String get poolMenuEntry => 'Montar bolão';
+
+  @override
+  String get poolEyebrow => 'BOLÃO';
+
+  @override
+  String get poolTitle => 'Dividir jogos';
+
+  @override
+  String get poolParticipants => 'PARTICIPANTES';
+
+  @override
+  String get poolPerPerson => 'CADA UM PAGA';
+
+  @override
+  String poolTotalLine(int count, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count jogos',
+      one: '1 jogo',
+    );
+    return '$_temp0 · total $total';
+  }
+
+  @override
+  String poolPrizeLine(String total, String perPerson) {
+    return 'Prêmios conferidos: $total · $perPerson para cada';
+  }
+
+  @override
+  String get poolGamesEyebrow => 'JOGOS DO BOLÃO';
+
+  @override
+  String get poolSelectAll => 'Selecionar todos';
+
+  @override
+  String get poolSelectNone => 'Limpar seleção';
+
+  @override
+  String get poolNoGames => 'Gere ou importe jogos para montar um bolão.';
+
+  @override
+  String get poolShare => 'Compartilhar com o grupo';
+
+  @override
+  String poolShareHeader(int count, int people) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count jogos',
+      one: '1 jogo',
+    );
+    return 'Bolão Lotofácil · $_temp0 · $people participantes';
+  }
+
+  @override
+  String poolShareTotal(String total) {
+    return 'Total: $total';
+  }
+
+  @override
+  String poolSharePerPerson(String amount) {
+    return 'Cada um: $amount';
+  }
 }

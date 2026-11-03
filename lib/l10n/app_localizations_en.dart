@@ -1724,4 +1724,71 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get wheelInfoBody =>
       'A wheel spreads your numbers over several 15-number games so that, if all 15 drawn numbers are among the ones you picked, at least one game reaches the guaranteed score.\n\nThe guarantee is mathematical and checked against every possible draw — but it only applies in that condition, which is rare (the app shows the odds). It doesn\'t raise each game\'s chances; it trades cost for organized coverage of your numbers.';
+
+  @override
+  String get poolMenuEntry => 'Set up a pool';
+
+  @override
+  String get poolEyebrow => 'POOL';
+
+  @override
+  String get poolTitle => 'Split games';
+
+  @override
+  String get poolParticipants => 'PARTICIPANTS';
+
+  @override
+  String get poolPerPerson => 'EACH PERSON PAYS';
+
+  @override
+  String poolTotalLine(int count, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count games',
+      one: '1 game',
+    );
+    return '$_temp0 · total $total';
+  }
+
+  @override
+  String poolPrizeLine(String total, String perPerson) {
+    return 'Prizes won: $total · $perPerson each';
+  }
+
+  @override
+  String get poolGamesEyebrow => 'POOL GAMES';
+
+  @override
+  String get poolSelectAll => 'Select all';
+
+  @override
+  String get poolSelectNone => 'Clear selection';
+
+  @override
+  String get poolNoGames => 'Generate or import games to set up a pool.';
+
+  @override
+  String get poolShare => 'Share with the group';
+
+  @override
+  String poolShareHeader(int count, int people) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count games',
+      one: '1 game',
+    );
+    return 'Lotofácil pool · $_temp0 · $people participants';
+  }
+
+  @override
+  String poolShareTotal(String total) {
+    return 'Total: $total';
+  }
+
+  @override
+  String poolSharePerPerson(String amount) {
+    return 'Each: $amount';
+  }
 }

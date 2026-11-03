@@ -1732,4 +1732,71 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get wheelInfoBody =>
       'Un desdoblamiento reparte tus números en varios juegos de 15 de modo que, si los 15 sorteados están todos entre los elegidos, al menos un juego alcance los aciertos garantizados.\n\nLa garantía es matemática y se verifica para todos los sorteos posibles, pero solo vale en esa condición, que es rara (la app muestra la probabilidad). No aumenta la probabilidad de cada juego; cambia costo por una cobertura organizada de tus números.';
+
+  @override
+  String get poolMenuEntry => 'Armar una peña';
+
+  @override
+  String get poolEyebrow => 'PEÑA';
+
+  @override
+  String get poolTitle => 'Dividir juegos';
+
+  @override
+  String get poolParticipants => 'PARTICIPANTES';
+
+  @override
+  String get poolPerPerson => 'CADA UNO PAGA';
+
+  @override
+  String poolTotalLine(int count, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count juegos',
+      one: '1 juego',
+    );
+    return '$_temp0 · total $total';
+  }
+
+  @override
+  String poolPrizeLine(String total, String perPerson) {
+    return 'Premios obtenidos: $total · $perPerson para cada uno';
+  }
+
+  @override
+  String get poolGamesEyebrow => 'JUEGOS DE LA PEÑA';
+
+  @override
+  String get poolSelectAll => 'Seleccionar todos';
+
+  @override
+  String get poolSelectNone => 'Quitar selección';
+
+  @override
+  String get poolNoGames => 'Genera o importa juegos para armar una peña.';
+
+  @override
+  String get poolShare => 'Compartir con el grupo';
+
+  @override
+  String poolShareHeader(int count, int people) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count juegos',
+      one: '1 juego',
+    );
+    return 'Peña Lotofácil · $_temp0 · $people participantes';
+  }
+
+  @override
+  String poolShareTotal(String total) {
+    return 'Total: $total';
+  }
+
+  @override
+  String poolSharePerPerson(String amount) {
+    return 'Cada uno: $amount';
+  }
 }
