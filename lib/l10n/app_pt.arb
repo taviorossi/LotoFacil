@@ -2288,5 +2288,85 @@
         "type": "String"
       }
     }
+  },
+  "wheelEyebrow": "DESDOBRAMENTO",
+  "@wheelEyebrow": {
+    "description": "wheelEyebrow"
+  },
+  "wheelTitle": "Garantia de pontos",
+  "@wheelTitle": {
+    "description": "wheelTitle"
+  },
+  "wheelEntryTitle": "Desdobramento com garantia",
+  "@wheelEntryTitle": {
+    "description": "wheelEntryTitle"
+  },
+  "wheelEntrySubtitle": "Escolha 16 a 20 dezenas e garanta pontos se elas forem sorteadas",
+  "@wheelEntrySubtitle": {
+    "description": "wheelEntrySubtitle"
+  },
+  "wheelPickNumbers": "SUAS DEZENAS",
+  "@wheelPickNumbers": {
+    "description": "wheelPickNumbers"
+  },
+  "wheelPickHint": "Escolha de 16 a 20 dezenas para ver as garantias possíveis.",
+  "@wheelPickHint": {
+    "description": "wheelPickHint"
+  },
+  "wheelGuaranteeEyebrow": "GARANTIA",
+  "@wheelGuaranteeEyebrow": {
+    "description": "wheelGuaranteeEyebrow"
+  },
+  "wheelPoints": "{points} pontos",
+  "@wheelPoints": {
+    "description": "wheelPoints",
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "wheelGames": "{count, plural, =1{1 jogo} other{{count} jogos}}",
+  "@wheelGames": {
+    "description": "wheelGames",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wheelCondition": "Se as 15 dezenas sorteadas estiverem entre as suas {numbers}, pelo menos um jogo faz {points} pontos.",
+  "@wheelCondition": {
+    "description": "wheelCondition",
+    "placeholders": {
+      "numbers": {
+        "type": "int"
+      },
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "wheelConditionOdds": "Chance de isso acontecer em um concurso: 1 em {oneIn}. Fora dessa condição não há garantia — cada jogo tem as chances normais.",
+  "@wheelConditionOdds": {
+    "description": "wheelConditionOdds",
+    "placeholders": {
+      "oneIn": {
+        "type": "String"
+      }
+    }
+  },
+  "wheelTooBig": "Grande demais para salvar (máximo {max} jogos). Escolha menos dezenas ou uma garantia menor.",
+  "@wheelTooBig": {
+    "description": "wheelTooBig",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "wheelInfoBody": "Um desdobramento distribui suas dezenas em vários jogos de 15 de forma que, se as 15 sorteadas estiverem todas entre as escolhidas, pelo menos um jogo atinja a pontuação garantida.\n\nA garantia é matemática e verificada para todos os sorteios possíveis — mas só vale nessa condição, que é rara (o app mostra a chance). Ele não aumenta a probabilidade de cada jogo; troca custo por cobertura organizada das suas dezenas.",
+  "@wheelInfoBody": {
+    "description": "wheelInfoBody"
   }
 }

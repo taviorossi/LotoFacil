@@ -2979,6 +2979,84 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Prêmio: 1 em {anyPrize}\n15 pontos: 1 em {fifteen}'**
   String genOdds(String anyPrize, String fifteen);
+
+  /// wheelEyebrow
+  ///
+  /// In pt, this message translates to:
+  /// **'DESDOBRAMENTO'**
+  String get wheelEyebrow;
+
+  /// wheelTitle
+  ///
+  /// In pt, this message translates to:
+  /// **'Garantia de pontos'**
+  String get wheelTitle;
+
+  /// wheelEntryTitle
+  ///
+  /// In pt, this message translates to:
+  /// **'Desdobramento com garantia'**
+  String get wheelEntryTitle;
+
+  /// wheelEntrySubtitle
+  ///
+  /// In pt, this message translates to:
+  /// **'Escolha 16 a 20 dezenas e garanta pontos se elas forem sorteadas'**
+  String get wheelEntrySubtitle;
+
+  /// wheelPickNumbers
+  ///
+  /// In pt, this message translates to:
+  /// **'SUAS DEZENAS'**
+  String get wheelPickNumbers;
+
+  /// wheelPickHint
+  ///
+  /// In pt, this message translates to:
+  /// **'Escolha de 16 a 20 dezenas para ver as garantias possíveis.'**
+  String get wheelPickHint;
+
+  /// wheelGuaranteeEyebrow
+  ///
+  /// In pt, this message translates to:
+  /// **'GARANTIA'**
+  String get wheelGuaranteeEyebrow;
+
+  /// wheelPoints
+  ///
+  /// In pt, this message translates to:
+  /// **'{points} pontos'**
+  String wheelPoints(int points);
+
+  /// wheelGames
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{1 jogo} other{{count} jogos}}'**
+  String wheelGames(int count);
+
+  /// wheelCondition
+  ///
+  /// In pt, this message translates to:
+  /// **'Se as 15 dezenas sorteadas estiverem entre as suas {numbers}, pelo menos um jogo faz {points} pontos.'**
+  String wheelCondition(int numbers, int points);
+
+  /// wheelConditionOdds
+  ///
+  /// In pt, this message translates to:
+  /// **'Chance de isso acontecer em um concurso: 1 em {oneIn}. Fora dessa condição não há garantia — cada jogo tem as chances normais.'**
+  String wheelConditionOdds(String oneIn);
+
+  /// wheelTooBig
+  ///
+  /// In pt, this message translates to:
+  /// **'Grande demais para salvar (máximo {max} jogos). Escolha menos dezenas ou uma garantia menor.'**
+  String wheelTooBig(int max);
+
+  /// wheelInfoBody
+  ///
+  /// In pt, this message translates to:
+  /// **'Um desdobramento distribui suas dezenas em vários jogos de 15 de forma que, se as 15 sorteadas estiverem todas entre as escolhidas, pelo menos um jogo atinja a pontuação garantida.\n\nA garantia é matemática e verificada para todos os sorteios possíveis — mas só vale nessa condição, que é rara (o app mostra a chance). Ele não aumenta a probabilidade de cada jogo; troca custo por cobertura organizada das suas dezenas.'**
+  String get wheelInfoBody;
 }
 
 class _AppLocalizationsDelegate

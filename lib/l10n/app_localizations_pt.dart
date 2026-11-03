@@ -1673,4 +1673,62 @@ class AppLocalizationsPt extends AppLocalizations {
   String genOdds(String anyPrize, String fifteen) {
     return 'Prêmio: 1 em $anyPrize\n15 pontos: 1 em $fifteen';
   }
+
+  @override
+  String get wheelEyebrow => 'DESDOBRAMENTO';
+
+  @override
+  String get wheelTitle => 'Garantia de pontos';
+
+  @override
+  String get wheelEntryTitle => 'Desdobramento com garantia';
+
+  @override
+  String get wheelEntrySubtitle =>
+      'Escolha 16 a 20 dezenas e garanta pontos se elas forem sorteadas';
+
+  @override
+  String get wheelPickNumbers => 'SUAS DEZENAS';
+
+  @override
+  String get wheelPickHint =>
+      'Escolha de 16 a 20 dezenas para ver as garantias possíveis.';
+
+  @override
+  String get wheelGuaranteeEyebrow => 'GARANTIA';
+
+  @override
+  String wheelPoints(int points) {
+    return '$points pontos';
+  }
+
+  @override
+  String wheelGames(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count jogos',
+      one: '1 jogo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wheelCondition(int numbers, int points) {
+    return 'Se as 15 dezenas sorteadas estiverem entre as suas $numbers, pelo menos um jogo faz $points pontos.';
+  }
+
+  @override
+  String wheelConditionOdds(String oneIn) {
+    return 'Chance de isso acontecer em um concurso: 1 em $oneIn. Fora dessa condição não há garantia — cada jogo tem as chances normais.';
+  }
+
+  @override
+  String wheelTooBig(int max) {
+    return 'Grande demais para salvar (máximo $max jogos). Escolha menos dezenas ou uma garantia menor.';
+  }
+
+  @override
+  String get wheelInfoBody =>
+      'Um desdobramento distribui suas dezenas em vários jogos de 15 de forma que, se as 15 sorteadas estiverem todas entre as escolhidas, pelo menos um jogo atinja a pontuação garantida.\n\nA garantia é matemática e verificada para todos os sorteios possíveis — mas só vale nessa condição, que é rara (o app mostra a chance). Ele não aumenta a probabilidade de cada jogo; troca custo por cobertura organizada das suas dezenas.';
 }

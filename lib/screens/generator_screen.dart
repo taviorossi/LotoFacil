@@ -12,6 +12,7 @@ import '../services/money_format.dart';
 import '../theme/design_tokens.dart';
 import '../widgets/design/loto_widgets.dart';
 import 'reveal_screen.dart';
+import 'wheel_screen.dart';
 
 enum _Accent { lime, coral, ice, soft, paper }
 
@@ -275,6 +276,15 @@ class _GeneratorScreenState extends State<GeneratorScreen> {
               ],
             ),
           ),
+          const SizedBox(height: 16),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: _WheelEntry(
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const WheelScreen()),
+              ),
+            ),
+          ),
         ],
       ),
     );
@@ -319,6 +329,46 @@ class _GeneratorScreenState extends State<GeneratorScreen> {
               ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _WheelEntry extends StatelessWidget {
+  final VoidCallback onTap;
+  const _WheelEntry({required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final s = LotoSurface.of(context);
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+        decoration: BoxDecoration(
+          color: s.surface,
+          borderRadius: BorderRadius.circular(LotoTokens.rMd),
+          border: Border.all(color: s.cardBorder, width: 1.5),
+        ),
+        child: Row(
+          children: [
+            Icon(Icons.grid_view, size: 20, color: s.textPrimary),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(l10n.wheelEntryTitle,
+                      style: LotoTokens.sans(size: 14, weight: FontWeight.w700, color: s.textPrimary)),
+                  const SizedBox(height: 2),
+                  Text(l10n.wheelEntrySubtitle, style: LotoTokens.sans(size: 11, color: s.textMuted)),
+                ],
+              ),
+            ),
+            Icon(Icons.chevron_right, color: s.textPrimary),
+          ],
         ),
       ),
     );

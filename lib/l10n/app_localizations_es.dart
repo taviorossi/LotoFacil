@@ -1674,4 +1674,62 @@ class AppLocalizationsEs extends AppLocalizations {
   String genOdds(String anyPrize, String fifteen) {
     return 'Premio: 1 en $anyPrize\n15 aciertos: 1 en $fifteen';
   }
+
+  @override
+  String get wheelEyebrow => 'DESDOBLAMIENTO';
+
+  @override
+  String get wheelTitle => 'Garantía de aciertos';
+
+  @override
+  String get wheelEntryTitle => 'Desdoblamiento con garantía';
+
+  @override
+  String get wheelEntrySubtitle =>
+      'Elige de 16 a 20 números y garantiza aciertos si salen';
+
+  @override
+  String get wheelPickNumbers => 'TUS NÚMEROS';
+
+  @override
+  String get wheelPickHint =>
+      'Elige de 16 a 20 números para ver las garantías posibles.';
+
+  @override
+  String get wheelGuaranteeEyebrow => 'GARANTÍA';
+
+  @override
+  String wheelPoints(int points) {
+    return '$points aciertos';
+  }
+
+  @override
+  String wheelGames(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count juegos',
+      one: '1 juego',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wheelCondition(int numbers, int points) {
+    return 'Si los 15 números sorteados están entre tus $numbers, al menos un juego hace $points aciertos.';
+  }
+
+  @override
+  String wheelConditionOdds(String oneIn) {
+    return 'Probabilidad de que ocurra en un sorteo: 1 en $oneIn. Fuera de esa condición no hay garantía: cada juego tiene la probabilidad normal.';
+  }
+
+  @override
+  String wheelTooBig(int max) {
+    return 'Demasiado grande para guardar (máximo $max juegos). Elige menos números o una garantía menor.';
+  }
+
+  @override
+  String get wheelInfoBody =>
+      'Un desdoblamiento reparte tus números en varios juegos de 15 de modo que, si los 15 sorteados están todos entre los elegidos, al menos un juego alcance los aciertos garantizados.\n\nLa garantía es matemática y se verifica para todos los sorteos posibles, pero solo vale en esa condición, que es rara (la app muestra la probabilidad). No aumenta la probabilidad de cada juego; cambia costo por una cobertura organizada de tus números.';
 }

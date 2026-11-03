@@ -977,5 +977,18 @@
   "balanceBadge": "BAL{score}",
   "detailBalanceNote": "Measures how much the game resembles real draws (sum, odd/even, spread). It doesn't change your odds: every combination is equally likely.",
   "genCost": "{price} · {bets, plural, =1{1 bet} other{{bets} bets}}",
-  "genOdds": "Any prize: 1 in {anyPrize}\n15 points: 1 in {fifteen}"
+  "genOdds": "Any prize: 1 in {anyPrize}\n15 points: 1 in {fifteen}",
+  "wheelEyebrow": "WHEEL",
+  "wheelTitle": "Guaranteed points",
+  "wheelEntryTitle": "Guaranteed wheel",
+  "wheelEntrySubtitle": "Pick 16 to 20 numbers and guarantee points if they are drawn",
+  "wheelPickNumbers": "YOUR NUMBERS",
+  "wheelPickHint": "Pick 16 to 20 numbers to see the possible guarantees.",
+  "wheelGuaranteeEyebrow": "GUARANTEE",
+  "wheelPoints": "{points} points",
+  "wheelGames": "{count, plural, =1{1 game} other{{count} games}}",
+  "wheelCondition": "If all 15 drawn numbers are among your {numbers}, at least one game scores {points} points.",
+  "wheelConditionOdds": "Chance of that in a draw: 1 in {oneIn}. Outside that condition there's no guarantee — each game has the usual odds.",
+  "wheelTooBig": "Too large to save (at most {max} games). Pick fewer numbers or a lower guarantee.",
+  "wheelInfoBody": "A wheel spreads your numbers over several 15-number games so that, if all 15 drawn numbers are among the ones you picked, at least one game reaches the guaranteed score.\n\nThe guarantee is mathematical and checked against every possible draw — but it only applies in that condition, which is rare (the app shows the odds). It doesn't raise each game's chances; it trades cost for organized coverage of your numbers."
 }

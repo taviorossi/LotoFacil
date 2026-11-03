@@ -1666,4 +1666,62 @@ class AppLocalizationsEn extends AppLocalizations {
   String genOdds(String anyPrize, String fifteen) {
     return 'Any prize: 1 in $anyPrize\n15 points: 1 in $fifteen';
   }
+
+  @override
+  String get wheelEyebrow => 'WHEEL';
+
+  @override
+  String get wheelTitle => 'Guaranteed points';
+
+  @override
+  String get wheelEntryTitle => 'Guaranteed wheel';
+
+  @override
+  String get wheelEntrySubtitle =>
+      'Pick 16 to 20 numbers and guarantee points if they are drawn';
+
+  @override
+  String get wheelPickNumbers => 'YOUR NUMBERS';
+
+  @override
+  String get wheelPickHint =>
+      'Pick 16 to 20 numbers to see the possible guarantees.';
+
+  @override
+  String get wheelGuaranteeEyebrow => 'GUARANTEE';
+
+  @override
+  String wheelPoints(int points) {
+    return '$points points';
+  }
+
+  @override
+  String wheelGames(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count games',
+      one: '1 game',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wheelCondition(int numbers, int points) {
+    return 'If all 15 drawn numbers are among your $numbers, at least one game scores $points points.';
+  }
+
+  @override
+  String wheelConditionOdds(String oneIn) {
+    return 'Chance of that in a draw: 1 in $oneIn. Outside that condition there\'s no guarantee — each game has the usual odds.';
+  }
+
+  @override
+  String wheelTooBig(int max) {
+    return 'Too large to save (at most $max games). Pick fewer numbers or a lower guarantee.';
+  }
+
+  @override
+  String get wheelInfoBody =>
+      'A wheel spreads your numbers over several 15-number games so that, if all 15 drawn numbers are among the ones you picked, at least one game reaches the guaranteed score.\n\nThe guarantee is mathematical and checked against every possible draw — but it only applies in that condition, which is rare (the app shows the odds). It doesn\'t raise each game\'s chances; it trades cost for organized coverage of your numbers.';
 }

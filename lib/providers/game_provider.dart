@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:isolate';
 import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -14,7 +15,6 @@ import '../services/notification_service.dart';
 
 class GameProvider with ChangeNotifier {
   final LotofacilService _lotofacilService;
-  final WheelGenerator _wheelGenerator = WheelGenerator();
   final CompressionService _compressionService = CompressionService();
   List<Game> _generatedGames = [];
   late final Future<void> _loaded;
@@ -559,60 +559,19 @@ class GameProvider with ChangeNotifier {
     return added;
   }
 
-  void generateAbbreviatedWheel({
-    required Set<int> selectedNumbers,
-    int? maxGames,
-    int guarantee = 11,
-  }) {
-    try {
-      final games = _wheelGenerator.generateAbbreviatedWheel(
-        selectedNumbers: selectedNumbers,
-        quantity: _quantity,
-        guarantee: guarantee,
-        maxGames: maxGames,
-      );
-      
-      final uniqueGames = games.where((game) => !_isDuplicate(game)).toList();
-      _generatedGames.addAll(uniqueGames);
-      _saveGames();
-      notifyListeners();
-    } catch (e) {
-      rethrow;
-    }
-  }
+  /// Largest wheel the app will save; bigger ones are shown with their cost
+  /// but can't be generated.
+  static const int maxWheelGames = 1000;
 
-  void generateFullWheel({required Set<int> selectedNumbers}) {
-    try {
-      final wheelSize = _wheelGenerator.calculateFullWheelSize(
-        selectedNumbers.length,
-        _quantity,
-      );
-      
-      if (wheelSize > 1000) {
-        throw Exception(
-            'Rodízio completo geraria muitos jogos. Use rodízio abreviado ou selecione menos números.');
-      }
-      
-      final games = _wheelGenerator.generateFullWheel(
-        selectedNumbers: selectedNumbers,
-        quantity: _quantity,
-      );
-      
-      _generatedGames.addAll(games);
-      _saveGames();
-      notifyListeners();
-    } catch (e) {
-      rethrow;
-    }
-  }
+  /// Builds a guaranteed wheel off the UI thread (the covering search can
+  /// take a moment on slow phones).
+  Future<Wheel> buildWheel(List<int> numbers, int guarantee) =>
+      Isolate.run(() => WheelGenerator.build(numbers, guarantee));
 
-  int calculateFullWheelSize(Set<int> selectedNumbers) {
-    return _wheelGenerator.calculateFullWheelSize(
-      selectedNumbers.length,
-      _quantity,
-    );
-  }
-  
+  /// Saves a wheel's games; returns how many were new.
+  int saveWheel(Wheel wheel) =>
+      addGames([for (final numbers in wheel.games) Game(numbers: numbers)]);
+
   Future<void> _saveFilters() async {
       await _loaded;
       try {
