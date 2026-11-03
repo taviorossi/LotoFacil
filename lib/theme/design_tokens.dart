@@ -93,11 +93,11 @@ class LotoTokens {
 }
 
 /// Surface tokens that flip with theme brightness. Brand accents (lime, forest,
-/// coral, gold, etc.) keep their constants on LotoTokens — only neutrals flip.
+/// coral, gold, etc.) keep their constants on LotoTokens — only these flip.
 ///
-/// Dark values started from the design hand-off (tokens.css `.app-root.dark`),
-/// then moved to warm neutrals: its forest greens put page, cards and heroes
-/// within a shade of each other and tinted the whole screen green.
+/// Values from the design hand-off (tokens.css `:root` and `.app-root.dark`,
+/// "Noite de sorteio": a warm graphite base, green only for heroes and wins,
+/// lime as the light of selections and drawn numbers).
 @immutable
 class LotoSurface extends ThemeExtension<LotoSurface> {
   /// Page background — replaces LotoTokens.cream as the scaffold bg.
@@ -106,15 +106,13 @@ class LotoSurface extends ThemeExtension<LotoSurface> {
   /// Elevated card / sheet surface — replaces LotoTokens.paper or .cream2.
   final Color surface;
 
-  /// "Hero" / billboard surface — the darkest block in light mode, a raised
-  /// one in dark (a darker-than-page block barely shows there). Used for the
-  /// next-draw ticket, stats hottest hero, more-tab profile card, etc. For
-  /// selected / primary controls use [textPrimary] + [pageBg] instead, which
-  /// contrast in both modes.
+  /// "Hero" / billboard surface: ink in light, deep forest in dark (green is
+  /// kept for these brand moments). Used for the next-draw ticket, stats
+  /// hottest hero, more-tab profile card, etc. For selected controls use
+  /// [selBg] / [selFg]; for primary buttons [textPrimary] + [pageBg].
   final Color invertedSurface;
 
-  /// Bottom nav dock background — slightly deeper than [invertedSurface] in dark.
-  /// In light mode this matches [invertedSurface].
+  /// Bottom nav dock background (outlined by [cardBorder] in dark).
   final Color dockBg;
 
   /// Primary text/icon on [pageBg] / [surface].
@@ -129,17 +127,53 @@ class LotoSurface extends ThemeExtension<LotoSurface> {
   /// Hairline divider on [pageBg] / [surface].
   final Color hairline;
 
-  /// Card border — full-strength outline in light mode, softer alpha in dark
-  /// so the 1.5px cream-on-dark border doesn't visually overpower content.
+  /// Card / chip / ghost-button outline: full ink in light, a faint cream
+  /// edge in dark.
   final Color cardBorder;
 
-  /// Subtle filled card tone (e.g. tinted stat cards). Maps to --cream-2.
+  /// Stronger outline for small controls (toggles, ghost balls).
+  final Color edgeStrong;
+
+  /// Outline of hot (coral) cards.
+  final Color edgeCoral;
+
+  /// Outline of cold (ice) cards.
+  final Color edgeIce;
+
+  /// Subtle filled tone (icon tiles, dim chips). Maps to --cream-2.
   final Color softTint;
 
-  /// Accent surface tints used for hot / cold / info cards. These flip in dark
-  /// to deep warm-rust / deep ice-blue / moss-lime variants per the design.
+  /// Empty part of progress bars.
+  final Color track;
+
+  /// Low-quality badge fill.
+  final Color chipMuted;
+
+  /// Selected chip / pill fill: ink in light, lime "lit" in dark.
+  final Color selBg;
+
+  /// Text on [selBg].
+  final Color selFg;
+
+  /// Track of a switch that is on (the thumb is lime).
+  final Color toggleOn;
+
+  /// Offset "chunky" shadow under lime CTAs.
+  final Color ctaEdge;
+
+  /// Glow around lit (lime) elements; none in light.
+  final Color litGlow;
+
+  /// Gold for text/icons ("best" score, trend line).
+  final Color goldDeep;
+
+  /// Hot card fill.
   final Color surfaceCoral;
+
+  /// Cold card fill.
   final Color surfaceIce;
+
+  /// Lime-tinted card fill.
   final Color surfaceLime;
 
   const LotoSurface({
@@ -152,7 +186,18 @@ class LotoSurface extends ThemeExtension<LotoSurface> {
     required this.onInverted,
     required this.hairline,
     required this.cardBorder,
+    required this.edgeStrong,
+    required this.edgeCoral,
+    required this.edgeIce,
     required this.softTint,
+    required this.track,
+    required this.chipMuted,
+    required this.selBg,
+    required this.selFg,
+    required this.toggleOn,
+    required this.ctaEdge,
+    required this.litGlow,
+    required this.goldDeep,
     required this.surfaceCoral,
     required this.surfaceIce,
     required this.surfaceLime,
@@ -168,28 +213,48 @@ class LotoSurface extends ThemeExtension<LotoSurface> {
     onInverted: LotoTokens.cream,
     hairline: LotoTokens.hairline,
     cardBorder: LotoTokens.ink,
+    edgeStrong: LotoTokens.ink,
+    edgeCoral: LotoTokens.ink,
+    edgeIce: LotoTokens.ink,
     softTint: LotoTokens.cream2,
+    track: Color(0x1A0D1A10),
+    chipMuted: Color(0xFFEEEEEE),
+    selBg: LotoTokens.ink,
+    selFg: LotoTokens.cream,
+    toggleOn: LotoTokens.ink,
+    ctaEdge: LotoTokens.ink,
+    litGlow: Color(0x00D9FF3D),
+    goldDeep: LotoTokens.goldDeep,
     surfaceCoral: LotoTokens.coralTint,
     surfaceIce: LotoTokens.iceTint,
     surfaceLime: Color(0xFFEFFFB1),
   );
 
-  // Dark palette — warm neutrals, each step clearly apart (page < card <
-  // tint / hero), so the lime accents carry the brand instead of the base.
   static const dark = LotoSurface(
-    pageBg: Color(0xFF121411),          // --cream
-    surface: Color(0xFF1D1F1B),         // --paper
-    invertedSurface: Color(0xFF282B25), // --hero-bg, raised over page and cards
-    dockBg: Color(0xFF0A0B09),          // .app-root.dark .tabbar background
-    textPrimary: Color(0xFFF2EAD0),     // --ink
-    textMuted: Color(0xFFA9A595),       // --ink-soft
-    onInverted: Color(0xFFF2EAD0),
-    hairline: Color(0x24F2EAD0),        // rgba(242,234,208,0.14)
-    cardBorder: Color(0x8CF2EAD0),      // rgba(242,234,208,0.55)
-    softTint: Color(0xFF2B2E28),        // --cream-2
-    surfaceCoral: Color(0xFF3B1E16),    // --surface-coral
-    surfaceIce: Color(0xFF14304A),      // --surface-ice
-    surfaceLime: Color(0xFF2A3A0D),     // --surface-lime
+    pageBg: Color(0xFF12110E),  // --cream
+    surface: Color(0xFF1C1A16),  // --paper
+    invertedSurface: Color(0xFF0A3F26),  // --hero-bg
+    dockBg: Color(0xFF1F1D18),  // .tabbar
+    textPrimary: Color(0xFFF4EBD3),  // --ink
+    textMuted: Color(0xFFA39C8A),  // --ink-soft
+    onInverted: LotoTokens.cream,  // --hero-text
+    hairline: Color(0x1AF4EBD3),  // --hairline
+    cardBorder: Color(0x29F4EBD3),  // --edge
+    edgeStrong: Color(0x6BF4EBD3),  // --edge-strong
+    edgeCoral: Color(0x80FF6B4A),  // --edge-coral
+    edgeIce: Color(0x805FB4FF),  // --edge-ice
+    softTint: Color(0xFF29261F),  // --cream-2
+    track: Color(0x1AF4EBD3),  // --track
+    chipMuted: Color(0xFF2F2C24),  // --chip-muted
+    selBg: LotoTokens.lime,  // --sel-bg
+    selFg: LotoTokens.ink,  // --sel-fg
+    toggleOn: LotoTokens.moss,  // --toggle-on
+    ctaEdge: Color(0xFF6E8A00),  // --cta-shadow
+    litGlow: Color(0x59D9FF3D),  // dark glows
+    goldDeep: LotoTokens.gold,  // --gold-deep
+    surfaceCoral: Color(0xFF34190F),  // --surface-coral
+    surfaceIce: Color(0xFF0E2232),  // --surface-ice
+    surfaceLime: Color(0xFF252E0E),  // --surface-lime
   );
 
   static LotoSurface of(BuildContext context) =>
@@ -206,7 +271,18 @@ class LotoSurface extends ThemeExtension<LotoSurface> {
     Color? onInverted,
     Color? hairline,
     Color? cardBorder,
+    Color? edgeStrong,
+    Color? edgeCoral,
+    Color? edgeIce,
     Color? softTint,
+    Color? track,
+    Color? chipMuted,
+    Color? selBg,
+    Color? selFg,
+    Color? toggleOn,
+    Color? ctaEdge,
+    Color? litGlow,
+    Color? goldDeep,
     Color? surfaceCoral,
     Color? surfaceIce,
     Color? surfaceLime,
@@ -221,7 +297,18 @@ class LotoSurface extends ThemeExtension<LotoSurface> {
         onInverted: onInverted ?? this.onInverted,
         hairline: hairline ?? this.hairline,
         cardBorder: cardBorder ?? this.cardBorder,
+        edgeStrong: edgeStrong ?? this.edgeStrong,
+        edgeCoral: edgeCoral ?? this.edgeCoral,
+        edgeIce: edgeIce ?? this.edgeIce,
         softTint: softTint ?? this.softTint,
+        track: track ?? this.track,
+        chipMuted: chipMuted ?? this.chipMuted,
+        selBg: selBg ?? this.selBg,
+        selFg: selFg ?? this.selFg,
+        toggleOn: toggleOn ?? this.toggleOn,
+        ctaEdge: ctaEdge ?? this.ctaEdge,
+        litGlow: litGlow ?? this.litGlow,
+        goldDeep: goldDeep ?? this.goldDeep,
         surfaceCoral: surfaceCoral ?? this.surfaceCoral,
         surfaceIce: surfaceIce ?? this.surfaceIce,
         surfaceLime: surfaceLime ?? this.surfaceLime,
@@ -240,7 +327,18 @@ class LotoSurface extends ThemeExtension<LotoSurface> {
       onInverted: Color.lerp(onInverted, other.onInverted, t)!,
       hairline: Color.lerp(hairline, other.hairline, t)!,
       cardBorder: Color.lerp(cardBorder, other.cardBorder, t)!,
+      edgeStrong: Color.lerp(edgeStrong, other.edgeStrong, t)!,
+      edgeCoral: Color.lerp(edgeCoral, other.edgeCoral, t)!,
+      edgeIce: Color.lerp(edgeIce, other.edgeIce, t)!,
       softTint: Color.lerp(softTint, other.softTint, t)!,
+      track: Color.lerp(track, other.track, t)!,
+      chipMuted: Color.lerp(chipMuted, other.chipMuted, t)!,
+      selBg: Color.lerp(selBg, other.selBg, t)!,
+      selFg: Color.lerp(selFg, other.selFg, t)!,
+      toggleOn: Color.lerp(toggleOn, other.toggleOn, t)!,
+      ctaEdge: Color.lerp(ctaEdge, other.ctaEdge, t)!,
+      litGlow: Color.lerp(litGlow, other.litGlow, t)!,
+      goldDeep: Color.lerp(goldDeep, other.goldDeep, t)!,
       surfaceCoral: Color.lerp(surfaceCoral, other.surfaceCoral, t)!,
       surfaceIce: Color.lerp(surfaceIce, other.surfaceIce, t)!,
       surfaceLime: Color.lerp(surfaceLime, other.surfaceLime, t)!,

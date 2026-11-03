@@ -431,6 +431,7 @@ class PillRowSelector extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: i.id == activeId ? LotoTokens.lime : null,
                     borderRadius: BorderRadius.circular(LotoTokens.rPill),
+                    boxShadow: i.id == activeId ? [BoxShadow(color: s.litGlow, blurRadius: 14)] : null,
                   ),
                   alignment: Alignment.center,
                   child: Text(
@@ -476,6 +477,7 @@ class _ChunkyButtonState extends State<ChunkyButton> {
 
   @override
   Widget build(BuildContext context) {
+    final s = LotoSurface.of(context);
     final dy = _down ? widget.offset * 0.5 : 0.0;
     final shadow = _down ? widget.offset * 0.5 : widget.offset;
     return GestureDetector(
@@ -492,11 +494,18 @@ class _ChunkyButtonState extends State<ChunkyButton> {
             color: widget.color,
             borderRadius: BorderRadius.circular(widget.radius),
             border: Border.all(color: LotoTokens.ink, width: 2),
+            // --cta-shadow: an offset block (ink; deep lime in dark) plus, in
+            // dark, a soft lime glow.
             boxShadow: [
               BoxShadow(
-                color: LotoTokens.ink,
+                color: s.ctaEdge,
                 offset: Offset(0, shadow),
                 blurRadius: 0,
+              ),
+              BoxShadow(
+                color: s.litGlow.withValues(alpha: s.litGlow.a * 0.63),
+                offset: Offset(0, shadow + 8),
+                blurRadius: 40,
               ),
             ],
           ),
@@ -674,21 +683,18 @@ class _DashedLineColoredPainter extends CustomPainter {
 class StripedBand extends StatelessWidget {
   final double height;
   final Color stripe;
-
-  /// Defaults to the hero surface it sits on.
-  final Color? bg;
+  final Color bg;
   final double stripeWidth;
   const StripedBand({
     super.key,
     this.height = 18,
     this.stripe = LotoTokens.lime,
-    this.bg,
+    this.bg = LotoTokens.ink,
     this.stripeWidth = 6,
   });
 
   @override
   Widget build(BuildContext context) {
-    final bg = this.bg ?? LotoSurface.of(context).invertedSurface;
     return SizedBox(
       height: height,
       child: CustomPaint(
@@ -807,7 +813,6 @@ class LimeSwitch extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = LotoSurface.of(context);
-    final dark = Theme.of(context).brightness == Brightness.dark;
     return GestureDetector(
       onTap: () => onChanged(!value),
       child: AnimatedContainer(
@@ -816,9 +821,9 @@ class LimeSwitch extends StatelessWidget {
         height: 26,
         padding: const EdgeInsets.all(3),
         decoration: BoxDecoration(
-          color: value ? (dark ? LotoTokens.lime : s.invertedSurface) : s.softTint,
+          color: value ? s.toggleOn : s.softTint,
           borderRadius: BorderRadius.circular(LotoTokens.rPill),
-          border: Border.all(color: s.cardBorder, width: 1.5),
+          border: Border.all(color: s.edgeStrong, width: 1.5),
         ),
         child: AnimatedAlign(
           duration: const Duration(milliseconds: 200),
@@ -827,9 +832,7 @@ class LimeSwitch extends StatelessWidget {
             width: 18,
             height: 18,
             decoration: BoxDecoration(
-              color: value
-                  ? (dark ? LotoTokens.ink : LotoTokens.lime)
-                  : (dark ? s.textMuted : s.surface),
+              color: value ? LotoTokens.lime : Colors.white,
               shape: BoxShape.circle,
             ),
           ),

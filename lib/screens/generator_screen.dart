@@ -441,14 +441,13 @@ class _QuantityChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Selected = --ink background with --cream text; both flip in dark.
     final s = LotoSurface.of(context);
     return GestureDetector(
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 14),
         decoration: BoxDecoration(
-          color: selected ? s.textPrimary : s.surface,
+          color: selected ? s.selBg : s.surface,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: s.cardBorder, width: 1.5),
         ),
@@ -457,7 +456,7 @@ class _QuantityChip extends StatelessWidget {
           '$n',
           style: LotoTokens.mono(
             size: 22,
-            color: selected ? s.pageBg : s.textPrimary,
+            color: selected ? s.selFg : s.textPrimary,
             letterSpacing: -0.44,
           ),
         ),
@@ -839,8 +838,7 @@ class _StepButton extends StatelessWidget {
   }
 }
 
-/// Preset amount of games. Selected = --ink / --cream, which flip in dark
-/// (like the number chips).
+/// Preset amount of games, selected like the number chips.
 class _MultiPill extends StatelessWidget {
   final int count;
   final bool selected;
@@ -850,13 +848,13 @@ class _MultiPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = LotoSurface.of(context);
-    final fg = selected ? s.pageBg : s.textPrimary;
+    final fg = selected ? s.selFg : s.textPrimary;
     return GestureDetector(
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 12),
         decoration: BoxDecoration(
-          color: selected ? s.textPrimary : s.surface,
+          color: selected ? s.selBg : s.surface,
           borderRadius: BorderRadius.circular(999),
           border: Border.all(color: s.cardBorder, width: 1.5),
         ),

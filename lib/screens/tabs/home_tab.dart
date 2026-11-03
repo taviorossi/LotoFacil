@@ -362,7 +362,7 @@ class _StatsRow extends StatelessWidget {
                 label: l10n.homeStatBest,
                 value: melhor == 0 ? '—' : '$melhor',
                 icon: Icons.star_border,
-                color: LotoTokens.goldDeep,
+                color: s.goldDeep,
                 lastInRow: true,
               ),
             ),
@@ -522,6 +522,7 @@ class _HotColdRow extends StatelessWidget {
                 icon: Icons.local_fire_department,
                 iconColor: LotoTokens.coral,
                 bg: s.surfaceCoral,
+                edge: s.edgeCoral,
                 numbers: hot,
                 variant: BallVariant.hot,
               ),
@@ -533,6 +534,7 @@ class _HotColdRow extends StatelessWidget {
                 icon: Icons.ac_unit,
                 iconColor: LotoTokens.ice,
                 bg: s.surfaceIce,
+                edge: s.edgeIce,
                 numbers: cold,
                 variant: BallVariant.cold,
               ),
@@ -549,6 +551,7 @@ class _ExtremeCard extends StatelessWidget {
   final IconData icon;
   final Color iconColor;
   final Color bg;
+  final Color edge;
   final List<int> numbers;
   final BallVariant variant;
   const _ExtremeCard({
@@ -556,19 +559,19 @@ class _ExtremeCard extends StatelessWidget {
     required this.icon,
     required this.iconColor,
     required this.bg,
+    required this.edge,
     required this.numbers,
     required this.variant,
   });
 
   @override
   Widget build(BuildContext context) {
-    final s = LotoSurface.of(context);
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: bg,
         borderRadius: BorderRadius.circular(LotoTokens.rMd),
-        border: Border.all(color: s.cardBorder, width: 1.5),
+        border: Border.all(color: edge, width: 1.5),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

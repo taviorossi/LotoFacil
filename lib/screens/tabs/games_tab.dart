@@ -339,7 +339,7 @@ class _FilterChip extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
         decoration: BoxDecoration(
-          color: active ? s.textPrimary : s.surface,
+          color: active ? s.selBg : s.surface,
           borderRadius: BorderRadius.circular(999),
           border: Border.all(color: s.cardBorder, width: 1.5),
         ),
@@ -351,7 +351,7 @@ class _FilterChip extends StatelessWidget {
               style: LotoTokens.sans(
                 size: 13,
                 weight: FontWeight.w700,
-                color: active ? s.pageBg : s.textPrimary,
+                color: active ? s.selFg : s.textPrimary,
               ),
             ),
             const SizedBox(width: 6),
@@ -466,7 +466,6 @@ class _GameRow extends StatelessWidget {
     final checked = game.matchesCount != null;
     final win = checked && game.matchesCount! >= 11;
     final matched = game.matches?.toSet() ?? const <int>{};
-    final dark = Theme.of(context).brightness == Brightness.dark;
 
     return GestureDetector(
       onTap: onTap,
@@ -475,9 +474,8 @@ class _GameRow extends StatelessWidget {
         decoration: BoxDecoration(
           color: s.surface,
           borderRadius: BorderRadius.circular(22),
-          border: Border.all(color: win && dark ? LotoTokens.lime : s.cardBorder, width: win && dark ? 2 : 1.5),
-          // The lime glow turns olive on the dark base; there the outline marks wins.
-          boxShadow: win && !dark
+          border: Border.all(color: s.cardBorder, width: 1.5),
+          boxShadow: win
               ? [BoxShadow(color: LotoTokens.lime.withValues(alpha: 0.5), spreadRadius: 3)]
               : null,
         ),
@@ -506,11 +504,14 @@ class _GameRow extends StatelessWidget {
                               color: quality >= 75
                                   ? LotoTokens.lime
                                   : quality >= 60
-                                      ? LotoTokens.cream2
-                                      : const Color(0xFFEEEEEE),
+                                      ? s.softTint
+                                      : s.chipMuted,
                               borderRadius: BorderRadius.circular(6),
                             ),
-                            child: Text(l10n.balanceBadge(quality), style: LotoTokens.mono(size: 10)),
+                            child: Text(
+                              l10n.balanceBadge(quality),
+                              style: LotoTokens.mono(size: 10, color: quality >= 75 ? LotoTokens.ink : s.textPrimary),
+                            ),
                           ),
                         ],
                       ),

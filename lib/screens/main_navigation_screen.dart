@@ -99,6 +99,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
   @override
   Widget build(BuildContext context) {
     final s = LotoSurface.of(context);
+    final dark = Theme.of(context).brightness == Brightness.dark;
     final l10n = AppLocalizations.of(context);
     final items = _items(l10n);
     // Back from any other tab returns to Home instead of closing the app.
@@ -130,11 +131,12 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
             decoration: BoxDecoration(
               color: s.dockBg,
               borderRadius: BorderRadius.circular(LotoTokens.rPill),
+              border: dark ? Border.all(color: s.cardBorder, width: 1.5) : null,
               boxShadow: [
                 BoxShadow(
-                  color: s.dockBg.withValues(alpha: 0.25),
-                  offset: const Offset(0, 6),
-                  blurRadius: 18,
+                  color: dark ? Colors.black.withValues(alpha: 0.55) : s.dockBg.withValues(alpha: 0.25),
+                  offset: Offset(0, dark ? 12 : 6),
+                  blurRadius: dark ? 30 : 18,
                 ),
               ],
             ),
@@ -206,6 +208,7 @@ class _TabButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final s = LotoSurface.of(context);
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
@@ -215,6 +218,7 @@ class _TabButton extends StatelessWidget {
         decoration: BoxDecoration(
           color: active ? LotoTokens.lime : Colors.transparent,
           borderRadius: BorderRadius.circular(LotoTokens.rPill),
+          boxShadow: active ? [BoxShadow(color: s.litGlow, blurRadius: 18)] : null,
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,

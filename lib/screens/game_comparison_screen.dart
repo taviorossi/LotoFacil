@@ -259,7 +259,7 @@ class _SortChip extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
         decoration: BoxDecoration(
-          color: selected ? s.textPrimary : s.surface,
+          color: selected ? s.selBg : s.surface,
           borderRadius: BorderRadius.circular(999),
           border: Border.all(color: s.cardBorder, width: 1.2),
         ),
@@ -268,7 +268,7 @@ class _SortChip extends StatelessWidget {
           style: LotoTokens.sans(
             size: 11,
             weight: FontWeight.w700,
-            color: selected ? s.pageBg : s.textPrimary,
+            color: selected ? s.selFg : s.textPrimary,
           ),
         ),
       ),

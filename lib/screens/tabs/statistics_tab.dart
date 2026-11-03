@@ -170,9 +170,9 @@ class _StatisticsTabState extends State<StatisticsTab> {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Expanded(child: _ExtremeList(draws: slice.length, stats: hot, color: LotoTokens.coral, bg: LotoSurface.of(context).surfaceCoral, label: l10n.hotEyebrow, icon: Icons.local_fire_department, variant: BallVariant.hot)),
+                    Expanded(child: _ExtremeList(draws: slice.length, stats: hot, color: LotoTokens.coral, bg: LotoSurface.of(context).surfaceCoral, edge: LotoSurface.of(context).edgeCoral, label: l10n.hotEyebrow, icon: Icons.local_fire_department, variant: BallVariant.hot)),
                     const SizedBox(width: 12),
-                    Expanded(child: _ExtremeList(draws: slice.length, stats: cold, color: LotoTokens.ice, bg: LotoSurface.of(context).surfaceIce, label: l10n.coldEyebrow, icon: Icons.ac_unit, variant: BallVariant.cold)),
+                    Expanded(child: _ExtremeList(draws: slice.length, stats: cold, color: LotoTokens.ice, bg: LotoSurface.of(context).surfaceIce, edge: LotoSurface.of(context).edgeIce, label: l10n.coldEyebrow, icon: Icons.ac_unit, variant: BallVariant.cold)),
                   ],
                 ),
               ),
@@ -343,14 +343,14 @@ class _ViewTab extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 10),
           decoration: BoxDecoration(
-            color: active ? s.textPrimary : Colors.transparent,
+            color: active ? s.selBg : Colors.transparent,
             borderRadius: BorderRadius.circular(14),
             border: Border.all(color: s.cardBorder, width: 1.5),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(icon, size: 14, color: active ? s.pageBg : s.textPrimary),
+              Icon(icon, size: 14, color: active ? s.selFg : s.textPrimary),
               const SizedBox(width: 6),
               Flexible(
                 child: Text(
@@ -359,7 +359,7 @@ class _ViewTab extends StatelessWidget {
                   style: LotoTokens.sans(
                     size: 12,
                     weight: FontWeight.w700,
-                    color: active ? s.pageBg : s.textPrimary,
+                    color: active ? s.selFg : s.textPrimary,
                   ),
                 ),
               ),
@@ -453,6 +453,7 @@ class _ExtremeList extends StatelessWidget {
   final List<NumberStatistics> stats;
   final Color color;
   final Color bg;
+  final Color edge;
   final String label;
   final IconData icon;
   final BallVariant variant;
@@ -461,6 +462,7 @@ class _ExtremeList extends StatelessWidget {
     required this.stats,
     required this.color,
     required this.bg,
+    required this.edge,
     required this.label,
     required this.icon,
     required this.variant,
@@ -475,7 +477,7 @@ class _ExtremeList extends StatelessWidget {
       decoration: BoxDecoration(
         color: bg,
         borderRadius: BorderRadius.circular(LotoTokens.rMd),
-        border: Border.all(color: s.cardBorder, width: 1.5),
+        border: Border.all(color: edge, width: 1.5),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -504,7 +506,7 @@ class _ExtremeList extends StatelessWidget {
                         child: LinearProgressIndicator(
                           value: maxFreq == 0 ? 0 : s.frequency / maxFreq,
                           minHeight: 4,
-                          backgroundColor: LotoSurface.of(context).textPrimary.withValues(alpha: 0.1),
+                          backgroundColor: LotoSurface.of(context).track,
                           valueColor: AlwaysStoppedAnimation(color),
                         ),
                       ),
@@ -602,12 +604,12 @@ class _HeatmapView extends StatelessWidget {
                     delay: Duration(milliseconds: (n - 1) * 15),
                     duration: const Duration(milliseconds: 400),
                     child: Container(
-                      width: 44,
+                      width: double.infinity,
                       padding: const EdgeInsets.symmetric(vertical: 8),
                       decoration: BoxDecoration(
                         color: color,
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: LotoTokens.ink, width: 1.5),
+                        border: Border.all(color: surf.cardBorder, width: 1.5),
                       ),
                       child: Column(
                         children: [
