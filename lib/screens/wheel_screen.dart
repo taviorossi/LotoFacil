@@ -184,9 +184,13 @@ class _WheelScreenState extends State<WheelScreen> {
                     onTap: _wheel!.games.length <= GameProvider.maxWheelGames ? _save : null,
                     padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 18),
                     child: Center(
-                      child: Text(
-                        l10n.ticketSave(_wheel!.games.length),
-                        style: LotoTokens.sans(size: 17, weight: FontWeight.w800, color: LotoTokens.ink),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          l10n.ticketSave(_wheel!.games.length),
+                          maxLines: 1,
+                          style: LotoTokens.sans(size: 17, weight: FontWeight.w800, color: LotoTokens.ink),
+                        ),
                       ),
                     ),
                   ),

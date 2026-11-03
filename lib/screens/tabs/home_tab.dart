@@ -201,11 +201,17 @@ class _NextDrawTicket extends StatelessWidget {
                       children: [
                         const PulseDot(),
                         const SizedBox(width: 8),
-                        Eyebrow(
-                          l10n.homeNextDrawEyebrow(weekday, drawDate),
-                          color: LotoTokens.lime,
-                          opacity: 1,
-                          size: 10,
+                        Flexible(
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: Alignment.centerLeft,
+                            child: Eyebrow(
+                              l10n.homeNextDrawEyebrow(weekday, drawDate),
+                              color: LotoTokens.lime,
+                              opacity: 1,
+                              size: 10,
+                            ),
+                          ),
                         ),
                       ],
                     ),
@@ -234,17 +240,23 @@ class _NextDrawTicket extends StatelessWidget {
                                 size: 9,
                               ),
                               const SizedBox(height: 4),
-                              Text(
-                                prize,
-                                style: LotoTokens.mono(
-                                  size: 28,
-                                  color: LotoTokens.lime,
-                                  letterSpacing: -0.56,
+                              FittedBox(
+                                fit: BoxFit.scaleDown,
+                                alignment: Alignment.centerLeft,
+                                child: Text(
+                                  prize,
+                                  maxLines: 1,
+                                  style: LotoTokens.mono(
+                                    size: 28,
+                                    color: LotoTokens.lime,
+                                    letterSpacing: -0.56,
+                                  ),
                                 ),
                               ),
                             ],
                           ),
                         ),
+                        const SizedBox(width: 12),
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
@@ -730,22 +742,28 @@ class _StrategyGrid extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
-      // Fixed height (not an aspect ratio) so text never overflows on
-      // narrow screens or with longer translations.
-      child: GridView(
-        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 2,
-          crossAxisSpacing: 12,
-          mainAxisSpacing: 12,
-          mainAxisExtent: 128,
-        ),
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        children: [
-          for (final t in _tiles(l10n))
-            _StrategyTile(strategy: t.$1, sub: t.$2),
-        ],
-      ),
+      // Two tiles per row, each row as tall as its tallest tile (at least
+      // 128 px), so large system text grows the tiles instead of overflowing.
+      child: Builder(builder: (context) {
+        final tiles = _tiles(l10n);
+        return Column(
+          children: [
+            for (var i = 0; i < tiles.length; i += 2) ...[
+              if (i > 0) const SizedBox(height: 12),
+              IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Expanded(child: _StrategyTile(strategy: tiles[i].$1, sub: tiles[i].$2)),
+                    const SizedBox(width: 12),
+                    Expanded(child: _StrategyTile(strategy: tiles[i + 1].$1, sub: tiles[i + 1].$2)),
+                  ],
+                ),
+              ),
+            ],
+          ],
+        );
+      }),
     );
   }
 }
@@ -770,6 +788,7 @@ class _StrategyTile extends StatelessWidget {
         );
       },
       child: Container(
+        constraints: const BoxConstraints(minHeight: 128),
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: bg,
@@ -790,21 +809,25 @@ class _StrategyTile extends StatelessWidget {
               child: Icon(strategy.icon, size: 16, color: onLime ? LotoTokens.lime : bg),
             ),
             const Spacer(),
-            Text(
-              strategy.label(AppLocalizations.of(context)),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: LotoTokens.sans(
-                size: 16,
-                weight: FontWeight.w800,
-                letterSpacing: -0.32,
-                color: fg,
+            const SizedBox(height: 12),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Text(
+                strategy.label(AppLocalizations.of(context)),
+                maxLines: 1,
+                style: LotoTokens.sans(
+                  size: 16,
+                  weight: FontWeight.w800,
+                  letterSpacing: -0.32,
+                  color: fg,
+                ),
               ),
             ),
             const SizedBox(height: 2),
             Text(
               sub,
-              maxLines: 2,
+              maxLines: 3,
               overflow: TextOverflow.ellipsis,
               style: LotoTokens.sans(
                 size: 11,

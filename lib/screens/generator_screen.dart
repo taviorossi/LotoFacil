@@ -373,13 +373,19 @@ class _GeneratorScreenState extends State<GeneratorScreen> {
                 tooltip: MaterialLocalizations.of(context).backButtonTooltip,
                 onTap: () => Navigator.of(context).maybePop(),
               ),
+              // The bar has a fixed height: with large system text the titles
+              // shrink to fit instead of overflowing it.
               Expanded(
-                child: Column(
-                  children: [
-                    Eyebrow(eyebrow, size: 10),
-                    const SizedBox(height: 2),
-                    Text(title, style: LotoTokens.sans(size: 17, weight: FontWeight.w700, letterSpacing: -0.34, color: LotoSurface.of(context).textPrimary)),
-                  ],
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Eyebrow(eyebrow, size: 10),
+                      const SizedBox(height: 2),
+                      Text(title, style: LotoTokens.sans(size: 17, weight: FontWeight.w700, letterSpacing: -0.34, color: LotoSurface.of(context).textPrimary)),
+                    ],
+                  ),
                 ),
               ),
               LotoIconButton(
@@ -898,10 +904,13 @@ class _MultiPill extends StatelessWidget {
           border: Border.all(color: s.cardBorder, width: 1.5),
         ),
         alignment: Alignment.center,
-        child: Text(
-          AppLocalizations.of(context).gameCount(count),
-          maxLines: 1,
-          style: LotoTokens.sans(size: 13, weight: FontWeight.w700, color: fg),
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            AppLocalizations.of(context).gameCount(count),
+            maxLines: 1,
+            style: LotoTokens.sans(size: 13, weight: FontWeight.w700, color: fg),
+          ),
         ),
       ),
     );

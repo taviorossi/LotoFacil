@@ -496,9 +496,16 @@ class _GameRow extends StatelessWidget {
                       const SizedBox(height: 2),
                       Row(
                         children: [
-                          Text(
-                            l10n.revealNumbersCount(game.numbers.length),
-                            style: LotoTokens.sans(size: 18, weight: FontWeight.w800, letterSpacing: -0.36, color: s.textPrimary),
+                          Flexible(
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              alignment: Alignment.centerLeft,
+                              child: Text(
+                                l10n.revealNumbersCount(game.numbers.length),
+                                maxLines: 1,
+                                style: LotoTokens.sans(size: 18, weight: FontWeight.w800, letterSpacing: -0.36, color: s.textPrimary),
+                              ),
+                            ),
                           ),
                           const SizedBox(width: 8),
                           Container(

@@ -355,14 +355,18 @@ class _ViewTab extends StatelessWidget {
             children: [
               Icon(icon, size: 14, color: active ? s.selFg : s.textPrimary),
               const SizedBox(width: 6),
+              // Shrinks rather than cutting the label ("Frequên…").
               Flexible(
-                child: Text(
-                  label,
-                  overflow: TextOverflow.ellipsis,
-                  style: LotoTokens.sans(
-                    size: 12,
-                    weight: FontWeight.w700,
-                    color: active ? s.selFg : s.textPrimary,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    style: LotoTokens.sans(
+                      size: 12,
+                      weight: FontWeight.w700,
+                      color: active ? s.selFg : s.textPrimary,
+                    ),
                   ),
                 ),
               ),

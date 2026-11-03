@@ -461,9 +461,15 @@ class _ActionButton extends StatelessWidget {
           children: [
             Icon(icon, size: 20, color: fg),
             const SizedBox(height: 6),
-            Text(
-              label,
-              style: LotoTokens.sans(size: 11, weight: FontWeight.w700, color: fg),
+            // One line always: on narrow screens or with large system text
+            // the label shrinks to fit instead of wrapping ("Compartilhar").
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                label,
+                maxLines: 1,
+                style: LotoTokens.sans(size: 11, weight: FontWeight.w700, color: fg),
+              ),
             ),
           ],
         ),

@@ -212,9 +212,13 @@ class _TicketImportScreenState extends State<TicketImportScreen> {
                             height: 22,
                             child: CircularProgressIndicator(strokeWidth: 2.5, color: LotoTokens.ink),
                           )
-                        : Text(
-                            l10n.ticketSave(_bets.length),
-                            style: LotoTokens.sans(size: 17, weight: FontWeight.w800, color: LotoTokens.ink),
+                        : FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(
+                              l10n.ticketSave(_bets.length),
+                              maxLines: 1,
+                              style: LotoTokens.sans(size: 17, weight: FontWeight.w800, color: LotoTokens.ink),
+                            ),
                           ),
                   ),
                 ),
@@ -260,16 +264,22 @@ class _Intro extends StatelessWidget {
         ChunkyButton(
           onTap: () => onPick(ImageSource.camera),
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 18),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Icon(Icons.photo_camera, color: LotoTokens.ink),
-              const SizedBox(width: 10),
-              Text(
-                l10n.ticketTakePhoto,
-                style: LotoTokens.sans(size: 17, weight: FontWeight.w800, color: LotoTokens.ink),
+          child: Center(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(Icons.photo_camera, color: LotoTokens.ink),
+                  const SizedBox(width: 10),
+                  Text(
+                    l10n.ticketTakePhoto,
+                    maxLines: 1,
+                    style: LotoTokens.sans(size: 17, weight: FontWeight.w800, color: LotoTokens.ink),
+                  ),
+                ],
               ),
-            ],
+            ),
           ),
         ),
         const SizedBox(height: 12),

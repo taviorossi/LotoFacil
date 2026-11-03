@@ -171,16 +171,23 @@ class _PoolScreenState extends State<PoolScreen> {
                 child: ChunkyButton(
                   onTap: pool.games.isEmpty ? null : () => _share(l10n, pool, all),
                   padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 18),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Icon(Icons.share_outlined, color: LotoTokens.ink),
-                      const SizedBox(width: 10),
-                      Text(
-                        l10n.poolShare,
-                        style: LotoTokens.sans(size: 17, weight: FontWeight.w800, color: LotoTokens.ink),
+                  // One line: shrinks on narrow screens / large system text.
+                  child: Center(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(Icons.share_outlined, color: LotoTokens.ink),
+                          const SizedBox(width: 10),
+                          Text(
+                            l10n.poolShare,
+                            maxLines: 1,
+                            style: LotoTokens.sans(size: 17, weight: FontWeight.w800, color: LotoTokens.ink),
+                          ),
+                        ],
                       ),
-                    ],
+                    ),
                   ),
                 ),
               ),
