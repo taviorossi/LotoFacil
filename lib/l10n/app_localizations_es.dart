@@ -258,7 +258,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String gameCount(int count) {
-    return '$count juegos';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count juegos',
+      one: '1 juego',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1543,22 +1549,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get gamesGenerateFirst => 'Generar juego';
 
   @override
-  String genCustomCount(int max) {
-    return 'OTRA CANTIDAD (HASTA $max)';
-  }
-
-  @override
-  String genGenerateCount(int count, String cost) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Generar $count juegos',
-      one: 'Generar 1 juego',
-    );
-    return '$_temp0 · $cost';
-  }
-
-  @override
   String get genGamesAmount => 'Cantidad de juegos';
 
   @override
@@ -1566,4 +1556,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get genIncrease => 'Aumentar';
+
+  @override
+  String genHowManyGames(int max) {
+    return 'CUÁNTOS JUEGOS (HASTA $max)';
+  }
+
+  @override
+  String genBatchTotal(String cost) {
+    return 'Total: $cost';
+  }
 }

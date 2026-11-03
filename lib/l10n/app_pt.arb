@@ -351,7 +351,7 @@
   "@pdfContest": {
     "description": "Label de concurso no PDF"
   },
-  "gameCount": "{count} jogos",
+  "gameCount": "{count, plural, =0{0 jogos} =1{1 jogo} other{{count} jogos}}",
   "@gameCount": {
     "description": "Contagem de jogos",
     "placeholders": {
@@ -2148,27 +2148,6 @@
   "@gamesGenerateFirst": {
     "description": "gamesGenerateFirst"
   },
-  "genCustomCount": "OUTRA QUANTIDADE (ATÉ {max})",
-  "@genCustomCount": {
-    "description": "genCustomCount",
-    "placeholders": {
-      "max": {
-        "type": "int"
-      }
-    }
-  },
-  "genGenerateCount": "{count, plural, =0{Gerar 0 jogos} =1{Gerar 1 jogo} other{Gerar {count} jogos}} · {cost}",
-  "@genGenerateCount": {
-    "description": "genGenerateCount",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "cost": {
-        "type": "String"
-      }
-    }
-  },
   "genGamesAmount": "Quantidade de jogos",
   "@genGamesAmount": {
     "description": "genGamesAmount"
@@ -2180,5 +2159,23 @@
   "genIncrease": "Aumentar",
   "@genIncrease": {
     "description": "genIncrease"
+  },
+  "genHowManyGames": "QUANTOS JOGOS (ATÉ {max})",
+  "@genHowManyGames": {
+    "description": "genHowManyGames",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "genBatchTotal": "Total: {cost}",
+  "@genBatchTotal": {
+    "description": "genBatchTotal",
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      }
+    }
   }
 }

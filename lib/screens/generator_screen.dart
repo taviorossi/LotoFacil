@@ -35,6 +35,11 @@ class _GeneratorScreenState extends State<GeneratorScreen> {
 
   bool _busy = false;
 
+  /// Games made by "Girar!": a preset pill, the slider or the stepper.
+  int _batch = 1;
+
+  void _setBatch(int n) => setState(() => _batch = n.clamp(1, GameProvider.maxBatch));
+
   void _showMessage(BuildContext context, String message) {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
@@ -210,11 +215,53 @@ class _GeneratorScreenState extends State<GeneratorScreen> {
           ],
           const SizedBox(height: 24),
 
+          // How many games "Girar!" makes: presets, or any amount up to the
+          // batch limit on the slider / stepper below them.
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: Eyebrow(l10n.genHowManyGames(GameProvider.maxBatch)),
+          ),
+          const SizedBox(height: 10),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: Row(
+              children: [
+                for (final n in [1, 5, 10, 15]) ...[
+                  if (n != 1) const SizedBox(width: 8),
+                  Expanded(
+                    child: _MultiPill(
+                      count: n,
+                      selected: _batch == n,
+                      onTap: () {
+                        HapticService.lightImpact();
+                        _setBatch(n);
+                      },
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: _CustomBatch(value: _batch, onChanged: _setBatch),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 6, 20, 0),
+            child: Text(
+              l10n.genBatchTotal(formatBrl(BetOdds.cost(games.quantity) * _batch)),
+              textAlign: TextAlign.right,
+              style: LotoTokens.sans(size: 11, color: s.textMuted),
+            ),
+          ),
+          const SizedBox(height: 16),
+
           // Big Girar! button
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: ChunkyButton(
-              onTap: () => _generate(context),
+              onTap: () => _generate(context, count: _batch),
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 22),
               child: Row(
                 children: [
@@ -225,7 +272,25 @@ class _GeneratorScreenState extends State<GeneratorScreen> {
                         // Text on the lime button stays ink in both themes (--ink-fixed).
                         Eyebrow(l10n.genSpinEyebrow(games.quantity, activeStrategy.label(l10n).toUpperCase()), size: 10, color: LotoTokens.ink),
                         const SizedBox(height: 4),
-                        DisplayText(l10n.genSpin, size: 34, color: LotoTokens.ink),
+                        Row(
+                          children: [
+                            DisplayText(l10n.genSpin, size: 34, color: LotoTokens.ink),
+                            if (_batch > 1) ...[
+                              const SizedBox(width: 10),
+                              Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                                decoration: const BoxDecoration(
+                                  color: LotoTokens.ink,
+                                  borderRadius: BorderRadius.all(Radius.circular(999)),
+                                ),
+                                child: Text(
+                                  l10n.gamesCountLabel(_batch),
+                                  style: LotoTokens.mono(size: 11, color: LotoTokens.lime),
+                                ),
+                              ),
+                            ],
+                          ],
+                        ),
                       ],
                     ),
                   ),
@@ -241,26 +306,6 @@ class _GeneratorScreenState extends State<GeneratorScreen> {
                   ),
                 ],
               ),
-            ),
-          ),
-          const SizedBox(height: 12),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: Row(
-              children: [
-                for (final n in [5, 10, 15]) ...[
-                  if (n != 5) const SizedBox(width: 10),
-                  Expanded(child: _MultiPill(count: n, onTap: () => _generate(context, count: n))),
-                ],
-              ],
-            ),
-          ),
-          const SizedBox(height: 16),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: _CustomBatch(
-              quantity: games.quantity,
-              onGenerate: (n) => _generate(context, count: n),
             ),
           ),
           const SizedBox(height: 16),
@@ -604,12 +649,11 @@ class _FilterGrid extends StatelessWidget {
 
 /// Any batch size from 1 to [GameProvider.maxBatch]: a slider for quick
 /// picks next to a − / + stepper whose middle field accepts typing. Both
-/// always show the same value.
+/// always show [value]; changes go to [onChanged].
 class _CustomBatch extends StatefulWidget {
-  /// Numbers per game, for the batch's total cost.
-  final int quantity;
-  final ValueChanged<int> onGenerate;
-  const _CustomBatch({required this.quantity, required this.onGenerate});
+  final int value;
+  final ValueChanged<int> onChanged;
+  const _CustomBatch({required this.value, required this.onChanged});
 
   @override
   State<_CustomBatch> createState() => _CustomBatchState();
@@ -619,8 +663,7 @@ class _CustomBatchState extends State<_CustomBatch> {
   static const int _min = 1;
   static const int _max = GameProvider.maxBatch;
 
-  int _count = 5;
-  late final TextEditingController _controller = TextEditingController(text: '$_count');
+  late final TextEditingController _controller = TextEditingController(text: '${widget.value}');
   final FocusNode _focus = FocusNode();
 
   @override
@@ -633,6 +676,15 @@ class _CustomBatchState extends State<_CustomBatch> {
   }
 
   @override
+  void didUpdateWidget(_CustomBatch old) {
+    super.didUpdateWidget(old);
+    // A preset pill or the slider changed it: show it in the field, unless
+    // the field already means this value (e.g. "0" being typed means 1).
+    final typed = int.tryParse(_controller.text)?.clamp(_min, _max);
+    if (typed != widget.value) _syncText();
+  }
+
+  @override
   void dispose() {
     _controller.dispose();
     _focus.dispose();
@@ -640,7 +692,7 @@ class _CustomBatchState extends State<_CustomBatch> {
   }
 
   void _syncText() {
-    final text = '$_count';
+    final text = '${widget.value}';
     if (_controller.text != text) {
       _controller.value = TextEditingValue(
         text: text,
@@ -649,12 +701,12 @@ class _CustomBatchState extends State<_CustomBatch> {
     }
   }
 
-  /// From the slider or the buttons: updates the field too.
+  /// From the slider or the buttons (the field follows in didUpdateWidget).
   void _set(int value) {
     final clamped = value.clamp(_min, _max);
-    if (clamped != _count) HapticService.selectionClick();
-    setState(() => _count = clamped);
-    _syncText();
+    if (clamped == widget.value) return;
+    HapticService.selectionClick();
+    widget.onChanged(clamped);
   }
 
   /// From typing: an empty field keeps the last value until focus leaves;
@@ -662,128 +714,97 @@ class _CustomBatchState extends State<_CustomBatch> {
   void _onTyped(String text) {
     final parsed = int.tryParse(text);
     if (parsed == null) return;
-    setState(() => _count = parsed.clamp(_min, _max));
-    if (parsed > _max) _syncText();
+    widget.onChanged(parsed.clamp(_min, _max));
+    if (parsed > _max) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _syncText();
+      });
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final s = LotoSurface.of(context);
     final l10n = AppLocalizations.of(context);
-    final cost = formatBrl(BetOdds.cost(widget.quantity) * _count);
+    final count = widget.value;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return Row(
       children: [
-        Eyebrow(l10n.genCustomCount(_max), size: 10),
-        const SizedBox(height: 8),
-        Row(
-          children: [
-            Expanded(
-              flex: 65,
-              child: SliderTheme(
-                data: SliderTheme.of(context).copyWith(
-                  trackHeight: 6,
-                  activeTrackColor: s.textPrimary,
-                  inactiveTrackColor: s.softTint,
-                  thumbColor: LotoTokens.lime,
-                  overlayColor: LotoTokens.lime.withValues(alpha: 0.25),
-                  thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 11, elevation: 2),
-                  tickMarkShape: SliderTickMarkShape.noTickMark,
-                  // Track starts at the page margin, aligned with the pills above.
-                  padding: const EdgeInsets.symmetric(horizontal: 11),
-                ),
-                child: Semantics(
-                  label: l10n.genGamesAmount,
-                  child: Slider(
-                    value: _count.toDouble(),
-                    min: _min.toDouble(),
-                    max: _max.toDouble(),
-                    divisions: _max - _min,
-                    onChanged: (v) {
-                      _focus.unfocus();
-                      _set(v.round());
-                    },
-                  ),
-                ),
+        Expanded(
+          flex: 65,
+          child: SliderTheme(
+            data: SliderTheme.of(context).copyWith(
+              trackHeight: 6,
+              activeTrackColor: s.textPrimary,
+              inactiveTrackColor: s.softTint,
+              thumbColor: LotoTokens.lime,
+              overlayColor: LotoTokens.lime.withValues(alpha: 0.25),
+              thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 11, elevation: 2),
+              tickMarkShape: SliderTickMarkShape.noTickMark,
+              // Track starts at the page margin, aligned with the pills above.
+              padding: const EdgeInsets.symmetric(horizontal: 11),
+            ),
+            child: Semantics(
+              label: l10n.genGamesAmount,
+              child: Slider(
+                value: count.toDouble(),
+                min: _min.toDouble(),
+                max: _max.toDouble(),
+                divisions: _max - _min,
+                onChanged: (v) {
+                  _focus.unfocus();
+                  _set(v.round());
+                },
               ),
             ),
-            const SizedBox(width: 8),
-            Expanded(
-              flex: 35,
-              child: Container(
-                height: 44,
-                decoration: BoxDecoration(
-                  color: s.surface,
-                  borderRadius: BorderRadius.circular(999),
-                  border: Border.all(color: s.cardBorder, width: 1.5),
-                ),
-                child: Row(
-                  children: [
-                    _StepButton(
-                      icon: Icons.remove,
-                      tooltip: l10n.genDecrease,
-                      onTap: _count > _min ? () => _set(_count - 1) : null,
-                    ),
-                    Expanded(
-                      child: Semantics(
-                        label: l10n.genGamesAmount,
-                        child: TextField(
-                          controller: _controller,
-                          focusNode: _focus,
-                          keyboardType: TextInputType.number,
-                          textInputAction: TextInputAction.done,
-                          textAlign: TextAlign.center,
-                          inputFormatters: [
-                            FilteringTextInputFormatter.digitsOnly,
-                            LengthLimitingTextInputFormatter(2),
-                          ],
-                          style: LotoTokens.mono(size: 16, color: s.textPrimary),
-                          cursorColor: s.textPrimary,
-                          decoration: const InputDecoration(
-                            isDense: true,
-                            border: InputBorder.none,
-                            contentPadding: EdgeInsets.zero,
-                          ),
-                          onChanged: _onTyped,
-                          onSubmitted: (_) => _syncText(),
-                        ),
-                      ),
-                    ),
-                    _StepButton(
-                      icon: Icons.add,
-                      tooltip: l10n.genIncrease,
-                      onTap: _count < _max ? () => _set(_count + 1) : null,
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ],
+          ),
         ),
-        const SizedBox(height: 10),
-        GestureDetector(
-          onTap: () {
-            _focus.unfocus();
-            _syncText();
-            widget.onGenerate(_count);
-          },
+        const SizedBox(width: 8),
+        Expanded(
+          flex: 35,
           child: Container(
-            width: double.infinity,
-            padding: const EdgeInsets.symmetric(vertical: 13),
-            // --ink / --cream, which flip in dark mode (like the points pill).
+            height: 44,
             decoration: BoxDecoration(
-              color: s.textPrimary,
+              color: s.surface,
               borderRadius: BorderRadius.circular(999),
+              border: Border.all(color: s.cardBorder, width: 1.5),
             ),
             child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(Icons.casino_outlined, size: 16, color: s.pageBg),
-                const SizedBox(width: 8),
-                Text(
-                  l10n.genGenerateCount(_count, cost),
-                  style: LotoTokens.sans(size: 13, weight: FontWeight.w700, color: s.pageBg),
+                _StepButton(
+                  icon: Icons.remove,
+                  tooltip: l10n.genDecrease,
+                  onTap: count > _min ? () => _set(count - 1) : null,
+                ),
+                Expanded(
+                  child: Semantics(
+                    label: l10n.genGamesAmount,
+                    child: TextField(
+                      controller: _controller,
+                      focusNode: _focus,
+                      keyboardType: TextInputType.number,
+                      textInputAction: TextInputAction.done,
+                      textAlign: TextAlign.center,
+                      inputFormatters: [
+                        FilteringTextInputFormatter.digitsOnly,
+                        LengthLimitingTextInputFormatter(2),
+                      ],
+                      style: LotoTokens.mono(size: 16, color: s.textPrimary),
+                      cursorColor: s.textPrimary,
+                      decoration: const InputDecoration(
+                        isDense: true,
+                        border: InputBorder.none,
+                        contentPadding: EdgeInsets.zero,
+                      ),
+                      onChanged: _onTyped,
+                      onSubmitted: (_) => _syncText(),
+                    ),
+                  ),
+                ),
+                _StepButton(
+                  icon: Icons.add,
+                  tooltip: l10n.genIncrease,
+                  onTap: count < _max ? () => _set(count + 1) : null,
                 ),
               ],
             ),
@@ -818,30 +839,32 @@ class _StepButton extends StatelessWidget {
   }
 }
 
+/// Preset amount of games. Selected = --ink / --cream, which flip in dark
+/// (like the number chips).
 class _MultiPill extends StatelessWidget {
   final int count;
+  final bool selected;
   final VoidCallback onTap;
-  const _MultiPill({required this.count, required this.onTap});
+  const _MultiPill({required this.count, required this.selected, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
     final s = LotoSurface.of(context);
+    final fg = selected ? s.pageBg : s.textPrimary;
     return GestureDetector(
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 12),
         decoration: BoxDecoration(
-          color: s.surface,
+          color: selected ? s.textPrimary : s.surface,
           borderRadius: BorderRadius.circular(999),
           border: Border.all(color: s.cardBorder, width: 1.5),
         ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(Icons.casino_outlined, size: 16, color: s.textPrimary),
-            const SizedBox(width: 6),
-            Text(AppLocalizations.of(context).gameCount(count), style: LotoTokens.sans(size: 13, weight: FontWeight.w700, color: s.textPrimary)),
-          ],
+        alignment: Alignment.center,
+        child: Text(
+          AppLocalizations.of(context).gameCount(count),
+          maxLines: 1,
+          style: LotoTokens.sans(size: 13, weight: FontWeight.w700, color: fg),
         ),
       ),
     );

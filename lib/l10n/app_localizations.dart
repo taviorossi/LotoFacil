@@ -571,7 +571,7 @@ abstract class AppLocalizations {
   /// Contagem de jogos
   ///
   /// In pt, this message translates to:
-  /// **'{count} jogos'**
+  /// **'{count, plural, =0{0 jogos} =1{1 jogo} other{{count} jogos}}'**
   String gameCount(int count);
 
   /// No description provided for @moreHello.
@@ -2644,18 +2644,6 @@ abstract class AppLocalizations {
   /// **'Gerar jogo'**
   String get gamesGenerateFirst;
 
-  /// genCustomCount
-  ///
-  /// In pt, this message translates to:
-  /// **'OUTRA QUANTIDADE (ATÉ {max})'**
-  String genCustomCount(int max);
-
-  /// genGenerateCount
-  ///
-  /// In pt, this message translates to:
-  /// **'{count, plural, =0{Gerar 0 jogos} =1{Gerar 1 jogo} other{Gerar {count} jogos}} · {cost}'**
-  String genGenerateCount(int count, String cost);
-
   /// genGamesAmount
   ///
   /// In pt, this message translates to:
@@ -2673,6 +2661,18 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Aumentar'**
   String get genIncrease;
+
+  /// genHowManyGames
+  ///
+  /// In pt, this message translates to:
+  /// **'QUANTOS JOGOS (ATÉ {max})'**
+  String genHowManyGames(int max);
+
+  /// genBatchTotal
+  ///
+  /// In pt, this message translates to:
+  /// **'Total: {cost}'**
+  String genBatchTotal(String cost);
 }
 
 class _AppLocalizationsDelegate

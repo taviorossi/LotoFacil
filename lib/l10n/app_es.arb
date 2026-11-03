@@ -125,7 +125,7 @@
   "@prizeNotificationsDescription": {
     "description": "Descripción de las notificaciones de premios"
   },
-  "gameCount": "{count} juegos",
+  "gameCount": "{count, plural, =1{1 juego} other{{count} juegos}}",
   "@gameCount": {
     "description": "Recuento de juegos",
     "placeholders": {
@@ -829,9 +829,9 @@
   "gamesCheckedOne": "Juego #{index}: {points} puntos en el concurso {contest}",
   "gamesGenerate": "Generar",
   "gamesGenerateFirst": "Generar juego",
-  "genCustomCount": "OTRA CANTIDAD (HASTA {max})",
-  "genGenerateCount": "{count, plural, =1{Generar 1 juego} other{Generar {count} juegos}} · {cost}",
   "genGamesAmount": "Cantidad de juegos",
   "genDecrease": "Disminuir",
-  "genIncrease": "Aumentar"
+  "genIncrease": "Aumentar",
+  "genHowManyGames": "CUÁNTOS JUEGOS (HASTA {max})",
+  "genBatchTotal": "Total: {cost}"
 }
