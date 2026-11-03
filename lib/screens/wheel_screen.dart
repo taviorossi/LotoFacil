@@ -102,10 +102,12 @@ class _WheelScreenState extends State<WheelScreen> {
               title: l10n.wheelTitle,
               left: LotoIconButton(
                 icon: Icons.chevron_left,
+                tooltip: MaterialLocalizations.of(context).backButtonTooltip,
                 onTap: () => Navigator.of(context).maybePop(),
               ),
               right: LotoIconButton(
                 icon: Icons.info_outline,
+                tooltip: l10n.a11yHowItWorks,
                 onTap: () => showLotoInfoSheet(context, title: l10n.wheelTitle, body: l10n.wheelInfoBody),
               ),
             ),

@@ -174,5 +174,18 @@ void main() {
       expect(provider.generatedGames[1].matchesCount, isNull);
       expect(provider.checkGame(5, result), isNull);
     });
+
+    test('countNew counts only valid games not saved yet', () async {
+      final provider = await newProvider();
+      final saved = Game(numbers: List.generate(15, (i) => i + 1));
+      provider.addGames([saved]);
+      final batch = [
+        Game(numbers: List.generate(15, (i) => i + 1)), // already saved
+        Game(numbers: List.generate(15, (i) => i + 5)),
+        Game(numbers: const [1, 2, 3]), // invalid
+      ];
+      expect(provider.countNew(batch), 1);
+      expect(provider.addGames(batch), 1);
+    });
   });
 }

@@ -586,10 +586,10 @@ abstract class AppLocalizations {
   /// **'COMECE GERANDO SEU PRIMEIRO JOGO'**
   String get moreStartFirstGame;
 
-  /// No description provided for @moreStatsLine.
+  /// moreStatsLine
   ///
   /// In pt, this message translates to:
-  /// **'{games} JOGOS · {wins} VITÓRIAS'**
+  /// **'{games, plural, =0{0 JOGOS} =1{1 JOGO} other{{games} JOGOS}} · {wins, plural, =0{0 VITÓRIAS} =1{1 VITÓRIA} other{{wins} VITÓRIAS}}'**
   String moreStatsLine(int games, int wins);
 
   /// No description provided for @morePillWins.
@@ -640,10 +640,10 @@ abstract class AppLocalizations {
   /// **'Filtros padrão'**
   String get moreDefaultFilters;
 
-  /// No description provided for @moreActiveCount.
+  /// moreActiveCount
   ///
   /// In pt, this message translates to:
-  /// **'{count} ativos'**
+  /// **'{count, plural, =0{0 ativos} =1{1 ativo} other{{count} ativos}}'**
   String moreActiveCount(int count);
 
   /// No description provided for @moreSmartBalance.
@@ -1585,7 +1585,7 @@ abstract class AppLocalizations {
   /// gamesCheckedCount
   ///
   /// In pt, this message translates to:
-  /// **'{count} jogos conferidos'**
+  /// **'{count, plural, =0{Nenhum jogo conferido} =1{1 jogo conferido} other{{count} jogos conferidos}}'**
   String gamesCheckedCount(int count);
 
   /// gamesCheckAll
@@ -2673,6 +2673,66 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Total: {cost}'**
   String genBatchTotal(String cost);
+
+  /// gamesFilterEmptyTitle
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum jogo neste filtro'**
+  String get gamesFilterEmptyTitle;
+
+  /// gamesFilterEmptySubtitle
+  ///
+  /// In pt, this message translates to:
+  /// **'Escolha outro filtro para ver seus jogos.'**
+  String get gamesFilterEmptySubtitle;
+
+  /// a11yMoreActions
+  ///
+  /// In pt, this message translates to:
+  /// **'Mais ações'**
+  String get a11yMoreActions;
+
+  /// a11yShareGames
+  ///
+  /// In pt, this message translates to:
+  /// **'Compartilhar jogos'**
+  String get a11yShareGames;
+
+  /// a11yPendingChecks
+  ///
+  /// In pt, this message translates to:
+  /// **'Jogos para conferir'**
+  String get a11yPendingChecks;
+
+  /// a11yPastContests
+  ///
+  /// In pt, this message translates to:
+  /// **'Concursos anteriores'**
+  String get a11yPastContests;
+
+  /// a11yHowItWorks
+  ///
+  /// In pt, this message translates to:
+  /// **'Como funciona'**
+  String get a11yHowItWorks;
+
+  /// a11yCompareDraws
+  ///
+  /// In pt, this message translates to:
+  /// **'Comparar com sorteios anteriores'**
+  String get a11yCompareDraws;
+
+  /// a11yAddParticipant
+  ///
+  /// In pt, this message translates to:
+  /// **'Adicionar participante'**
+  String get a11yAddParticipant;
+
+  /// a11yRemoveParticipant
+  ///
+  /// In pt, this message translates to:
+  /// **'Remover participante'**
+  String get a11yRemoveParticipant;
 }
 
 class _AppLocalizationsDelegate

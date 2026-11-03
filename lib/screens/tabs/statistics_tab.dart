@@ -5,6 +5,7 @@ import '../../models/number_statistics.dart';
 import '../../providers/statistics_provider.dart';
 import '../../services/haptic_service.dart';
 import '../../services/lotofacil_service.dart';
+import '../../services/money_format.dart';
 import '../../services/trend_analyzer.dart';
 import '../../theme/design_tokens.dart';
 import '../../widgets/design/loto_widgets.dart';
@@ -73,6 +74,7 @@ class _StatisticsTabState extends State<StatisticsTab> {
               title: l10n.statsTabTitle,
               right: LotoIconButton(
                 icon: Icons.info_outline,
+                tooltip: l10n.a11yHowItWorks,
                 onTap: () => showLotoInfoSheet(
                   context,
                   title: l10n.statsInfoTitle,
@@ -204,7 +206,8 @@ class _DistributionCards extends StatelessWidget {
     final sums = valid.map((r) => r.drawnNumbers.fold<int>(0, (a, b) => a + b)).toList();
     double avgWhere(bool Function(int) test) =>
         valid.map((r) => r.drawnNumbers.where(test).length).fold<int>(0, (a, b) => a + b) / n;
-    String one(double v) => v.toStringAsFixed(1);
+    final locale = Localizations.localeOf(context).toString();
+    String one(double v) => formatDecimal(v, locale);
     final (idealMin, idealMax) = LotofacilService.calculateSumRange(15);
 
     return Padding(
@@ -386,9 +389,9 @@ class _MostHotHero extends StatelessWidget {
     final pct = (trend!.changeRate * 100).round();
     switch (trend!.direction) {
       case TrendDirection.rising:
-        return ' · ↑ +$pct%';
+        return ' · ↑ $pct%';
       case TrendDirection.falling:
-        return ' · ↓ -$pct%';
+        return ' · ↓ $pct%';
       case TrendDirection.stable:
         return ' · ${l10n.statsTrendStable}';
     }
@@ -722,8 +725,8 @@ class _TrendView extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                for (final w in const ['10', '15', '20', '25', '30', '50', '100', 'all'])
-                  Text(w, style: LotoTokens.mono(size: 9, color: LotoTokens.inkSoft)),
+                for (final w in ['10', '15', '20', '25', '30', '50', '100', AppLocalizations.of(context).statsPeriodAll])
+                  Text(w, style: LotoTokens.mono(size: 9, color: surf.textMuted)),
               ],
             ),
           ],

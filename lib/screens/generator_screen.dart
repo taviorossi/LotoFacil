@@ -370,6 +370,7 @@ class _GeneratorScreenState extends State<GeneratorScreen> {
             children: [
               LotoIconButton(
                 icon: Icons.chevron_left,
+                tooltip: MaterialLocalizations.of(context).backButtonTooltip,
                 onTap: () => Navigator.of(context).maybePop(),
               ),
               Expanded(
@@ -383,6 +384,7 @@ class _GeneratorScreenState extends State<GeneratorScreen> {
               ),
               LotoIconButton(
                 icon: Icons.info_outline,
+                tooltip: AppLocalizations.of(context).a11yHowItWorks,
                 onTap: () => showLotoInfoSheet(
                   context,
                   title: AppLocalizations.of(context).genInfoTitle,
@@ -786,6 +788,7 @@ class _CustomBatchState extends State<_CustomBatch> {
                 min: _min.toDouble(),
                 max: _max.toDouble(),
                 divisions: _max - _min,
+                semanticFormatterCallback: (v) => l10n.gameCount(v.round()),
                 onChanged: (v) {
                   _focus.unfocus();
                   _set(v.round());

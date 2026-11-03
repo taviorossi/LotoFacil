@@ -274,7 +274,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String moreStatsLine(int games, int wins) {
-    return '$games GAMES · $wins WINS';
+    String _temp0 = intl.Intl.pluralLogic(
+      games,
+      locale: localeName,
+      other: '$games GAMES',
+      one: '1 GAME',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      wins,
+      locale: localeName,
+      other: '$wins WINS',
+      one: '1 WIN',
+    );
+    return '$_temp0 · $_temp1';
   }
 
   @override
@@ -303,7 +315,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String moreActiveCount(int count) {
-    return '$count active';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count active',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -852,7 +869,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String gamesCheckedCount(int count) {
-    return '$count games checked';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count games checked',
+      one: '1 game checked',
+      zero: 'No games checked',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1560,4 +1584,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String genBatchTotal(String cost) {
     return 'Total: $cost';
   }
+
+  @override
+  String get gamesFilterEmptyTitle => 'No games in this filter';
+
+  @override
+  String get gamesFilterEmptySubtitle =>
+      'Pick another filter to see your games.';
+
+  @override
+  String get a11yMoreActions => 'More actions';
+
+  @override
+  String get a11yShareGames => 'Share games';
+
+  @override
+  String get a11yPendingChecks => 'Games to check';
+
+  @override
+  String get a11yPastContests => 'Past contests';
+
+  @override
+  String get a11yHowItWorks => 'How it works';
+
+  @override
+  String get a11yCompareDraws => 'Compare with past draws';
+
+  @override
+  String get a11yAddParticipant => 'Add participant';
+
+  @override
+  String get a11yRemoveParticipant => 'Remove participant';
 }

@@ -6,6 +6,9 @@ import '../providers/game_provider.dart';
 import '../services/strategy_comparison.dart';
 import '../models/generation_strategy.dart';
 import '../services/haptic_service.dart';
+import '../services/money_format.dart';
+
+String _locale(BuildContext context) => Localizations.localeOf(context).toString();
 
 class StrategyComparisonScreen extends StatelessWidget {
   const StrategyComparisonScreen({super.key});
@@ -162,9 +165,9 @@ class StrategyComparisonScreen extends StatelessWidget {
                 const SizedBox(height: 4),
                 Row(
                   children: [
-                    _buildSmallChip(l10n.scWinsPercent((perf.winRate * 100).toStringAsFixed(1)), Colors.green),
+                    _buildSmallChip(l10n.scWinsPercent(formatDecimal(perf.winRate * 100, _locale(context))), Colors.green),
                     const SizedBox(width: 8),
-                    _buildSmallChip(l10n.ptsValue(perf.averagePoints.toStringAsFixed(1)), Colors.blue),
+                    _buildSmallChip(l10n.ptsValue(formatDecimal(perf.averagePoints, _locale(context))), Colors.blue),
                   ],
                 ),
               ],
@@ -256,7 +259,7 @@ class StrategyComparisonScreen extends StatelessWidget {
                     child: _buildMetricItem(
                       context,
                       l10n.strategyWinRate,
-                      '${(perf.winRate * 100).toStringAsFixed(1)}%',
+                      '${formatDecimal(perf.winRate * 100, _locale(context))}%',
                       Icons.emoji_events,
                       winRateColor,
                     ),
@@ -265,7 +268,7 @@ class StrategyComparisonScreen extends StatelessWidget {
                     child: _buildMetricItem(
                       context,
                       l10n.strategyAvgPoints,
-                      perf.averagePoints.toStringAsFixed(1),
+                      formatDecimal(perf.averagePoints, _locale(context)),
                       Icons.star,
                       Colors.orange,
                     ),
@@ -346,8 +349,8 @@ class StrategyComparisonScreen extends StatelessWidget {
               _buildDetailRow(context, l10n.strategyTotalGames, '${perf.totalGames}'),
               _buildDetailRow(context, l10n.scCheckedGames, '${perf.checkedGames}'),
               _buildDetailRow(context, l10n.scWinningGames, '${perf.winningGames}'),
-              _buildDetailRow(context, l10n.strategyWinRate, '${(perf.winRate * 100).toStringAsFixed(2)}%'),
-              _buildDetailRow(context, l10n.strategyAvgPoints, perf.averagePoints.toStringAsFixed(2)),
+              _buildDetailRow(context, l10n.strategyWinRate, '${formatDecimal(perf.winRate * 100, _locale(context), digits: 2)}%'),
+              _buildDetailRow(context, l10n.strategyAvgPoints, formatDecimal(perf.averagePoints, _locale(context), digits: 2)),
               if (perf.pointsDistribution.isNotEmpty) ...[
                 const Divider(),
                 Text(

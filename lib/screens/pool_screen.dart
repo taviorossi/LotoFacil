@@ -68,6 +68,7 @@ class _PoolScreenState extends State<PoolScreen> {
               title: l10n.poolTitle,
               left: LotoIconButton(
                 icon: Icons.chevron_left,
+                tooltip: MaterialLocalizations.of(context).backButtonTooltip,
                 onTap: () => Navigator.of(context).maybePop(),
               ),
             ),
@@ -81,6 +82,7 @@ class _PoolScreenState extends State<PoolScreen> {
                         Expanded(child: Eyebrow(l10n.poolParticipants, size: 10)),
                         IconButton(
                           icon: const Icon(Icons.remove_circle_outline),
+                          tooltip: l10n.a11yRemoveParticipant,
                           color: s.textPrimary,
                           onPressed: _participants > _minParticipants
                               ? () => _setParticipants(_participants - 1)
@@ -89,6 +91,7 @@ class _PoolScreenState extends State<PoolScreen> {
                         Text('$_participants', style: LotoTokens.mono(size: 22, color: s.textPrimary)),
                         IconButton(
                           icon: const Icon(Icons.add_circle_outline),
+                          tooltip: l10n.a11yAddParticipant,
                           color: s.textPrimary,
                           onPressed: _participants < _maxParticipants
                               ? () => _setParticipants(_participants + 1)

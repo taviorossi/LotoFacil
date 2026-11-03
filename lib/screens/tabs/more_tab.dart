@@ -119,6 +119,11 @@ class MoreTab extends StatelessWidget {
                 _SettingsRow(
                   icon: Icons.notifications_none,
                   label: l.notifications,
+                  onTap: () {
+                    final n = context.read<NotificationProvider>();
+                    HapticService.lightImpact();
+                    applyNotificationToggle(context, n.setEnabled(!n.enabled));
+                  },
                   trailing: Consumer<NotificationProvider>(
                     builder: (_, n, __) => LimeSwitch(
                       value: n.enabled,
@@ -132,6 +137,7 @@ class MoreTab extends StatelessWidget {
                 _SettingsRow(
                   icon: Icons.vibration,
                   label: l.moreVibration,
+                  onTap: () => HapticService.setEnabled(!HapticService.enabledListenable.value),
                   trailing: ValueListenableBuilder<bool>(
                     valueListenable: HapticService.enabledListenable,
                     builder: (_, enabled, __) => LimeSwitch(
@@ -161,6 +167,10 @@ class MoreTab extends StatelessWidget {
                 _SettingsRow(
                   icon: Icons.auto_awesome,
                   label: l.moreSmartBalance,
+                  onTap: () {
+                    HapticService.lightImpact();
+                    games.toggleSmartBalance(!games.smartBalance);
+                  },
                   trailing: LimeSwitch(
                     value: games.smartBalance,
                     onChanged: (v) {
@@ -302,7 +312,7 @@ class MoreTab extends StatelessWidget {
     showAboutDialog(
       context: context,
       applicationName: 'LotoGenius',
-      applicationVersion: '${l.aboutVersion} ${info.version}+${info.buildNumber}',
+      applicationVersion: '${l.aboutVersion} ${info.version} (${info.buildNumber})',
       applicationLegalese: '© 2026 LotoGenius',
       children: [
         const SizedBox(height: 16),

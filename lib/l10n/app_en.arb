@@ -136,7 +136,7 @@
   },
   "moreHello": "Hello!",
   "moreStartFirstGame": "START BY GENERATING YOUR FIRST GAME",
-  "moreStatsLine": "{games} GAMES · {wins} WINS",
+  "moreStatsLine": "{games, plural, =1{1 GAME} other{{games} GAMES}} · {wins, plural, =1{1 WIN} other{{wins} WINS}}",
   "@moreStatsLine": {
     "placeholders": {
       "games": {
@@ -155,7 +155,7 @@
   "moreGameSection": "Game",
   "moreDefaultStrategy": "Default strategy",
   "moreDefaultFilters": "Default filters",
-  "moreActiveCount": "{count} active",
+  "moreActiveCount": "{count, plural, other{{count} active}}",
   "@moreActiveCount": {
     "placeholders": {
       "count": {
@@ -652,7 +652,7 @@
   "gamesFilterUnchecked": "Unchecked",
   "gamesFilterChecked": "Checked",
   "gamesTabTitle": "My games",
-  "gamesCheckedCount": "{count} games checked",
+  "gamesCheckedCount": "{count, plural, =0{No games checked} =1{1 game checked} other{{count} games checked}}",
   "gamesCheckAll": "Check all",
   "gamesCheck": "Check",
   "gamesRowEyebrow": "GAME #{number} · {strategy}",
@@ -833,5 +833,15 @@
   "genDecrease": "Decrease",
   "genIncrease": "Increase",
   "genHowManyGames": "HOW MANY GAMES (UP TO {max})",
-  "genBatchTotal": "Total: {cost}"
+  "genBatchTotal": "Total: {cost}",
+  "gamesFilterEmptyTitle": "No games in this filter",
+  "gamesFilterEmptySubtitle": "Pick another filter to see your games.",
+  "a11yMoreActions": "More actions",
+  "a11yShareGames": "Share games",
+  "a11yPendingChecks": "Games to check",
+  "a11yPastContests": "Past contests",
+  "a11yHowItWorks": "How it works",
+  "a11yCompareDraws": "Compare with past draws",
+  "a11yAddParticipant": "Add participant",
+  "a11yRemoveParticipant": "Remove participant"
 }

@@ -138,6 +138,7 @@ class _GameComparisonScreenState extends State<GameComparisonScreen> {
         children: [
           LotoIconButton(
             icon: Icons.chevron_left,
+            tooltip: MaterialLocalizations.of(context).backButtonTooltip,
             onTap: () => Navigator.of(context).maybePop(),
           ),
           Expanded(
@@ -322,7 +323,7 @@ class _SummaryCard extends StatelessWidget {
             children: [
               Expanded(child: _StatBlock(label: l10n.cmpDrawsEyebrow, value: '$n')),
               Expanded(child: _StatBlock(label: l10n.homeStatBest, value: l10n.pointsLower(best), accent: best >= 11)),
-              Expanded(child: _StatBlock(label: l10n.cmpAverage, value: avg.toStringAsFixed(1))),
+              Expanded(child: _StatBlock(label: l10n.cmpAverage, value: formatDecimal(avg, Localizations.localeOf(context).toString()))),
               Expanded(child: _StatBlock(label: l10n.cmpWorst, value: l10n.pointsLower(worst))),
             ],
           ),

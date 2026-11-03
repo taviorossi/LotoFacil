@@ -1,3 +1,10 @@
+import 'package:intl/intl.dart';
+
+/// A number with fixed decimals in the given locale: "8,6" in pt/es, "8.6"
+/// in en. Pass `Localizations.localeOf(context).toString()`.
+String formatDecimal(num value, String locale, {int digits = 1}) =>
+    NumberFormat.decimalPatternDigits(locale: locale, decimalDigits: digits).format(value);
+
 /// Formats a BRL amount as "R$ 1.500.000,00" / "R$ 1.500,00" etc.
 String formatBrl(double? value, {bool withDecimals = true}) {
   if (value == null) return 'R\$ —';

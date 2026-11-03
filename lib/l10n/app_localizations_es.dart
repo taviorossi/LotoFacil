@@ -275,7 +275,19 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String moreStatsLine(int games, int wins) {
-    return '$games JUEGOS · $wins VICTORIAS';
+    String _temp0 = intl.Intl.pluralLogic(
+      games,
+      locale: localeName,
+      other: '$games JUEGOS',
+      one: '1 JUEGO',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      wins,
+      locale: localeName,
+      other: '$wins VICTORIAS',
+      one: '1 VICTORIA',
+    );
+    return '$_temp0 · $_temp1';
   }
 
   @override
@@ -304,7 +316,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String moreActiveCount(int count) {
-    return '$count activos';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count activos',
+      one: '1 activo',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -858,7 +876,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String gamesCheckedCount(int count) {
-    return '$count juegos verificados';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count juegos verificados',
+      one: '1 juego verificado',
+      zero: 'Ningún juego verificado',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1566,4 +1591,35 @@ class AppLocalizationsEs extends AppLocalizations {
   String genBatchTotal(String cost) {
     return 'Total: $cost';
   }
+
+  @override
+  String get gamesFilterEmptyTitle => 'Ningún juego en este filtro';
+
+  @override
+  String get gamesFilterEmptySubtitle =>
+      'Elige otro filtro para ver tus juegos.';
+
+  @override
+  String get a11yMoreActions => 'Más acciones';
+
+  @override
+  String get a11yShareGames => 'Compartir juegos';
+
+  @override
+  String get a11yPendingChecks => 'Juegos por verificar';
+
+  @override
+  String get a11yPastContests => 'Concursos anteriores';
+
+  @override
+  String get a11yHowItWorks => 'Cómo funciona';
+
+  @override
+  String get a11yCompareDraws => 'Comparar con sorteos anteriores';
+
+  @override
+  String get a11yAddParticipant => 'Añadir participante';
+
+  @override
+  String get a11yRemoveParticipant => 'Quitar participante';
 }

@@ -136,7 +136,7 @@
   },
   "moreHello": "¡Hola!",
   "moreStartFirstGame": "EMPIEZA GENERANDO TU PRIMER JUEGO",
-  "moreStatsLine": "{games} JUEGOS · {wins} VICTORIAS",
+  "moreStatsLine": "{games, plural, =1{1 JUEGO} other{{games} JUEGOS}} · {wins, plural, =1{1 VICTORIA} other{{wins} VICTORIAS}}",
   "@moreStatsLine": {
     "placeholders": {
       "games": {
@@ -155,7 +155,7 @@
   "moreGameSection": "Juego",
   "moreDefaultStrategy": "Estrategia predeterminada",
   "moreDefaultFilters": "Filtros predeterminados",
-  "moreActiveCount": "{count} activos",
+  "moreActiveCount": "{count, plural, =1{1 activo} other{{count} activos}}",
   "@moreActiveCount": {
     "placeholders": {
       "count": {
@@ -652,7 +652,7 @@
   "gamesFilterUnchecked": "No verificados",
   "gamesFilterChecked": "Verificados",
   "gamesTabTitle": "Mis juegos",
-  "gamesCheckedCount": "{count} juegos verificados",
+  "gamesCheckedCount": "{count, plural, =0{Ningún juego verificado} =1{1 juego verificado} other{{count} juegos verificados}}",
   "gamesCheckAll": "Verificar todo",
   "gamesCheck": "Verificar",
   "gamesRowEyebrow": "JUEGO #{number} · {strategy}",
@@ -833,5 +833,15 @@
   "genDecrease": "Disminuir",
   "genIncrease": "Aumentar",
   "genHowManyGames": "CUÁNTOS JUEGOS (HASTA {max})",
-  "genBatchTotal": "Total: {cost}"
+  "genBatchTotal": "Total: {cost}",
+  "gamesFilterEmptyTitle": "Ningún juego en este filtro",
+  "gamesFilterEmptySubtitle": "Elige otro filtro para ver tus juegos.",
+  "a11yMoreActions": "Más acciones",
+  "a11yShareGames": "Compartir juegos",
+  "a11yPendingChecks": "Juegos por verificar",
+  "a11yPastContests": "Concursos anteriores",
+  "a11yHowItWorks": "Cómo funciona",
+  "a11yCompareDraws": "Comparar con sorteos anteriores",
+  "a11yAddParticipant": "Añadir participante",
+  "a11yRemoveParticipant": "Quitar participante"
 }

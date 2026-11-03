@@ -499,6 +499,9 @@ class GameProvider with ChangeNotifier {
   }
 
   /// Adds valid games that aren't already saved; returns how many were added.
+  /// How many of [games] [addGames] would actually add (valid, not saved yet).
+  int countNew(List<Game> games) => games.where((g) => g.isValid && !_isDuplicate(g)).length;
+
   int addGames(List<Game> games) {
     var added = 0;
     for (final game in games) {

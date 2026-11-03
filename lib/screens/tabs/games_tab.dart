@@ -172,10 +172,10 @@ class _GamesTabState extends State<GamesTab> {
           LotoTopBar(
             eyebrow: l10n.moreStatsLine(all.length, totalWins),
             title: l10n.gamesTabTitle,
-            left: LotoIconButton(icon: Icons.more_horiz, onTap: () => _showBulkActions(context, games)),
+            left: LotoIconButton(icon: Icons.more_horiz, tooltip: l10n.a11yMoreActions, onTap: () => _showBulkActions(context, games)),
             right: all.isEmpty
                 ? null
-                : LotoIconButton(icon: Icons.share_outlined, onTap: () => _shareAll(context, all)),
+                : LotoIconButton(icon: Icons.share_outlined, tooltip: l10n.a11yShareGames, onTap: () => _shareAll(context, all)),
           ),
 
           // Filter chips
@@ -273,7 +273,7 @@ class _GamesTabState extends State<GamesTab> {
               ),
             ),
           if (filtered.isEmpty)
-            _Empty(onGenerate: all.isEmpty ? () => _openGenerator(context) : null),
+            all.isEmpty ? _Empty(onGenerate: () => _openGenerator(context)) : const _Empty(),
         ];
 
         // Built lazily: a wheel can add hundreds of games.
@@ -385,7 +385,11 @@ class _ConferirBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return Container(
+    // The whole banner checks, not only its "Conferir" pill.
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      child: Container(
       padding: const EdgeInsets.fromLTRB(16, 14, 14, 14),
       decoration: BoxDecoration(
         color: LotoTokens.lime,
@@ -414,24 +418,22 @@ class _ConferirBanner extends StatelessWidget {
               ],
             ),
           ),
-          GestureDetector(
-            onTap: onTap,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-              decoration: const BoxDecoration(
-                color: LotoTokens.ink,
-                borderRadius: BorderRadius.all(Radius.circular(999)),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(l10n.gamesCheck, style: LotoTokens.sans(size: 12, weight: FontWeight.w700, color: LotoTokens.lime)),
-                  const Icon(Icons.arrow_forward, size: 14, color: LotoTokens.lime),
-                ],
-              ),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+            decoration: const BoxDecoration(
+              color: LotoTokens.ink,
+              borderRadius: BorderRadius.all(Radius.circular(999)),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(l10n.gamesCheck, style: LotoTokens.sans(size: 12, weight: FontWeight.w700, color: LotoTokens.lime)),
+                const Icon(Icons.arrow_forward, size: 14, color: LotoTokens.lime),
+              ],
             ),
           ),
         ],
+      ),
       ),
     );
   }
@@ -673,8 +675,8 @@ class _GenerateButton extends StatelessWidget {
 }
 
 class _Empty extends StatelessWidget {
-  /// Shown only when there are no saved games at all (not for an empty
-  /// filter result).
+  /// Set when there are no saved games at all; null for a filter with no
+  /// results, which gets its own message and no button.
   final VoidCallback? onGenerate;
   const _Empty({this.onGenerate});
 
@@ -699,7 +701,7 @@ class _Empty extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           Text(
-            l10n.gamesEmptyTitle,
+            onGenerate != null ? l10n.gamesEmptyTitle : l10n.gamesFilterEmptyTitle,
             style: LotoTokens.sans(
               size: 22,
               weight: FontWeight.w800,
@@ -709,7 +711,8 @@ class _Empty extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           Text(
-            l10n.gamesEmptySubtitle,
+            onGenerate != null ? l10n.gamesEmptySubtitle : l10n.gamesFilterEmptySubtitle,
+            textAlign: TextAlign.center,
             style: LotoTokens.sans(size: 13, color: s.textMuted),
           ),
           if (onGenerate != null) ...[

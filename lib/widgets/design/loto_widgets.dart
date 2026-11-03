@@ -258,6 +258,9 @@ class LotoIconButton extends StatelessWidget {
   final String variant; // 'ghost' | 'ink' | 'lime' | 'transparent'
   final double size;
   final String? badge;
+
+  /// What the button does, for screen readers and the long-press tooltip.
+  final String? tooltip;
   const LotoIconButton({
     super.key,
     required this.icon,
@@ -265,6 +268,7 @@ class LotoIconButton extends StatelessWidget {
     this.variant = 'ghost',
     this.size = 40,
     this.badge,
+    this.tooltip,
   });
 
   @override
@@ -292,7 +296,7 @@ class LotoIconButton extends StatelessWidget {
         border = Border.all(color: s.cardBorder, width: 1.5);
     }
 
-    return GestureDetector(
+    final button = GestureDetector(
       onTap: onTap,
       child: Stack(
         clipBehavior: Clip.none,
@@ -334,6 +338,12 @@ class LotoIconButton extends StatelessWidget {
             ),
         ],
       ),
+    );
+    final label = tooltip;
+    if (label == null) return button;
+    return Tooltip(
+      message: label,
+      child: Semantics(button: true, label: label, excludeSemantics: true, child: button),
     );
   }
 }
@@ -813,7 +823,9 @@ class LimeSwitch extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = LotoSurface.of(context);
-    return GestureDetector(
+    return Semantics(
+      toggled: value,
+      child: GestureDetector(
       onTap: () => onChanged(!value),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
@@ -837,6 +849,7 @@ class LimeSwitch extends StatelessWidget {
             ),
           ),
         ),
+      ),
       ),
     );
   }

@@ -51,6 +51,7 @@ class SpendingScreen extends StatelessWidget {
               title: l10n.spendingTitle,
               left: LotoIconButton(
                 icon: Icons.chevron_left,
+                tooltip: MaterialLocalizations.of(context).backButtonTooltip,
                 onTap: () => Navigator.of(context).maybePop(),
               ),
             ),

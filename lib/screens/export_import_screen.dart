@@ -427,12 +427,20 @@ class _ExportImportScreenState extends State<ExportImportScreen> {
         return;
       }
 
+      final fresh = gameProvider.countNew(games);
+      if (fresh == 0) {
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(LotoSnackBar(content: Text(l10n.importNothingNew)));
+        }
+        return;
+      }
+
       if (context.mounted) {
         final confirmed = await showDialog<bool>(
           context: context,
           builder: (context) => AlertDialog(
             title: Text(l10n.confirmImport),
-            content: Text(l10n.importHowMany(games.length)),
+            content: Text(l10n.importHowMany(fresh)),
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(context, false),

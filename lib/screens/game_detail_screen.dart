@@ -131,6 +131,7 @@ class GameDetailScreen extends StatelessWidget {
                     children: [
                       LotoIconButton(
                         icon: Icons.chevron_left,
+                        tooltip: MaterialLocalizations.of(context).backButtonTooltip,
                         onTap: () => Navigator.of(context).maybePop(),
                       ),
                       Expanded(
@@ -147,6 +148,7 @@ class GameDetailScreen extends StatelessWidget {
                       ),
                       LotoIconButton(
                         icon: Icons.compare_arrows,
+                        tooltip: l10n.a11yCompareDraws,
                         onTap: () => _openComparison(context),
                       ),
                     ],

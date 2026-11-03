@@ -115,6 +115,7 @@ class _TicketImportScreenState extends State<TicketImportScreen> {
               title: l10n.ticketTitle,
               left: LotoIconButton(
                 icon: Icons.chevron_left,
+                tooltip: MaterialLocalizations.of(context).backButtonTooltip,
                 onTap: () => Navigator.of(context).maybePop(),
               ),
             ),

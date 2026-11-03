@@ -142,6 +142,7 @@ class _Header extends StatelessWidget {
           const Spacer(),
           LotoIconButton(
             icon: Icons.notifications_none,
+            tooltip: AppLocalizations.of(context).a11yPendingChecks,
             badge: pendingChecks > 0 ? '$pendingChecks' : null,
             onTap: () => MainNavigationScreen.currentTab.value =
                 MainNavigationScreen.gamesTab,
@@ -149,6 +150,7 @@ class _Header extends StatelessWidget {
           const SizedBox(width: 8),
           LotoIconButton(
             icon: Icons.history,
+            tooltip: AppLocalizations.of(context).a11yPastContests,
             onTap: () => Navigator.of(context).push(
               MaterialPageRoute(builder: (_) => const ContestSelectorScreen()),
             ),
