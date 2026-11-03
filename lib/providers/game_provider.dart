@@ -62,6 +62,14 @@ class GameProvider with ChangeNotifier {
 
   List<Game> get generatedGames => List.unmodifiable(_generatedGames);
 
+  /// Saved games that won a prize (11+ hits) in their checked contest.
+  int get winningGames =>
+      _generatedGames.where((g) => (g.matchesCount ?? 0) >= 11).length;
+
+  /// Most hits among checked games; 0 when none was checked.
+  int get bestScore => _generatedGames.fold(
+      0, (best, g) => (g.matchesCount ?? 0) > best ? g.matchesCount! : best);
+
   /// Quality analyzer backed by the same (loaded) statistics the generator
   /// uses, so scores shown in the UI match the ones used during generation.
   GameQualityAnalyzer get qualityAnalyzer => _lotofacilService.qualityAnalyzer;

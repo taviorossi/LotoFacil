@@ -29,9 +29,8 @@ class MoreTab extends StatelessWidget {
     return Consumer<GameProvider>(
       builder: (context, games, _) {
         final saved = games.generatedGames;
-        final wins = saved.where((g) => (g.matchesCount ?? 0) >= 11).length;
-        final best =
-            saved.where((g) => g.matchesCount != null).map((g) => g.matchesCount!).fold<int>(0, (a, b) => b > a ? b : a);
+        final wins = games.winningGames;
+        final best = games.bestScore;
 
         return ListView(
           padding: const EdgeInsets.only(top: 8, bottom: 140),

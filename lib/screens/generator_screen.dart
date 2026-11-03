@@ -11,30 +11,9 @@ import '../services/haptic_service.dart';
 import '../services/money_format.dart';
 import '../theme/design_tokens.dart';
 import '../widgets/design/loto_widgets.dart';
+import '../widgets/design/strategy_style.dart';
 import 'reveal_screen.dart';
 import 'wheel_screen.dart';
-
-enum _Accent { lime, coral, ice, soft, paper }
-
-class _StrategyOption {
-  final GenerationStrategy strategy;
-  final IconData icon;
-  final _Accent accent;
-  const _StrategyOption(this.strategy, this.icon, this.accent);
-
-  /// Active background, per tokens.css: --lime stays bright in both themes;
-  /// the surface tints flip to their dark variants.
-  Color color(LotoSurface s) => switch (accent) {
-        _Accent.lime => LotoTokens.lime,
-        _Accent.coral => s.surfaceCoral,
-        _Accent.ice => s.surfaceIce,
-        _Accent.soft => s.softTint,
-        _Accent.paper => s.surface,
-      };
-
-  String label(AppLocalizations l10n) => strategy.label(l10n);
-  String sub(AppLocalizations l10n) => strategy.summary(l10n);
-}
 
 class GeneratorScreen extends StatefulWidget {
   const GeneratorScreen({super.key});
@@ -46,11 +25,11 @@ class GeneratorScreen extends StatefulWidget {
 class _GeneratorScreenState extends State<GeneratorScreen> {
   bool _showFilters = false;
 
-  static const _options = [
-    _StrategyOption(GenerationStrategy.balanced, Icons.auto_awesome, _Accent.lime),
-    _StrategyOption(GenerationStrategy.conservative, Icons.local_fire_department, _Accent.coral),
-    _StrategyOption(GenerationStrategy.aggressive, Icons.ac_unit, _Accent.ice),
-    _StrategyOption(GenerationStrategy.coverage, Icons.gps_fixed, _Accent.paper),
+  static const _strategies = [
+    GenerationStrategy.balanced,
+    GenerationStrategy.conservative,
+    GenerationStrategy.aggressive,
+    GenerationStrategy.coverage,
   ];
 
   bool _busy = false;
@@ -170,19 +149,18 @@ class _GeneratorScreenState extends State<GeneratorScreen> {
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 20),
               itemBuilder: (_, i) {
-                final o = _options[i];
-                final isActive = o.strategy == activeStrategy;
+                final strategy = _strategies[i];
                 return _StrategyCard(
-                  option: o,
-                  active: isActive,
+                  strategy: strategy,
+                  active: strategy == activeStrategy,
                   onTap: () {
                     HapticService.lightImpact();
-                    games.setStrategy(o.strategy);
+                    games.setStrategy(strategy);
                   },
                 );
               },
               separatorBuilder: (_, __) => const SizedBox(width: 8),
-              itemCount: _options.length,
+              itemCount: _strategies.length,
             ),
           ),
           const SizedBox(height: 16),
@@ -244,7 +222,7 @@ class _GeneratorScreenState extends State<GeneratorScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         // Text on the lime button stays ink in both themes (--ink-fixed).
-                        Eyebrow(l10n.genSpinEyebrow(games.quantity, _strategyLabel(l10n, activeStrategy).toUpperCase()), size: 10, color: LotoTokens.ink),
+                        Eyebrow(l10n.genSpinEyebrow(games.quantity, activeStrategy.label(l10n).toUpperCase()), size: 10, color: LotoTokens.ink),
                         const SizedBox(height: 4),
                         DisplayText(l10n.genSpin, size: 34, color: LotoTokens.ink),
                       ],
@@ -290,12 +268,6 @@ class _GeneratorScreenState extends State<GeneratorScreen> {
     );
   }
 
-  String _strategyLabel(AppLocalizations l10n, GenerationStrategy s) {
-    return _options.firstWhere(
-      (o) => o.strategy == s,
-      orElse: () => _options.first,
-    ).label(l10n);
-  }
 
   PreferredSizeWidget _topBar(BuildContext context, String eyebrow, String title) {
     return PreferredSize(
@@ -441,17 +413,17 @@ class _QuantityChip extends StatelessWidget {
 }
 
 class _StrategyCard extends StatelessWidget {
-  final _StrategyOption option;
+  final GenerationStrategy strategy;
   final bool active;
   final VoidCallback onTap;
-  const _StrategyCard({required this.option, required this.active, required this.onTap});
+  const _StrategyCard({required this.strategy, required this.active, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
     final s = LotoSurface.of(context);
     final l10n = AppLocalizations.of(context);
-    final accent = option.color(s);
-    final onLime = option.accent == _Accent.lime;
+    final accent = strategy.background(s);
+    final onLime = strategy.onLime;
     // On the bright lime card text stays ink in both themes (--ink-fixed).
     final fg = onLime && active ? LotoTokens.ink : s.textPrimary;
     return GestureDetector(
@@ -479,15 +451,15 @@ class _StrategyCard extends StatelessWidget {
                 shape: BoxShape.circle,
               ),
               alignment: Alignment.center,
-              child: Icon(option.icon, size: 18, color: onLime ? LotoTokens.lime : accent),
+              child: Icon(strategy.icon, size: 18, color: onLime ? LotoTokens.lime : accent),
             ),
             const SizedBox(width: 10),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(option.label(l10n), style: LotoTokens.sans(size: 14, weight: FontWeight.w800, letterSpacing: -0.28, color: fg)),
-                Text(option.sub(l10n), style: LotoTokens.sans(size: 10, color: fg.withValues(alpha: 0.7))),
+                Text(strategy.label(l10n), style: LotoTokens.sans(size: 14, weight: FontWeight.w800, letterSpacing: -0.28, color: fg)),
+                Text(strategy.summary(l10n), style: LotoTokens.sans(size: 10, color: fg.withValues(alpha: 0.7))),
               ],
             ),
           ],

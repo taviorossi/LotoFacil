@@ -32,16 +32,7 @@ class _StatisticsTabState extends State<StatisticsTab> {
 
   /// Recompute frequency map across an arbitrary slice.
   List<NumberStatistics> _frequencies(List<LotteryResult> slice) {
-    final freq = <int, int>{};
-    for (int i = 1; i <= 25; i++) {
-      freq[i] = 0;
-    }
-    for (final r in slice) {
-      for (final n in r.drawnNumbers) {
-        if (n >= 1 && n <= 25) freq[n] = (freq[n] ?? 0) + 1;
-      }
-    }
-    final list = freq.entries
+    final list = drawFrequencies(slice).entries
         .map((e) => NumberStatistics(number: e.key, frequency: e.value))
         .toList();
     list.sort((a, b) => b.frequency.compareTo(a.frequency));

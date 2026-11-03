@@ -15,6 +15,7 @@ import '../../services/money_format.dart';
 import '../../theme/design_tokens.dart';
 import '../../widgets/design/loto_logo.dart';
 import '../../widgets/design/loto_widgets.dart';
+import '../../widgets/design/strategy_style.dart';
 import '../contest_selector_screen.dart';
 import '../game_detail_screen.dart';
 import '../generator_screen.dart';
@@ -34,20 +35,10 @@ class _HomeTabState extends State<HomeTab> {
       builder: (context, games, stats, _) {
         final lastResult = stats.latestResult;
         final saved = games.generatedGames;
-        final totalWins = saved.where((g) => (g.matchesCount ?? 0) >= 11).length;
         final pendingChecks = saved.where((g) => g.matchesCount == null).length;
-        final bestScore = saved
-            .where((g) => g.matchesCount != null)
-            .map((g) => g.matchesCount!)
-            .fold<int>(0, (a, b) => b > a ? b : a);
 
         // Ranked over the last 25 draws, as the section label says.
-        final counts = <int, int>{for (var n = 1; n <= 25; n++) n: 0};
-        for (final r in stats.historicalResults.take(25)) {
-          for (final n in r.drawnNumbers) {
-            counts[n] = (counts[n] ?? 0) + 1;
-          }
-        }
+        final counts = drawFrequencies(stats.historicalResults.take(25));
         final ranked = counts.keys.toList()
           ..sort((a, b) => counts[b]!.compareTo(counts[a]!));
         final hot = ranked.take(5).toList();
@@ -79,7 +70,7 @@ class _HomeTabState extends State<HomeTab> {
                 nextDraw: nextDraw,
               ),
               const SizedBox(height: 20),
-              _StatsRow(jogos: saved.length, vitorias: totalWins, melhor: bestScore),
+              _StatsRow(jogos: saved.length, vitorias: games.winningGames, melhor: games.bestScore),
               const SizedBox(height: 28),
               _GerarJogoCta(onTap: () {
                 HapticService.mediumImpact();
@@ -721,13 +712,12 @@ class _MiniGameCard extends StatelessWidget {
 class _StrategyGrid extends StatelessWidget {
   const _StrategyGrid();
 
-  // Tile colors per tokens.css: --lime stays bright; the surface tints flip in dark.
-  static List<(GenerationStrategy, String, String, IconData, Color Function(LotoSurface))> _tiles(AppLocalizations l10n) => [
-        // The four generator strategies, named as in the generator.
-        (GenerationStrategy.balanced, GenerationStrategy.balanced.label(l10n), l10n.homeTileBalancedSub, Icons.auto_awesome, (_) => LotoTokens.lime),
-        (GenerationStrategy.conservative, GenerationStrategy.conservative.label(l10n), l10n.homeTileConservativeSub, Icons.local_fire_department, (s) => s.surfaceCoral),
-        (GenerationStrategy.aggressive, GenerationStrategy.aggressive.label(l10n), l10n.homeTileAggressiveSub, Icons.ac_unit, (s) => s.surfaceIce),
-        (GenerationStrategy.coverage, GenerationStrategy.coverage.label(l10n), l10n.homeTileCoverageSub, Icons.gps_fixed, (s) => s.softTint),
+  // The four generator strategies, named and styled as in the generator.
+  static List<(GenerationStrategy, String)> _tiles(AppLocalizations l10n) => [
+        (GenerationStrategy.balanced, l10n.homeTileBalancedSub),
+        (GenerationStrategy.conservative, l10n.homeTileConservativeSub),
+        (GenerationStrategy.aggressive, l10n.homeTileAggressiveSub),
+        (GenerationStrategy.coverage, l10n.homeTileCoverageSub),
       ];
 
   @override
@@ -748,14 +738,7 @@ class _StrategyGrid extends StatelessWidget {
         physics: const NeverScrollableScrollPhysics(),
         children: [
           for (final t in _tiles(l10n))
-            _StrategyTile(
-              strategy: t.$1,
-              title: t.$2,
-              sub: t.$3,
-              icon: t.$4,
-              bg: t.$5(LotoSurface.of(context)),
-              onLime: t.$1 == GenerationStrategy.balanced,
-            ),
+            _StrategyTile(strategy: t.$1, sub: t.$2),
         ],
       ),
     );
@@ -764,25 +747,14 @@ class _StrategyGrid extends StatelessWidget {
 
 class _StrategyTile extends StatelessWidget {
   final GenerationStrategy strategy;
-  final String title;
   final String sub;
-  final IconData icon;
-  final Color bg;
-
-  /// Bright lime tile: text stays ink in both themes (--ink-fixed).
-  final bool onLime;
-  const _StrategyTile({
-    required this.strategy,
-    required this.title,
-    required this.sub,
-    required this.icon,
-    required this.bg,
-    this.onLime = false,
-  });
+  const _StrategyTile({required this.strategy, required this.sub});
 
   @override
   Widget build(BuildContext context) {
     final s = LotoSurface.of(context);
+    final bg = strategy.background(s);
+    final onLime = strategy.onLime;
     final fg = onLime ? LotoTokens.ink : s.textPrimary;
     return GestureDetector(
       onTap: () {
@@ -810,11 +782,11 @@ class _StrategyTile extends StatelessWidget {
                 shape: BoxShape.circle,
               ),
               alignment: Alignment.center,
-              child: Icon(icon, size: 16, color: onLime ? LotoTokens.lime : bg),
+              child: Icon(strategy.icon, size: 16, color: onLime ? LotoTokens.lime : bg),
             ),
             const Spacer(),
             Text(
-              title,
+              strategy.label(AppLocalizations.of(context)),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: LotoTokens.sans(
