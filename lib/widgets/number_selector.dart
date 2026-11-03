@@ -46,7 +46,7 @@ class NumberSelector extends StatelessWidget {
                     ),
                     const SizedBox(width: 8),
                     Text(
-                      AppLocalizations.of(context)!.quantityOfNumbers,
+                      AppLocalizations.of(context).quantityOfNumbers,
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
                             fontWeight: FontWeight.bold,
                             color: Theme.of(context).colorScheme.onSurface,
@@ -110,7 +110,7 @@ class NumberSelector extends StatelessWidget {
                     overlayShape: const RoundSliderOverlayShape(overlayRadius: 24),
                     valueIndicatorShape: const PaddleSliderValueIndicatorShape(),
                     valueIndicatorColor: sliderColor,
-                    showValueIndicator: ShowValueIndicator.always,
+                    showValueIndicator: ShowValueIndicator.onDrag,
                   ),
                   child: Slider(
                     value: value.toDouble(),

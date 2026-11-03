@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../l10n/app_localizations.dart';
 import '../providers/statistics_provider.dart';
 import '../models/ml_performance.dart';
 import '../services/haptic_service.dart';
@@ -40,7 +41,7 @@ class _MLPerformanceScreenState extends State<MLPerformanceScreen> {
       if (mounted) {
         setState(() => _isLoading = false);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Erro ao carregar dados: $e')),
+          SnackBar(content: Text(AppLocalizations.of(context).mlLoadError('$e'))),
         );
       }
     }
@@ -48,9 +49,10 @@ class _MLPerformanceScreenState extends State<MLPerformanceScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Performance do ML'),
+        title: Text(l10n.mlPerformanceTitle),
         actions: [
           IconButton(
             icon: const Icon(Icons.refresh),
@@ -88,6 +90,7 @@ class _MLPerformanceScreenState extends State<MLPerformanceScreen> {
   }
 
   Widget _buildEmptyState() {
+    final l10n = AppLocalizations.of(context);
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -99,14 +102,14 @@ class _MLPerformanceScreenState extends State<MLPerformanceScreen> {
           ),
           const SizedBox(height: 16),
           Text(
-            'Nenhum dado de performance',
+            l10n.mlNoData,
             style: Theme.of(context).textTheme.titleLarge?.copyWith(
                   color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6),
                 ),
           ),
           const SizedBox(height: 8),
           Text(
-            'O histórico será preenchido conforme\nas previsões forem avaliadas',
+            l10n.mlNoDataSubtitle,
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                   color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
@@ -117,14 +120,21 @@ class _MLPerformanceScreenState extends State<MLPerformanceScreen> {
     );
   }
 
+  /// Hits above/below chance: a random 15-number pick averages 15·15/25 = 9.
+  static String _vsChance(double accuracy) {
+    final diff = accuracy * 15 - 9;
+    return '${diff >= 0 ? '+' : ''}${diff.toStringAsFixed(1)}';
+  }
+
   Widget _buildStatsCards() {
+    final l10n = AppLocalizations.of(context);
     return Column(
       children: [
         Row(
           children: [
             Expanded(
               child: _buildStatCard(
-                'Avaliações',
+                l10n.mlEvaluations,
                 '${_stats!.totalEvaluations}',
                 Icons.assessment,
                 Colors.blue,
@@ -133,7 +143,7 @@ class _MLPerformanceScreenState extends State<MLPerformanceScreen> {
             const SizedBox(width: 12),
             Expanded(
               child: _buildStatCard(
-                'Precisão Média',
+                l10n.mlAvgPrecision,
                 '${(_stats!.averageAccuracy * 100).toStringAsFixed(1)}%',
                 Icons.track_changes,
                 Colors.green,
@@ -144,10 +154,12 @@ class _MLPerformanceScreenState extends State<MLPerformanceScreen> {
         const SizedBox(height: 12),
         Row(
           children: [
+            // Top-15 vs. a 15-number draw: precision, recall and F1 are all
+            // hits/15, so show hits and the gap to chance instead.
             Expanded(
               child: _buildStatCard(
-                'Recall Média',
-                '${(_stats!.averageRecall * 100).toStringAsFixed(1)}%',
+                l10n.mlAvgHits,
+                '${(_stats!.averageAccuracy * 15).toStringAsFixed(1)}/15',
                 Icons.call_made,
                 Colors.orange,
               ),
@@ -155,8 +167,8 @@ class _MLPerformanceScreenState extends State<MLPerformanceScreen> {
             const SizedBox(width: 12),
             Expanded(
               child: _buildStatCard(
-                'F1 Score',
-                '${(_stats!.averageF1Score * 100).toStringAsFixed(1)}%',
+                l10n.mlVsChance,
+                _vsChance(_stats!.averageAccuracy),
                 Icons.show_chart,
                 Colors.purple,
               ),
@@ -171,7 +183,7 @@ class _MLPerformanceScreenState extends State<MLPerformanceScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Melhor/Pior Precisão',
+                  l10n.mlBestWorstPrecision,
                   style: Theme.of(context).textTheme.titleSmall?.copyWith(
                         fontWeight: FontWeight.bold,
                       ),
@@ -181,12 +193,12 @@ class _MLPerformanceScreenState extends State<MLPerformanceScreen> {
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
                     _buildRangeItem(
-                      'Melhor',
+                      l10n.mlBest,
                       '${(_stats!.bestAccuracy * 100).toStringAsFixed(1)}%',
                       Colors.green,
                     ),
                     _buildRangeItem(
-                      'Pior',
+                      l10n.mlWorst,
                       '${(_stats!.worstAccuracy * 100).toStringAsFixed(1)}%',
                       Colors.red,
                     ),
@@ -251,11 +263,12 @@ class _MLPerformanceScreenState extends State<MLPerformanceScreen> {
   }
 
   Widget _buildHistorySection() {
+    final l10n = AppLocalizations.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Histórico de Avaliações',
+          l10n.mlEvaluationsHistory,
           style: Theme.of(context).textTheme.titleLarge?.copyWith(
                 fontWeight: FontWeight.bold,
               ),
@@ -266,7 +279,7 @@ class _MLPerformanceScreenState extends State<MLPerformanceScreen> {
           Padding(
             padding: const EdgeInsets.all(8.0),
             child: Text(
-              '... e mais ${_history.length - 10} avaliações',
+              l10n.mlMoreEvaluations(_history.length - 10),
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
                   ),
@@ -278,6 +291,7 @@ class _MLPerformanceScreenState extends State<MLPerformanceScreen> {
   }
 
   Widget _buildHistoryItem(MLPerformanceResult result) {
+    final l10n = AppLocalizations.of(context);
     final accuracyColor = result.accuracy >= 0.5
         ? Colors.green
         : result.accuracy >= 0.3
@@ -297,7 +311,7 @@ class _MLPerformanceScreenState extends State<MLPerformanceScreen> {
           ),
         ),
         title: Text(
-          'Concurso ${result.contestNumber}',
+          l10n.contest(result.contestNumber),
           style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                 fontWeight: FontWeight.w600,
               ),
@@ -307,17 +321,15 @@ class _MLPerformanceScreenState extends State<MLPerformanceScreen> {
           children: [
             const SizedBox(height: 4),
             Text(
-              '${result.correctPredictions}/15 acertos',
+              l10n.mlHitsOf15(result.correctPredictions),
               style: Theme.of(context).textTheme.bodySmall,
             ),
             const SizedBox(height: 4),
             Row(
               children: [
-                _buildMetricChip('Precisão', '${(result.accuracy * 100).toStringAsFixed(1)}%', accuracyColor),
+                _buildMetricChip(l10n.mlPrecision, '${(result.accuracy * 100).toStringAsFixed(1)}%', accuracyColor),
                 const SizedBox(width: 8),
-                _buildMetricChip('Recall', '${(result.recall * 100).toStringAsFixed(1)}%', Colors.blue),
-                const SizedBox(width: 8),
-                _buildMetricChip('F1', '${(result.f1Score * 100).toStringAsFixed(1)}%', Colors.purple),
+                _buildMetricChip(l10n.mlVsChance, _vsChance(result.accuracy), Colors.purple),
               ],
             ),
           ],
@@ -352,24 +364,24 @@ class _MLPerformanceScreenState extends State<MLPerformanceScreen> {
 
   void _showDetailsDialog(MLPerformanceResult result) {
     HapticService.lightImpact();
+    final l10n = AppLocalizations.of(context);
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text('Concurso ${result.contestNumber}'),
+        title: Text(l10n.contest(result.contestNumber)),
         content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _buildDetailRow('Data', _formatDate(result.contestDate)),
+              _buildDetailRow(l10n.mlDate, _formatDate(result.contestDate)),
               const Divider(),
-              _buildDetailRow('Acertos', '${result.correctPredictions}/15'),
-              _buildDetailRow('Precisão', '${(result.accuracy * 100).toStringAsFixed(2)}%'),
-              _buildDetailRow('Recall', '${(result.recall * 100).toStringAsFixed(2)}%'),
-              _buildDetailRow('F1 Score', '${(result.f1Score * 100).toStringAsFixed(2)}%'),
+              _buildDetailRow(l10n.mlHits, '${result.correctPredictions}/15'),
+              _buildDetailRow(l10n.mlPrecision, '${(result.accuracy * 100).toStringAsFixed(2)}%'),
+              _buildDetailRow(l10n.mlVsChance, _vsChance(result.accuracy)),
               const Divider(),
               Text(
-                'Números Sorteados',
+                l10n.mlDrawnNumbers,
                 style: Theme.of(context).textTheme.titleSmall?.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
@@ -382,7 +394,7 @@ class _MLPerformanceScreenState extends State<MLPerformanceScreen> {
               ),
               const SizedBox(height: 16),
               Text(
-                'Top 15 Previstos',
+                l10n.mlTop15Predicted,
                 style: Theme.of(context).textTheme.titleSmall?.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
@@ -402,7 +414,7 @@ class _MLPerformanceScreenState extends State<MLPerformanceScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Fechar'),
+            child: Text(l10n.close),
           ),
         ],
       ),
@@ -465,29 +477,31 @@ class _MLPerformanceScreenState extends State<MLPerformanceScreen> {
 
   void _showClearDialog(BuildContext context) {
     HapticService.mediumImpact();
+    final l10n = AppLocalizations.of(context);
     showDialog(
       context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Limpar Histórico'),
-        content: const Text('Tem certeza que deseja limpar todo o histórico de performance?'),
+      builder: (dialogContext) => AlertDialog(
+        title: Text(l10n.mlClearHistory),
+        content: Text(l10n.mlClearHistoryConfirm),
         actions: [
           TextButton(
-            onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Cancelar'),
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: Text(l10n.cancel),
           ),
           FilledButton(
             onPressed: () async {
-              Navigator.of(context).pop();
-              final provider = Provider.of<StatisticsProvider>(context, listen: false);
+              Navigator.of(dialogContext).pop();
+              // The screen's context, not the dialog's: the dialog is gone
+              // after pop, so its context would never be mounted here.
+              final provider = Provider.of<StatisticsProvider>(this.context, listen: false);
               await provider.performanceTracker.clearHistory();
-              if (mounted) {
-                _loadData();
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Histórico limpo com sucesso')),
-                );
-              }
+              if (!mounted) return;
+              _loadData();
+              ScaffoldMessenger.of(this.context).showSnackBar(
+                SnackBar(content: Text(l10n.mlHistoryCleared)),
+              );
             },
-            child: const Text('Limpar'),
+            child: Text(l10n.clear),
           ),
         ],
       ),

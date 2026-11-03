@@ -11,6 +11,10 @@ class StrategyPerformance {
   final double winRate;
   final Map<int, int> pointsDistribution;
 
+  /// Average hits above chance per checked game. A random n-number game
+  /// expects n·15/25 hits, so this compares 15- and 20-number games fairly.
+  final double averageEdge;
+
   StrategyPerformance({
     required this.strategy,
     required this.totalGames,
@@ -19,6 +23,7 @@ class StrategyPerformance {
     required this.averagePoints,
     required this.winRate,
     required this.pointsDistribution,
+    this.averageEdge = 0,
   });
 }
 
@@ -59,16 +64,20 @@ class StrategyComparison {
     final winningGames = checkedGames.where((g) => g.matchesCount! >= 11).length;
 
     double averagePoints = 0.0;
+    double averageEdge = 0.0;
     final pointsDistribution = <int, int>{};
 
     if (checkedGames.isNotEmpty) {
       int totalPoints = 0;
+      double totalEdge = 0;
       for (final game in checkedGames) {
         final points = game.matchesCount ?? 0;
         totalPoints += points;
+        totalEdge += points - game.numbers.length * 15 / 25;
         pointsDistribution[points] = (pointsDistribution[points] ?? 0) + 1;
       }
       averagePoints = totalPoints / checkedGames.length;
+      averageEdge = totalEdge / checkedGames.length;
     }
 
     final winRate = checkedGames.isEmpty
@@ -83,6 +92,7 @@ class StrategyComparison {
       averagePoints: averagePoints,
       winRate: winRate,
       pointsDistribution: pointsDistribution,
+      averageEdge: averageEdge,
     );
   }
 
@@ -170,13 +180,17 @@ class StrategyComparison {
     };
   }
 
-  /// Retorna ranking de estratégias
+  /// Retorna ranking de estratégias. Only strategies with checked games are
+  /// ranked (nothing to compare otherwise). The default order is hits above
+  /// chance, which doesn't favour strategies used with bigger games.
   List<MapEntry<GenerationStrategy, StrategyPerformance>> getStrategyRanking(
     List<Game> games, {
-    String sortBy = 'winRate',
+    String sortBy = 'edge',
   }) {
     final performances = analyzeStrategies(games);
-    final entries = performances.entries.toList();
+    final entries = performances.entries
+        .where((e) => e.value.checkedGames > 0)
+        .toList();
 
     entries.sort((a, b) {
       final perfA = a.value;
@@ -191,6 +205,9 @@ class StrategyComparison {
           return perfB.winningGames.compareTo(perfA.winningGames);
         case 'totalGames':
           return perfB.totalGames.compareTo(perfA.totalGames);
+        case 'edge':
+          final byEdge = perfB.averageEdge.compareTo(perfA.averageEdge);
+          return byEdge != 0 ? byEdge : perfB.winRate.compareTo(perfA.winRate);
         default:
           return perfB.winRate.compareTo(perfA.winRate);
       }

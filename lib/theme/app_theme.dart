@@ -1,232 +1,158 @@
 import 'package:flutter/material.dart';
-import 'app_colors.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'design_tokens.dart';
 
 class AppTheme {
-  /// Constrói o TextTheme com suporte a text scaling para acessibilidade
-  static TextTheme _buildTextTheme() {
-    return const TextTheme(
-      displayLarge: TextStyle(
+  static TextTheme _textTheme(Color onSurface) {
+    return TextTheme(
+      displayLarge: GoogleFonts.spaceGrotesk(
         fontWeight: FontWeight.w800,
         fontSize: 32,
-        letterSpacing: -0.5,
+        letterSpacing: -1.12,
+        color: onSurface,
+        height: 0.92,
       ),
-      titleLarge: TextStyle(
+      titleLarge: GoogleFonts.spaceGrotesk(
         fontWeight: FontWeight.w800,
-        letterSpacing: -0.5,
         fontSize: 24,
+        letterSpacing: -0.6,
+        color: onSurface,
       ),
-      titleMedium: TextStyle(
+      titleMedium: GoogleFonts.spaceGrotesk(
         fontWeight: FontWeight.w700,
-        fontSize: 20,
-      ),
-      titleSmall: TextStyle(
-        fontWeight: FontWeight.w600,
         fontSize: 18,
+        letterSpacing: -0.4,
+        color: onSurface,
       ),
-      bodyLarge: TextStyle(
-        fontSize: 16,
-        height: 1.6,
+      titleSmall: GoogleFonts.spaceGrotesk(
+        fontWeight: FontWeight.w700,
+        fontSize: 15,
+        color: onSurface,
       ),
-      bodyMedium: TextStyle(
-        fontSize: 14,
-        height: 1.6,
-      ),
-      bodySmall: TextStyle(
-        fontSize: 12,
-        height: 1.6,
-      ),
-      labelSmall: TextStyle(
-        fontSize: 10,
-        height: 1.4,
-      ),
+      bodyLarge: GoogleFonts.spaceGrotesk(fontSize: 15, height: 1.5, color: onSurface),
+      bodyMedium: GoogleFonts.spaceGrotesk(fontSize: 14, height: 1.5, color: onSurface),
+      bodySmall: GoogleFonts.spaceGrotesk(fontSize: 12, height: 1.5, color: onSurface),
+      labelLarge: GoogleFonts.spaceGrotesk(fontSize: 14, fontWeight: FontWeight.w700, color: onSurface),
+      labelMedium: GoogleFonts.spaceGrotesk(fontSize: 12, fontWeight: FontWeight.w700, color: onSurface),
+      labelSmall: GoogleFonts.spaceMono(fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1.5, color: onSurface),
     );
   }
 
-  static ThemeData get lightTheme {
+  static ThemeData _buildTheme(LotoSurface s, Brightness brightness) {
+    final isDark = brightness == Brightness.dark;
     return ThemeData(
       useMaterial3: true,
-      brightness: Brightness.light,
-      // Suporte a text scaling para acessibilidade
-      textTheme: _buildTextTheme(),
-      colorScheme: ColorScheme.light(
-        primary: AppColors.primaryGreen,
-        secondary: AppColors.secondaryGreen,
-        tertiary: AppColors.accentBlue,
-        surface: AppColors.lightSurface,
-        surfaceContainerLowest: AppColors.lightBackground,
-        onPrimary: AppColors.white,
-        onSecondary: AppColors.white,
-        onSurface: AppColors.lightOnSurface,
-        error: AppColors.error,
-        errorContainer: AppColors.error.withValues(alpha: 0.1),
-        onErrorContainer: AppColors.error,
+      brightness: brightness,
+      extensions: [s],
+      textTheme: _textTheme(s.textPrimary),
+      scaffoldBackgroundColor: s.pageBg,
+      colorScheme: ColorScheme(
+        brightness: brightness,
+        primary: s.invertedSurface,
+        onPrimary: s.onInverted,
+        secondary: LotoTokens.lime,
+        onSecondary: LotoTokens.ink,
+        tertiary: LotoTokens.green,
+        onTertiary: LotoTokens.cream,
+        surface: s.surface,
+        onSurface: s.textPrimary,
+        surfaceContainerLowest: s.pageBg,
+        surfaceContainerLow: s.pageBg,
+        surfaceContainer: s.softTint,
+        onSurfaceVariant: s.textMuted,
+        outline: s.invertedSurface,
+        outlineVariant: s.hairline,
+        error: LotoTokens.error,
+        onError: Colors.white,
       ),
-      scaffoldBackgroundColor: AppColors.lightBackground,
+      // `primary` is the (dark) hero surface, which vanishes on the dark page,
+      // so spinners/progress bars get an explicit accent.
+      progressIndicatorTheme: ProgressIndicatorThemeData(
+        color: isDark ? LotoTokens.lime : LotoTokens.green,
+      ),
       cardTheme: CardThemeData(
-        elevation: 2,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
-        color: AppColors.lightSurface,
+        color: s.surface,
+        elevation: 0,
         margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        shadowColor: Colors.black.withValues(alpha: 0.1),
+        shape: RoundedRectangleBorder(
+          side: BorderSide(color: s.cardBorder, width: 1.5),
+          borderRadius: BorderRadius.circular(LotoTokens.rMd),
+        ),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          backgroundColor: AppColors.primaryGreen,
-          foregroundColor: AppColors.white,
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-          minimumSize: const Size(0, 56),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
-          elevation: 3,
-          shadowColor: AppColors.primaryGreen.withValues(alpha: 0.3),
+          backgroundColor: s.invertedSurface,
+          foregroundColor: s.onInverted,
+          padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 14),
+          minimumSize: const Size(0, 50),
+          shape: const StadiumBorder(),
+          textStyle: GoogleFonts.spaceGrotesk(fontWeight: FontWeight.w700, fontSize: 15),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: AppColors.primaryGreen,
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+          foregroundColor: s.textPrimary,
+          padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 14),
           minimumSize: const Size(0, 48),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
-          side: const BorderSide(width: 2, color: AppColors.primaryGreen),
+          shape: const StadiumBorder(),
+          side: BorderSide(width: 1.5, color: s.cardBorder),
+          textStyle: GoogleFonts.spaceGrotesk(fontWeight: FontWeight.w700, fontSize: 14),
+        ),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          foregroundColor: s.textPrimary,
+          textStyle: GoogleFonts.spaceGrotesk(fontWeight: FontWeight.w700, fontSize: 13),
+        ),
+      ),
+      appBarTheme: AppBarTheme(
+        backgroundColor: s.pageBg,
+        foregroundColor: s.textPrimary,
+        elevation: 0,
+        centerTitle: true,
+        titleTextStyle: GoogleFonts.spaceGrotesk(
+          fontWeight: FontWeight.w800,
+          fontSize: 17,
+          letterSpacing: -0.34,
+          color: s.textPrimary,
         ),
       ),
       dialogTheme: DialogThemeData(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-        ),
-        backgroundColor: AppColors.lightSurface,
-        elevation: 8,
-        shadowColor: Colors.black.withValues(alpha: 0.15),
-      ),
-      appBarTheme: const AppBarTheme(
-        backgroundColor: AppColors.primaryGreen,
-        foregroundColor: AppColors.white,
+        backgroundColor: s.surface,
         elevation: 0,
-        centerTitle: true,
-      ),
-      bottomNavigationBarTheme: const BottomNavigationBarThemeData(
-        backgroundColor: AppColors.lightSurface,
-        selectedItemColor: AppColors.primaryGreen,
-        unselectedItemColor: Colors.grey,
-        type: BottomNavigationBarType.fixed,
-        elevation: 8,
-      ),
-      scrollbarTheme: ScrollbarThemeData(
-        thumbColor: WidgetStateProperty.resolveWith((states) {
-          if (states.contains(WidgetState.hovered)) {
-            return AppColors.primaryGreen.withValues(alpha: 0.8);
-          }
-          if (states.contains(WidgetState.dragged)) {
-            return AppColors.primaryGreen;
-          }
-          return AppColors.primaryGreen.withValues(alpha: 0.6);
-        }),
-        trackColor: WidgetStateProperty.all(
-          AppColors.primaryGreen.withValues(alpha: 0.1),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(LotoTokens.rMd),
+          side: BorderSide(color: s.cardBorder, width: 1.5),
         ),
-        thickness: WidgetStateProperty.all(6.0),
-        radius: const Radius.circular(3),
-        minThumbLength: 48.0,
       ),
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: s.pageBg,
+        modalBackgroundColor: s.pageBg,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        ),
+        elevation: 0,
+      ),
+      snackBarTheme: SnackBarThemeData(
+        backgroundColor: s.invertedSurface,
+        contentTextStyle: GoogleFonts.spaceGrotesk(
+          color: s.onInverted,
+          fontWeight: FontWeight.w600,
+        ),
+        behavior: SnackBarBehavior.floating,
+        shape: const StadiumBorder(),
+      ),
+      iconTheme: IconThemeData(color: s.textPrimary, size: 20),
+      dividerTheme: DividerThemeData(
+        color: s.hairline,
+        thickness: 1,
+        space: 1,
+      ),
+      // Brand "forest" highlight color in both modes for selection / focus.
+      highlightColor: (isDark ? LotoTokens.moss : LotoTokens.forest).withValues(alpha: 0.12),
     );
   }
 
-  static ThemeData get darkTheme {
-    return ThemeData(
-      useMaterial3: true,
-      brightness: Brightness.dark,
-      // Suporte a text scaling para acessibilidade
-      textTheme: _buildTextTheme(),
-      colorScheme: ColorScheme.dark(
-        primary: AppColors.successHighlight,
-        secondary: const Color(0xFF66BB6A),
-        tertiary: const Color(0xFF42A5F5),
-        surface: AppColors.darkSurface,
-        surfaceContainerLowest: AppColors.darkBackground,
-        onPrimary: AppColors.white,
-        onSecondary: AppColors.white,
-        onSurface: AppColors.darkOnSurface,
-        error: AppColors.errorDark,
-        errorContainer: AppColors.errorDark.withValues(alpha: 0.2),
-        onErrorContainer: AppColors.errorDark,
-      ),
-      scaffoldBackgroundColor: AppColors.darkBackground,
-      cardTheme: CardThemeData(
-        elevation: 2,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
-        color: AppColors.darkSurface,
-        margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        shadowColor: Colors.black.withValues(alpha: 0.3),
-      ),
-      filledButtonTheme: FilledButtonThemeData(
-        style: FilledButton.styleFrom(
-          backgroundColor: AppColors.successHighlight,
-          foregroundColor: AppColors.white,
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-          minimumSize: const Size(0, 56),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
-          elevation: 3,
-          shadowColor: AppColors.successHighlight.withValues(alpha: 0.3),
-        ),
-      ),
-      outlinedButtonTheme: OutlinedButtonThemeData(
-        style: OutlinedButton.styleFrom(
-          foregroundColor: AppColors.successHighlight,
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-          minimumSize: const Size(0, 48),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
-          side: const BorderSide(width: 2, color: AppColors.successHighlight),
-        ),
-      ),
-      dialogTheme: DialogThemeData(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-        ),
-        backgroundColor: AppColors.darkSurface,
-        elevation: 8,
-        shadowColor: Colors.black.withValues(alpha: 0.5),
-      ),
-      appBarTheme: const AppBarTheme(
-        backgroundColor: AppColors.darkSurface,
-        foregroundColor: AppColors.darkOnSurface,
-        elevation: 0,
-        centerTitle: true,
-      ),
-      bottomNavigationBarTheme: const BottomNavigationBarThemeData(
-        backgroundColor: AppColors.darkSurface,
-        selectedItemColor: AppColors.successHighlight,
-        unselectedItemColor: Colors.grey,
-        type: BottomNavigationBarType.fixed,
-        elevation: 8,
-      ),
-      scrollbarTheme: ScrollbarThemeData(
-        thumbColor: WidgetStateProperty.resolveWith((states) {
-          if (states.contains(WidgetState.hovered)) {
-            return AppColors.successHighlight.withValues(alpha: 0.8);
-          }
-          if (states.contains(WidgetState.dragged)) {
-            return AppColors.successHighlight;
-          }
-          return AppColors.successHighlight.withValues(alpha: 0.6);
-        }),
-        trackColor: WidgetStateProperty.all(
-          AppColors.successHighlight.withValues(alpha: 0.1),
-        ),
-        thickness: WidgetStateProperty.all(6.0),
-        radius: const Radius.circular(3),
-        minThumbLength: 48.0,
-      ),
-    );
-  }
+  static ThemeData get lightTheme => _buildTheme(LotoSurface.light, Brightness.light);
+  static ThemeData get darkTheme => _buildTheme(LotoSurface.dark, Brightness.dark);
 }

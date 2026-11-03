@@ -13,10 +13,15 @@ class Game {
   final List<int> numbers;
   final DateTime createdAt;
   final GenerationStrategy? generationStrategy;
-  
+
   final List<int>? matches;
   final int? matchesCount;
   final int? checkedContestNumber;
+
+  /// True when the game passed all smart-balance checks. False indicates a
+  /// best-effort fallback returned after exhausting balanced attempts. Not
+  /// persisted — only meaningful for freshly generated games.
+  final bool meetsBalanceCriteria;
 
   Game({
     required this.numbers,
@@ -25,6 +30,7 @@ class Game {
     this.matches,
     this.matchesCount,
     this.checkedContestNumber,
+    this.meetsBalanceCriteria = true,
   }) : createdAt = createdAt ?? DateTime.now();
 
   /// Retorna os números ordenados
@@ -33,6 +39,13 @@ class Game {
     sorted.sort();
     return sorted;
   }
+
+  /// True for a playable Lotofácil game: 15–20 distinct numbers in 1..25.
+  bool get isValid =>
+      numbers.length >= 15 &&
+      numbers.length <= 20 &&
+      numbers.toSet().length == numbers.length &&
+      numbers.every((n) => n >= 1 && n <= 25);
 
   /// Formata os números como string (ex: "01 02 05 10")
   String get formattedNumbers {
@@ -48,6 +61,7 @@ class Game {
     Object? matches = _sentinel,
     Object? matchesCount = _sentinel,
     Object? checkedContestNumber = _sentinel,
+    bool? meetsBalanceCriteria,
   }) {
     return Game(
       numbers: numbers ?? this.numbers,
@@ -56,6 +70,7 @@ class Game {
       matches: matches == _sentinel ? this.matches : matches as List<int>?,
       matchesCount: matchesCount == _sentinel ? this.matchesCount : matchesCount as int?,
       checkedContestNumber: checkedContestNumber == _sentinel ? this.checkedContestNumber : checkedContestNumber as int?,
+      meetsBalanceCriteria: meetsBalanceCriteria ?? this.meetsBalanceCriteria,
     );
   }
 
@@ -87,11 +102,14 @@ class Game {
   }
 
   factory Game.fromJson(Map<String, dynamic> json) {
+    final strategyIndex = json['generationStrategy'];
     return Game(
       numbers: List<int>.from(json['numbers']),
-      createdAt: DateTime.parse(json['createdAt']),
-      generationStrategy: json['generationStrategy'] != null
-          ? GenerationStrategy.values[json['generationStrategy']]
+      createdAt: DateTime.tryParse(json['createdAt']?.toString() ?? ''),
+      generationStrategy: strategyIndex is int &&
+              strategyIndex >= 0 &&
+              strategyIndex < GenerationStrategy.values.length
+          ? GenerationStrategy.values[strategyIndex]
           : null,
       matches: json['matches'] != null ? List<int>.from(json['matches']) : null,
       matchesCount: json['matchesCount'],

@@ -2,6 +2,22 @@ import '../models/game.dart';
 import 'statistics_service.dart';
 import 'lotofacil_service.dart';
 
+/// Per-factor score breakdown (each 0..100). Average is the overall quality.
+class QualityBreakdown {
+  final int oddEven;
+  final int sumBalance;
+  final int statistical;
+  final int pattern;
+  const QualityBreakdown({
+    required this.oddEven,
+    required this.sumBalance,
+    required this.statistical,
+    required this.pattern,
+  });
+
+  int get total => ((oddEven + sumBalance + statistical + pattern) / 4).round();
+}
+
 /// Serviço para analisar a qualidade de um jogo (score 0-100)
 class GameQualityAnalyzer {
   final StatisticsService _statisticsService;
@@ -15,26 +31,25 @@ class GameQualityAnalyzer {
   /// Calcula o score de qualidade do jogo (0-100)
   /// Baseado em: balance (odd/even, sum, distribution), statistical alignment, pattern compliance
   int calculateQualityScore(Game game) {
-    double score = 0.0;
+    final b = calculateBreakdown(game);
+    return b.total;
+  }
+
+  /// Per-factor breakdown of the quality score. Each factor is 0–100; the
+  /// total is the rounded average (i.e. each contributes 25 to a 100-point
+  /// total, matching [calculateQualityScore]).
+  QualityBreakdown calculateBreakdown(Game game) {
     final quantity = game.numbers.length;
-
-    // 1. Odd/Even Balance (0-25 pontos)
-    final oddEvenScore = _calculateOddEvenScore(game);
-    score += oddEvenScore * 25;
-
-    // 2. Sum Balance (0-25 pontos)
-    final sumScore = _calculateSumScore(game, quantity);
-    score += sumScore * 25;
-
-    // 3. Statistical Alignment (0-25 pontos)
-    final statisticalScore = _calculateStatisticalScore(game);
-    score += statisticalScore * 25;
-
-    // 4. Pattern Compliance (0-25 pontos)
-    final patternScore = _calculatePatternScore(game);
-    score += patternScore * 25;
-
-    return score.clamp(0, 100).round();
+    final oddEven = _calculateOddEvenScore(game);
+    final sum = _calculateSumScore(game, quantity);
+    final statistical = _calculateStatisticalScore(game);
+    final pattern = _calculatePatternScore(game);
+    return QualityBreakdown(
+      oddEven: (oddEven * 100).round(),
+      sumBalance: (sum * 100).round(),
+      statistical: (statistical * 100).round(),
+      pattern: (pattern * 100).round(),
+    );
   }
 
   /// Calcula score de balanceamento ímpar/par (0-1)
@@ -71,12 +86,12 @@ class GameQualityAnalyzer {
   double _calculateStatisticalScore(Game game) {
     final frequencyMap = _statisticsService.getAllStatistics();
     final frequencies = game.numbers.map((n) => frequencyMap[n] ?? 0).toList();
-    
+
     if (frequencies.isEmpty) return 0.5;
 
     // Calcula média de frequência dos números do jogo
     final avgFrequency = frequencies.reduce((a, b) => a + b) / frequencies.length;
-    
+
     // Calcula média geral de frequência
     final allFrequencies = frequencyMap.values.toList();
     final globalAvg = allFrequencies.reduce((a, b) => a + b) / allFrequencies.length;
@@ -93,7 +108,6 @@ class GameQualityAnalyzer {
   /// Calcula score de padrões (0-1)
   double _calculatePatternScore(Game game) {
     double score = 0.0;
-    int factors = 0;
 
     // 1. Primes (0-0.3)
     final primeCount = game.numbers.where((n) => _primes.contains(n)).length;
@@ -105,7 +119,6 @@ class GameQualityAnalyzer {
     } else {
       score += 0.1;
     }
-    factors++;
 
     // 2. Fibonacci (0-0.3)
     final fibCount = game.numbers.where((n) => _fibonacci.contains(n)).length;
@@ -117,7 +130,6 @@ class GameQualityAnalyzer {
     } else {
       score += 0.1;
     }
-    factors++;
 
     // 3. Sequences (0-0.2)
     final maxSequence = _getMaxSequenceLength(game.numbers);
@@ -127,7 +139,6 @@ class GameQualityAnalyzer {
     } else if (maxSequence <= 5) {
       score += 0.1;
     }
-    factors++;
 
     // 4. Repeating from last draw (0-0.2)
     final latest = _statisticsService.latestResult;
@@ -142,7 +153,6 @@ class GameQualityAnalyzer {
     } else {
       score += 0.1; // Sem dados, dá score neutro
     }
-    factors++;
 
     return score;
   }
@@ -151,10 +161,10 @@ class GameQualityAnalyzer {
   int _getMaxSequenceLength(List<int> numbers) {
     if (numbers.isEmpty) return 0;
     final sorted = List<int>.from(numbers)..sort();
-    
+
     int maxSeq = 1;
     int currentSeq = 1;
-    
+
     for (int i = 0; i < sorted.length - 1; i++) {
       if (sorted[i] + 1 == sorted[i + 1]) {
         currentSeq++;
@@ -165,7 +175,7 @@ class GameQualityAnalyzer {
         currentSeq = 1;
       }
     }
-    
+
     return maxSeq;
   }
 

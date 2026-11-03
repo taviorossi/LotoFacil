@@ -1,10 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import '../providers/theme_provider.dart';
 import '../providers/notification_provider.dart';
 import '../services/haptic_service.dart';
 import '../l10n/app_localizations.dart';
+
+/// Runs a notification toggle and, when Android denied the permission it
+/// needs, tells the user where to allow it.
+Future<void> applyNotificationToggle(BuildContext context, Future<bool> toggle) async {
+  final messenger = ScaffoldMessenger.of(context);
+  final message = AppLocalizations.of(context).notificationsPermissionDenied;
+  if (!await toggle) {
+    messenger.showSnackBar(SnackBar(content: Text(message)));
+  }
+}
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -14,7 +23,6 @@ class SettingsScreen extends StatefulWidget {
 }
 
 class _SettingsScreenState extends State<SettingsScreen> {
-  bool _hapticEnabled = true;
   String _appVersion = '';
 
   @override
@@ -25,6 +33,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   Future<void> _loadAppVersion() async {
     final packageInfo = await PackageInfo.fromPlatform();
+    if (!mounted) return;
     setState(() {
       _appVersion = '${packageInfo.version} (${packageInfo.buildNumber})';
     });
@@ -32,104 +41,48 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final iconColor = isDark 
-        ? Theme.of(context).colorScheme.secondary 
-        : Theme.of(context).primaryColor;
-    
+    final theme = Theme.of(context);
+    final iconColor = theme.colorScheme.onSurface;
     final l10n = AppLocalizations.of(context);
+
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n?.settings ?? 'Configurações'),
+        title: Text(l10n.settings),
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          _buildSectionHeader(context, l10n?.appearance ?? 'Aparência'),
-          const SizedBox(height: 8),
-          Consumer<ThemeProvider>(
-            builder: (context, themeProvider, child) {
-              return Card(
-                child: ListTile(
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                  leading: Container(
-                    padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(
-                      color: iconColor.withValues(alpha: 0.2),
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: Icon(
-                      Icons.palette,
-                      color: iconColor,
-                      size: 24,
-                    ),
-                  ),
-                  title: Text(
-                    l10n?.theme ?? 'Tema',
-                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                          fontWeight: FontWeight.w600,
-                          color: Theme.of(context).colorScheme.onSurface,
-                        ),
-                  ),
-                  subtitle: Text(
-                    themeProvider.themeMode == ThemeMode.system
-                        ? (l10n?.systemMode ?? 'Seguir sistema')
-                        : themeProvider.themeMode == ThemeMode.dark
-                            ? (l10n?.darkMode ?? 'Escuro')
-                            : (l10n?.lightMode ?? 'Claro'),
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
-                  trailing: Icon(
-                    Icons.chevron_right,
-                    color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7),
-                    size: 24,
-                  ),
-                  onTap: () {
-                    HapticService.lightImpact();
-                    _showThemeDialog(context, themeProvider);
-                  },
-                ),
-              );
-            },
-          ),
+          _buildSectionHeader(context, l10n.general),
           const SizedBox(height: 8),
           Card(
-            child: SwitchListTile(
+            child: ValueListenableBuilder<bool>(
+              valueListenable: HapticService.enabledListenable,
+              builder: (context, hapticEnabled, _) => SwitchListTile(
               contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-              secondary: Container(
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  color: iconColor.withValues(alpha: 0.2),
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Icon(
-                  Icons.vibration,
-                  color: iconColor,
-                  size: 24,
-                ),
-              ),
+              secondary: _iconBubble(Icons.vibration, iconColor),
               title: Text(
-                l10n?.hapticFeedback ?? 'Feedback Háptico',
-                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: Theme.of(context).colorScheme.onSurface,
-                    ),
+                l10n.hapticFeedback,
+                style: theme.textTheme.bodyLarge?.copyWith(
+                  fontWeight: FontWeight.w600,
+                  color: theme.colorScheme.onSurface,
+                ),
               ),
               subtitle: Text(
-                l10n?.hapticFeedbackDescription ?? 'Vibração ao tocar elementos',
-                style: Theme.of(context).textTheme.bodySmall,
+                l10n.hapticFeedbackDescription,
+                style: theme.textTheme.bodySmall,
               ),
-              value: _hapticEnabled,
+              value: hapticEnabled,
               onChanged: (value) {
                 HapticService.selectionClick();
-                setState(() => _hapticEnabled = value);
+                HapticService.setEnabled(value);
               },
+            ),
             ),
           ),
 
           const SizedBox(height: 24),
 
-          _buildSectionHeader(context, l10n?.notifications ?? 'Notificações'),
+          _buildSectionHeader(context, l10n.notifications),
           const SizedBox(height: 8),
           Consumer<NotificationProvider>(
             builder: (context, notificationProvider, child) {
@@ -138,77 +91,55 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   children: [
                     SwitchListTile(
                       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                      secondary: Container(
-                        padding: const EdgeInsets.all(10),
-                        decoration: BoxDecoration(
-                          color: iconColor.withValues(alpha: 0.2),
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: Icon(
-                          Icons.notifications,
-                          color: iconColor,
-                          size: 24,
+                      secondary: _iconBubble(Icons.notifications, iconColor),
+                      title: Text(
+                        l10n.notifications,
+                        style: theme.textTheme.bodyLarge?.copyWith(
+                          fontWeight: FontWeight.w600,
+                          color: theme.colorScheme.onSurface,
                         ),
                       ),
-                        title: Text(
-                          l10n?.notifications ?? 'Notificações',
-                          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                                fontWeight: FontWeight.w600,
-                                color: Theme.of(context).colorScheme.onSurface,
-                              ),
-                        ),
-                        subtitle: Text(
-                          l10n?.notificationsDescription ?? 'Ativar todas as notificações',
-                        style: Theme.of(context).textTheme.bodySmall,
+                      subtitle: Text(
+                        l10n.notificationsDescription,
+                        style: theme.textTheme.bodySmall,
                       ),
                       value: notificationProvider.enabled,
                       onChanged: (value) {
                         HapticService.selectionClick();
-                        notificationProvider.setEnabled(value);
+                        applyNotificationToggle(context, notificationProvider.setEnabled(value));
                       },
                     ),
                     if (notificationProvider.enabled) ...[
                       const Divider(height: 1),
                       SwitchListTile(
                         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                        secondary: Container(
-                          padding: const EdgeInsets.all(10),
-                          decoration: BoxDecoration(
-                            color: iconColor.withValues(alpha: 0.2),
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          child: Icon(
-                            Icons.event_available,
-                            color: iconColor,
-                            size: 24,
-                          ),
-                        ),
+                        secondary: _iconBubble(Icons.event_available, iconColor),
                         title: Text(
-                          l10n?.contestReminders ?? 'Lembretes de Sorteios',
-                          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                                fontWeight: FontWeight.w600,
-                                color: Theme.of(context).colorScheme.onSurface,
-                              ),
+                          l10n.contestReminders,
+                          style: theme.textTheme.bodyLarge?.copyWith(
+                            fontWeight: FontWeight.w600,
+                            color: theme.colorScheme.onSurface,
+                          ),
                         ),
                         subtitle: Text(
-                          l10n?.contestRemindersDescription ?? 'Notificar antes dos sorteios',
-                          style: Theme.of(context).textTheme.bodySmall,
+                          l10n.contestRemindersDescription,
+                          style: theme.textTheme.bodySmall,
                         ),
                         value: notificationProvider.reminderEnabled,
                         onChanged: (value) {
                           HapticService.selectionClick();
-                          notificationProvider.setReminderEnabled(value);
+                          applyNotificationToggle(context, notificationProvider.setReminderEnabled(value));
                         },
                       ),
-                      if (notificationProvider.reminderEnabled) ...[
+                      if (notificationProvider.reminderEnabled)
                         ListTile(
                           contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                           leading: const SizedBox(width: 48),
                           title: Text(
-                            l10n?.reminderTime ?? 'Horário do Lembrete',
-                            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                  fontWeight: FontWeight.w500,
-                                ),
+                            l10n.reminderTime,
+                            style: theme.textTheme.bodyMedium?.copyWith(
+                              fontWeight: FontWeight.w500,
+                            ),
                           ),
                           trailing: TextButton(
                             onPressed: () {
@@ -220,74 +151,51 @@ class _SettingsScreenState extends State<SettingsScreen> {
                               style: TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w600,
-                                color: Theme.of(context).primaryColor,
+                                color: theme.colorScheme.onSurface,
                               ),
                             ),
                           ),
                         ),
-                      ],
                       const Divider(height: 1),
                       SwitchListTile(
                         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                        secondary: Container(
-                          padding: const EdgeInsets.all(10),
-                          decoration: BoxDecoration(
-                            color: iconColor.withValues(alpha: 0.2),
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          child: Icon(
-                            Icons.new_releases,
-                            color: iconColor,
-                            size: 24,
-                          ),
-                        ),
+                        secondary: _iconBubble(Icons.new_releases, iconColor),
                         title: Text(
-                          l10n?.newResults ?? 'Novos Resultados',
-                          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                                fontWeight: FontWeight.w600,
-                                color: Theme.of(context).colorScheme.onSurface,
-                              ),
+                          l10n.newResults,
+                          style: theme.textTheme.bodyLarge?.copyWith(
+                            fontWeight: FontWeight.w600,
+                            color: theme.colorScheme.onSurface,
+                          ),
                         ),
                         subtitle: Text(
-                          l10n?.newResultsDescription ?? 'Notificar quando houver novos resultados',
-                          style: Theme.of(context).textTheme.bodySmall,
+                          l10n.newResultsDescription,
+                          style: theme.textTheme.bodySmall,
                         ),
                         value: notificationProvider.newResultEnabled,
                         onChanged: (value) {
                           HapticService.selectionClick();
-                          notificationProvider.setNewResultEnabled(value);
+                          applyNotificationToggle(context, notificationProvider.setNewResultEnabled(value));
                         },
                       ),
                       const Divider(height: 1),
                       SwitchListTile(
                         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                        secondary: Container(
-                          padding: const EdgeInsets.all(10),
-                          decoration: BoxDecoration(
-                            color: iconColor.withValues(alpha: 0.2),
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          child: Icon(
-                            Icons.emoji_events,
-                            color: iconColor,
-                            size: 24,
-                          ),
-                        ),
+                        secondary: _iconBubble(Icons.emoji_events, iconColor),
                         title: Text(
-                          l10n?.prizeNotifications ?? 'Jogos Premiados',
-                          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                                fontWeight: FontWeight.w600,
-                                color: Theme.of(context).colorScheme.onSurface,
-                              ),
+                          l10n.prizeNotifications,
+                          style: theme.textTheme.bodyLarge?.copyWith(
+                            fontWeight: FontWeight.w600,
+                            color: theme.colorScheme.onSurface,
+                          ),
                         ),
                         subtitle: Text(
-                          l10n?.prizeNotificationsDescription ?? 'Notificar quando seus jogos ganharem',
-                          style: Theme.of(context).textTheme.bodySmall,
+                          l10n.prizeNotificationsDescription,
+                          style: theme.textTheme.bodySmall,
                         ),
                         value: notificationProvider.prizeEnabled,
                         onChanged: (value) {
                           HapticService.selectionClick();
-                          notificationProvider.setPrizeEnabled(value);
+                          applyNotificationToggle(context, notificationProvider.setPrizeEnabled(value));
                         },
                       ),
                     ],
@@ -299,7 +207,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
           const SizedBox(height: 24),
 
-          _buildSectionHeader(context, l10n?.about ?? 'Sobre'),
+          _buildSectionHeader(context, l10n.about),
           const SizedBox(height: 8),
           Card(
             child: Column(
@@ -307,55 +215,37 @@ class _SettingsScreenState extends State<SettingsScreen> {
               children: [
                 ListTile(
                   contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                  leading: Container(
-                    padding: const EdgeInsets.all(8),
-                    decoration: BoxDecoration(
-                      color: iconColor.withValues(alpha: 0.2),
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Icon(
-                      Icons.info_outline,
-                      color: iconColor,
-                      size: 24,
-                    ),
-                  ),
+                  leading: _iconBubble(Icons.info_outline, iconColor, small: true),
                   title: Text(
                     'LotoGenius',
                     style: TextStyle(
-                      color: Theme.of(context).colorScheme.onSurface,
+                      color: theme.colorScheme.onSurface,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
                   subtitle: Text(
-                    l10n?.appDescription ?? 'Gerador de jogos baseado em estatísticas',
-                    style: Theme.of(context).textTheme.bodySmall,
+                    l10n.appDescription,
+                    style: theme.textTheme.bodySmall,
                   ),
                 ),
                 const Divider(height: 1),
                 ListTile(
                   contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                  leading: Container(
-                    padding: const EdgeInsets.all(8),
-                    decoration: BoxDecoration(
-                      color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.2),
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Icon(
-                      Icons.tag,
-                      color: Theme.of(context).colorScheme.onSurface,
-                      size: 20,
-                    ),
+                  leading: _iconBubble(
+                    Icons.tag,
+                    theme.colorScheme.onSurface,
+                    small: true,
                   ),
                   title: Text(
-                    l10n?.version ?? 'Versão',
+                    l10n.version,
                     style: TextStyle(
-                      color: Theme.of(context).colorScheme.onSurface,
+                      color: theme.colorScheme.onSurface,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
                   subtitle: Text(
-                    _appVersion.isEmpty ? (l10n?.loading ?? 'Carregando...') : _appVersion,
-                    style: Theme.of(context).textTheme.bodySmall,
+                    _appVersion.isEmpty ? l10n.loading : _appVersion,
+                    style: theme.textTheme.bodySmall,
                   ),
                 ),
               ],
@@ -366,68 +256,26 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 
+  Widget _iconBubble(IconData icon, Color color, {bool small = false}) {
+    return Container(
+      padding: EdgeInsets.all(small ? 8 : 10),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.2),
+        borderRadius: BorderRadius.circular(small ? 8 : 10),
+      ),
+      child: Icon(icon, color: color, size: small ? 20 : 24),
+    );
+  }
+
   Widget _buildSectionHeader(BuildContext context, String title) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final headerColor = isDark 
-        ? Theme.of(context).colorScheme.secondary 
-        : Theme.of(context).primaryColor;
-    
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
       child: Text(
         title,
         style: Theme.of(context).textTheme.titleSmall?.copyWith(
               fontWeight: FontWeight.w600,
-              color: headerColor,
+              color: Theme.of(context).colorScheme.onSurface,
             ),
-      ),
-    );
-  }
-
-  void _showThemeDialog(BuildContext context, ThemeProvider themeProvider) {
-    final l10n = AppLocalizations.of(context);
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(l10n?.selectTheme ?? 'Selecionar Tema'),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            RadioListTile<ThemeMode>(
-              title: Text(l10n?.lightMode ?? 'Claro'),
-              value: ThemeMode.light,
-              groupValue: themeProvider.themeMode,
-              onChanged: (value) {
-                if (value != null) {
-                  themeProvider.setThemeMode(value);
-                  Navigator.pop(context);
-                }
-              },
-            ),
-            RadioListTile<ThemeMode>(
-              title: Text(l10n?.darkMode ?? 'Escuro'),
-              value: ThemeMode.dark,
-              groupValue: themeProvider.themeMode,
-              onChanged: (value) {
-                if (value != null) {
-                  themeProvider.setThemeMode(value);
-                  Navigator.pop(context);
-                }
-              },
-            ),
-            RadioListTile<ThemeMode>(
-              title: Text(l10n?.systemMode ?? 'Seguir sistema'),
-              value: ThemeMode.system,
-              groupValue: themeProvider.themeMode,
-              onChanged: (value) {
-                if (value != null) {
-                  themeProvider.setThemeMode(value);
-                  Navigator.pop(context);
-                }
-              },
-            ),
-          ],
-        ),
       ),
     );
   }
@@ -440,16 +288,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
     showTimePicker(
       context: context,
       initialTime: TimeOfDay(hour: hour, minute: minute),
-      builder: (context, child) {
-        return Theme(
-          data: Theme.of(context).copyWith(
-            colorScheme: Theme.of(context).colorScheme.copyWith(
-              primary: Theme.of(context).primaryColor,
-            ),
-          ),
-          child: child!,
-        );
-      },
     ).then((time) {
       if (time != null) {
         final minutes = time.hour * 60 + time.minute;

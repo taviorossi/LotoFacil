@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../models/number_statistics.dart';
 import '../models/lottery_result.dart';
 import 'lottery_api_service.dart';
@@ -15,8 +16,10 @@ import 'notification_service.dart';
 
 /// Serviço para gerenciar estatísticas dos números mais sorteados da Lotofácil
 class StatisticsService {
+  static const String _lastSeenContestKey = 'ml_last_seen_contest';
+
   final LotteryApiService? _apiService;
-  
+
   static final Map<int, int> _defaultFrequencyMap = {
     1: 1450,
     2: 1380,
@@ -65,6 +68,37 @@ class StatisticsService {
   /// Retorna o último resultado carregado, se houver
   LotteryResult? get latestResult => _latestResult;
 
+  /// Results fetched individually (e.g. old contests from imported
+  /// receipts), so their real prize tiers can be shown.
+  final Map<int, LotteryResult> _fetchedResults = {};
+
+  /// [contestNumber]'s result if it's already in memory (loaded or fetched).
+  LotteryResult? knownResult(int contestNumber) {
+    if (_latestResult?.number == contestNumber) return _latestResult;
+    for (final r in _historicalResults) {
+      if (r.number == contestNumber) return r;
+    }
+    return _fetchedResults[contestNumber];
+  }
+
+  /// The result of [contestNumber]: from the loaded draws when available,
+  /// otherwise fetched from the API. Null if it hasn't been drawn yet or
+  /// can't be fetched (e.g. offline).
+  Future<LotteryResult?> fetchResult(int contestNumber) async {
+    final known = knownResult(contestNumber);
+    if (known != null) return known;
+    final latest = _latestResult?.number;
+    if (latest != null && contestNumber > latest) return null;
+    try {
+      final result = await _apiService?.getResultByNumber(contestNumber);
+      if (result != null) _fetchedResults[contestNumber] = result;
+      return result;
+    } catch (e) {
+      debugPrint('StatisticsService: concurso $contestNumber indisponível: $e');
+      return null;
+    }
+  }
+
   /// Carrega estatísticas da API e calcula frequências reais
   Future<void> loadStatisticsFromApi({int maxResults = 100}) async {
     if (_apiService == null) {
@@ -85,9 +119,14 @@ class StatisticsService {
       debugPrint('StatisticsService: Recebeu ${results.length} resultados da API');
       
       if (results.isNotEmpty) {
-        final previousLatestNumber = _latestResult?.number;
+        final prefs = await SharedPreferences.getInstance();
+        // Falls back to the persisted contest number so evaluation still runs
+        // on the first refresh after a cold start.
+        final previousLatestNumber =
+            _latestResult?.number ?? prefs.getInt(_lastSeenContestKey);
         _latestResult = results.first;
         _historicalResults = results;
+        await prefs.setInt(_lastSeenContestKey, _latestResult!.number);
         
         // Notifica sobre novo resultado se for diferente do anterior
         if (previousLatestNumber == null || _latestResult!.number > previousLatestNumber) {
@@ -102,7 +141,7 @@ class StatisticsService {
         } else {
           _frequencyMap = _calculateFrequenciesFromResults(results);
           // Salva no cache
-          await _cacheService.cacheFrequencyMap(_frequencyMap);
+          await _cacheService.cacheFrequencyMap(_frequencyMap, results);
           debugPrint('StatisticsService: Frequências calculadas e salvas no cache');
         }
         
@@ -112,11 +151,12 @@ class StatisticsService {
         // Detecta se há um novo resultado para avaliar performance
         final newLatestNumber = results.isNotEmpty ? results.first.number : null;
         
-        // Se detectou um novo concurso, avalia a previsão anterior contra o novo resultado
-        if (previousLatestNumber != null && 
-            newLatestNumber != null && 
-            newLatestNumber > previousLatestNumber &&
-            _mlPredictor.isTrained) {
+        // Se detectou um novo concurso, avalia a previsão anterior contra o novo resultado.
+        // Uses the prediction persisted by an earlier run, so it must not depend
+        // on the in-memory model being trained yet (it never is on a cold start).
+        if (previousLatestNumber != null &&
+            newLatestNumber != null &&
+            newLatestNumber > previousLatestNumber) {
           try {
             // Avalia a última previsão contra o NOVO resultado
             final newResult = results.first;
@@ -256,7 +296,7 @@ class StatisticsService {
     }
     
     final result = _gapAnalyzer.analyzeGapFrequencyFromResults(_historicalResults);
-    await _cacheService.cacheGapFrequency(result);
+    await _cacheService.cacheGapFrequency(result, _historicalResults);
     return result;
   }
 
@@ -277,7 +317,7 @@ class StatisticsService {
     }
     
     final result = _positionAnalyzer.analyzePositionFrequencyFromResults(_historicalResults);
-    await _cacheService.cachePositionFrequency(result);
+    await _cacheService.cachePositionFrequency(result, _historicalResults);
     return result;
   }
 

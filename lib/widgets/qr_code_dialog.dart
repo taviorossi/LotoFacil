@@ -2,6 +2,7 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 import 'dart:io';
 import 'package:flutter/material.dart';
+import '../l10n/app_localizations.dart';
 import 'package:flutter/rendering.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:path_provider/path_provider.dart';
@@ -27,6 +28,7 @@ class _QrCodeDialogState extends State<QrCodeDialog> {
 
   Future<void> _shareQrCode() async {
     HapticService.mediumImpact();
+    final l10n = AppLocalizations.of(context);
     
     try {
       final RenderRepaintBoundary boundary =
@@ -43,13 +45,13 @@ class _QrCodeDialogState extends State<QrCodeDialog> {
       if (mounted) {
         await Share.shareXFiles(
           [XFile(file.path)],
-          text: 'QR Code do meu jogo da Lotofácil',
+          text: l10n.qrShareText,
         );
       }
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Erro ao compartilhar QR code: $e')),
+          SnackBar(content: Text(l10n.qrShareError('$e'))),
         );
       }
     }
@@ -57,6 +59,7 @@ class _QrCodeDialogState extends State<QrCodeDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Dialog(
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
@@ -70,7 +73,7 @@ class _QrCodeDialogState extends State<QrCodeDialog> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  'QR Code do Jogo',
+                  l10n.qrDialogTitle,
                   style: Theme.of(context).textTheme.titleLarge?.copyWith(
                         fontWeight: FontWeight.bold,
                       ),
@@ -91,7 +94,7 @@ class _QrCodeDialogState extends State<QrCodeDialog> {
             ),
             const SizedBox(height: 16),
             Text(
-              'Escaneie este QR code para importar o jogo',
+              l10n.qrCodeHint,
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7),
                   ),
@@ -104,12 +107,12 @@ class _QrCodeDialogState extends State<QrCodeDialog> {
                 OutlinedButton.icon(
                   onPressed: () => Navigator.of(context).pop(),
                   icon: const Icon(Icons.close),
-                  label: const Text('Fechar'),
+                  label: Text(l10n.close),
                 ),
                 FilledButton.icon(
                   onPressed: _shareQrCode,
                   icon: const Icon(Icons.share),
-                  label: const Text('Compartilhar'),
+                  label: Text(l10n.share),
                 ),
               ],
             ),

@@ -94,7 +94,7 @@ class _StatisticsDisplayState extends State<StatisticsDisplay> {
                       Icon(Icons.thermostat, color: _getTemperatureColor(0.9)),
                       const SizedBox(width: 8),
                       Text(
-                        l10n?.numberThermometer ?? 'Termômetro de Números',
+                        l10n.numberThermometer,
                         style: Theme.of(context)
                             .textTheme
                             .titleMedium
@@ -132,10 +132,10 @@ class _StatisticsDisplayState extends State<StatisticsDisplay> {
     final l10n = AppLocalizations.of(context);
     return Column(
       children: [
-        _buildMiniRow(context, l10n?.hot ?? 'Quentes', hot, max, min,
+        _buildMiniRow(context, l10n.hot, hot, max, min,
             Icons.whatshot, const Color(0xFFFF5722)),
         const SizedBox(height: 16),
-        _buildMiniRow(context, l10n?.cold ?? 'Frios', cold, max, min,
+        _buildMiniRow(context, l10n.cold, cold, max, min,
             Icons.ac_unit, const Color(0xFF2196F3)),
       ],
     );

@@ -265,7 +265,7 @@ class PatternLibrary extends StatelessWidget {
                 child: Wrap(
                   spacing: 4,
                   runSpacing: 4,
-                  children: pattern.numbers.map((num) {
+                  children: pattern.numbers.map((n) {
                     return Container(
                       width: 28,
                       height: 28,
@@ -275,7 +275,7 @@ class PatternLibrary extends StatelessWidget {
                       ),
                       child: Center(
                           child: Text(
-                              num.toString().padLeft(2, '0'),
+                              n.toString().padLeft(2, '0'),
                               style: TextStyle(
                                 color: Theme.of(context).brightness == Brightness.dark
                                     ? Colors.white

@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:connectivity_plus/connectivity_plus.dart';
 import '../models/lottery_result.dart';
@@ -147,7 +148,7 @@ class LotteryApiService {
             }
           } catch (e) {
             // Log erro mas continua tentando outros resultados
-            print(
+            debugPrint(
                 'LotteryApiService: Erro ao buscar resultado ${latest.number - i}: $e');
             consecutiveFailures++;
             if (consecutiveFailures >= 3) {
@@ -159,8 +160,8 @@ class LotteryApiService {
     } catch (e, stackTrace) {
       // Em vez de relançar, loga o erro e retorna resultados parciais
       // Isso evita que o app trave se houver problema na API
-      print('LotteryApiService: Erro ao buscar último resultado: $e');
-      print('Stack trace: $stackTrace');
+      debugPrint('LotteryApiService: Erro ao buscar último resultado: $e');
+      debugPrint('Stack trace: $stackTrace');
       // Retorna lista vazia ou resultados parciais já obtidos
       // O app pode funcionar sem dados completos da API
     }

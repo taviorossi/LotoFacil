@@ -23,8 +23,24 @@ class StatisticsProvider with ChangeNotifier {
   bool get isUsingApiData => _service.isUsingApiData;
   LotteryResult? get latestResult => _service.latestResult;
 
+  /// Like [resultForContest], but fetches contests outside the loaded window.
+  Future<LotteryResult?> fetchResult(int contestNumber) =>
+      _service.fetchResult(contestNumber);
+
+  /// The loaded result for [contestNumber], or null if it isn't among the
+  /// fetched contests (callers then fall back to typical prize values).
+  LotteryResult? resultForContest(int? contestNumber) =>
+      contestNumber == null ? null : _service.knownResult(contestNumber);
+
+  /// True once real draw results are loaded; until then frequencies are
+  /// placeholders and screens should show a loading/empty state instead.
+  bool get hasData => _service.historicalResults.isNotEmpty;
+
   Future<void> loadStatistics() async {
-    await _service.loadStatisticsFromApi();
+    final load = _service.loadStatisticsFromApi();
+    // The service marks itself loading synchronously; let screens show it.
+    notifyListeners();
+    await load;
     notifyListeners();
   }
 

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:qr_flutter/qr_flutter.dart';
+import '../l10n/app_localizations.dart';
 import '../models/game.dart';
 import '../services/export_service.dart';
 
@@ -22,8 +23,10 @@ class QrCodeWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final exportService = ExportService();
     final qrData = exportService.generateQrCodeData(game);
-    final bgColor = backgroundColor ?? Theme.of(context).colorScheme.surface;
-    final fgColor = foregroundColor ?? Theme.of(context).colorScheme.onSurface;
+    // Scanners need dark modules on a light background, so the theme's
+    // surface colors (light-on-dark in dark mode) aren't used here.
+    final bgColor = backgroundColor ?? Colors.white;
+    final fgColor = foregroundColor ?? Colors.black;
 
     return Container(
       padding: const EdgeInsets.all(16),
@@ -43,15 +46,19 @@ class QrCodeWidget extends StatelessWidget {
             version: QrVersions.auto,
             size: size,
             backgroundColor: bgColor,
-            foregroundColor: fgColor,
+            eyeStyle: QrEyeStyle(eyeShape: QrEyeShape.square, color: fgColor),
+            dataModuleStyle: QrDataModuleStyle(
+              dataModuleShape: QrDataModuleShape.square,
+              color: fgColor,
+            ),
             errorCorrectionLevel: QrErrorCorrectLevel.M,
             padding: const EdgeInsets.all(8),
           ),
           const SizedBox(height: 12),
           Text(
-            'Jogo com ${game.numbers.length} números',
+            AppLocalizations.of(context).qrGameWithNumbers(game.numbers.length),
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7),
+                  color: fgColor.withValues(alpha: 0.7),
                 ),
             textAlign: TextAlign.center,
           ),

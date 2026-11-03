@@ -32,6 +32,10 @@ migrate_working_dir/
 .pub/
 /build/
 
+# Auto-created empty stub by `flutter pub get` when `generate: true` is set.
+# Project uses checked-in lib/l10n/app_localizations*.dart, not synthetic flutter_gen.
+lib/l10n/intl_en.arb
+
 # Symbolication related
 app.*.symbols
 

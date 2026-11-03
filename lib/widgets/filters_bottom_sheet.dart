@@ -17,7 +17,7 @@ class FiltersBottomSheet extends StatelessWidget {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              AppLocalizations.of(context)!.attentionFilters(available, provider.quantity),
+              AppLocalizations.of(context).attentionFilters(available, provider.quantity),
             ),
             backgroundColor: Colors.orange,
             duration: const Duration(seconds: 4),
@@ -36,7 +36,7 @@ class FiltersBottomSheet extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            AppLocalizations.of(context)!.filters,
+            AppLocalizations.of(context).filters,
             style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
@@ -86,8 +86,8 @@ class FiltersBottomSheet extends StatelessWidget {
                             children: [
                               Text(
                                 hasEnough 
-                                    ? AppLocalizations.of(context)!.availableNumbers
-                                    : AppLocalizations.of(context)!.insufficientNumbersWarning,
+                                    ? AppLocalizations.of(context).availableNumbers
+                                    : AppLocalizations.of(context).insufficientNumbersWarning,
                                 style: Theme.of(context).textTheme.titleSmall?.copyWith(
                                   fontWeight: FontWeight.bold,
                                   color: hasEnough ? Colors.green : Colors.red,
@@ -95,7 +95,7 @@ class FiltersBottomSheet extends StatelessWidget {
                               ),
                               const SizedBox(height: 4),
                               Text(
-                                '${AppLocalizations.of(context)!.available}: $available | ${AppLocalizations.of(context)!.needed}: $needed',
+                                '${AppLocalizations.of(context).available}: $available | ${AppLocalizations.of(context).needed}: $needed',
                                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                                   color: colorScheme.onSurface,
                                   fontWeight: FontWeight.w500,
@@ -175,7 +175,7 @@ class FiltersBottomSheet extends StatelessWidget {
                         ),
                         child: Row(
                           children: [
-                            Icon(
+                            const Icon(
                               Icons.info_outline,
                               size: 16,
                               color: Colors.red,
@@ -242,8 +242,8 @@ class FiltersBottomSheet extends StatelessWidget {
                     const Divider(),
                     _buildSection(
                       context,
-                      title: AppLocalizations.of(context)!.fixedNumbers,
-                      description: AppLocalizations.of(context)!.fixedNumbersDescription,
+                      title: AppLocalizations.of(context).fixedNumbers,
+                      description: AppLocalizations.of(context).fixedNumbersDescription,
                       color: Colors.green,
                       selectedNumbers: provider.fixedNumbers,
                       onToggle: provider.toggleFixedNumber,
@@ -253,8 +253,8 @@ class FiltersBottomSheet extends StatelessWidget {
                     const Divider(height: 32),
                     _buildSection(
                       context,
-                      title: AppLocalizations.of(context)!.excludedNumbers,
-                      description: AppLocalizations.of(context)!.excludedNumbersDescription,
+                      title: AppLocalizations.of(context).excludedNumbers,
+                      description: AppLocalizations.of(context).excludedNumbersDescription,
                       color: Colors.red,
                       selectedNumbers: provider.excludedNumbers,
                       onToggle: provider.toggleExcludedNumber,
@@ -274,14 +274,14 @@ class FiltersBottomSheet extends StatelessWidget {
                   onPressed: () {
                     Provider.of<GameProvider>(context, listen: false).clearFilters();
                   },
-                  child: Text(AppLocalizations.of(context)!.clearFilters),
+                  child: Text(AppLocalizations.of(context).clearFilters),
                 ),
               ),
               const SizedBox(width: 16),
               Expanded(
                 child: FilledButton(
                   onPressed: () => Navigator.pop(context),
-                  child: Text(AppLocalizations.of(context)!.confirm),
+                  child: Text(AppLocalizations.of(context).confirm),
                 ),
               ),
             ],
@@ -480,12 +480,12 @@ class FiltersBottomSheet extends StatelessWidget {
           ),
           trailing: DropdownButton<int?>(
             value: provider.maxGap,
-            items: [
-              const DropdownMenuItem(value: null, child: Text('Sem limite')),
-              const DropdownMenuItem(value: 3, child: Text('3 (Restritivo)')),
-              const DropdownMenuItem(value: 4, child: Text('4')),
-              const DropdownMenuItem(value: 5, child: Text('5 (Recomendado)')),
-              const DropdownMenuItem(value: 6, child: Text('6')),
+            items: const [
+              DropdownMenuItem(value: null, child: Text('Sem limite')),
+              DropdownMenuItem(value: 3, child: Text('3 (Restritivo)')),
+              DropdownMenuItem(value: 4, child: Text('4')),
+              DropdownMenuItem(value: 5, child: Text('5 (Recomendado)')),
+              DropdownMenuItem(value: 6, child: Text('6')),
             ],
             onChanged: (value) {
               HapticService.selectionClick();

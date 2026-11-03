@@ -4,7 +4,6 @@
   "@appTitle": {
     "description": "Título do aplicativo"
   },
-  
   "home": "Início",
   "@home": {
     "description": "Título da tela inicial"
@@ -21,7 +20,6 @@
   "@more": {
     "description": "Título da aba mais"
   },
-  
   "generateGame": "GERAR JOGO",
   "@generateGame": {
     "description": "Botão para gerar um jogo"
@@ -47,7 +45,6 @@
   "@gameGenerated": {
     "description": "Mensagem de sucesso ao gerar um jogo"
   },
-  
   "quantity": "Quantidade",
   "@quantity": {
     "description": "Label para quantidade de números"
@@ -56,7 +53,6 @@
   "@numbers": {
     "description": "Palavra números"
   },
-  
   "filters": "Filtros Avançados",
   "@filters": {
     "description": "Título dos filtros avançados"
@@ -94,7 +90,6 @@
       }
     }
   },
-  
   "strategy": "Estratégia",
   "@strategy": {
     "description": "Label para estratégia"
@@ -119,7 +114,6 @@
   "@mlBased": {
     "description": "Estratégia baseada em IA"
   },
-  
   "generatedGames": "Jogos Gerados ({count})",
   "@generatedGames": {
     "description": "Título da lista de jogos gerados",
@@ -154,7 +148,6 @@
   "@updateStatistics": {
     "description": "Mensagem para atualizar estatísticas"
   },
-  
   "selectContest": "Selecionar Concurso",
   "@selectContest": {
     "description": "Título da tela de seleção de concurso"
@@ -176,11 +169,6 @@
   "@couldNotLoadContests": {
     "description": "Mensagem de erro ao carregar concursos"
   },
-  
-  "statistics": "Estatísticas",
-  "@statistics": {
-    "description": "Título de estatísticas"
-  },
   "detailedStatistics": "Estatísticas detalhadas",
   "@detailedStatistics": {
     "description": "Tooltip para estatísticas detalhadas"
@@ -197,7 +185,6 @@
   "@understood": {
     "description": "Botão entendi"
   },
-  
   "exportImport": "Exportar/Importar",
   "@exportImport": {
     "description": "Título da tela de exportar/importar"
@@ -226,7 +213,6 @@
   "@importError": {
     "description": "Mensagem de erro ao importar"
   },
-  
   "settings": "Configurações",
   "@settings": {
     "description": "Título da tela de configurações"
@@ -263,7 +249,6 @@
   "@spanish": {
     "description": "Espanhol"
   },
-  
   "wheelGenerator": "Gerar Sistema de Rodízio",
   "@wheelGenerator": {
     "description": "Título do diálogo de rodízio"
@@ -318,7 +303,6 @@
   "@full": {
     "description": "Completo"
   },
-  
   "aboutPatterns": "Sobre os Padrões",
   "@aboutPatterns": {
     "description": "Título do diálogo sobre padrões"
@@ -335,7 +319,6 @@
   "@information": {
     "description": "Tooltip de informações"
   },
-  
   "error": "Erro",
   "@error": {
     "description": "Título de erro"
@@ -360,7 +343,6 @@
   "@anErrorOccurred": {
     "description": "Mensagem genérica de erro"
   },
-  
   "duplicateGame": "Jogo duplicado. Tente novamente.",
   "@duplicateGame": {
     "description": "Mensagem de jogo duplicado"
@@ -409,7 +391,6 @@
   "@needHistoricalResults": {
     "description": "Mensagem de necessidade de resultados históricos"
   },
-  
   "availableNumbers": "Números Disponíveis",
   "@availableNumbers": {
     "description": "Título de números disponíveis"
@@ -470,7 +451,6 @@
   "@myGames": {
     "description": "Título da aba meus jogos"
   },
-  
   "emptyStateNoGamesSubtitle": "Use os botões acima para gerar seus jogos",
   "@emptyStateNoGamesSubtitle": {
     "description": "Subtítulo do estado vazio quando não há jogos"
@@ -495,7 +475,6 @@
   "@emptyStateNoDataSubtitle": {
     "description": "Subtítulo quando não há dados"
   },
-  
   "notifications": "Notificações",
   "@notifications": {
     "description": "Título da seção de notificações"
@@ -584,7 +563,6 @@
       }
     }
   },
-  
   "theme": "Tema",
   "@theme": {
     "description": "Título do tema"
@@ -797,7 +775,6 @@
   "@pdfContest": {
     "description": "Label de concurso no PDF"
   },
-  
   "appSubtitle": "Gerador Inteligente de Jogos",
   "@appSubtitle": {
     "description": "Subtítulo do aplicativo na splash screen"
@@ -818,44 +795,6 @@
   "@loadingError": {
     "description": "Mensagem de erro durante o carregamento"
   },
-  
-  "notifications": "Notificações",
-  "@notifications": {
-    "description": "Título da seção de notificações"
-  },
-  "notificationsDescription": "Ativar todas as notificações",
-  "@notificationsDescription": {
-    "description": "Descrição das notificações"
-  },
-  "contestReminders": "Lembretes de Sorteios",
-  "@contestReminders": {
-    "description": "Título dos lembretes de sorteios"
-  },
-  "contestRemindersDescription": "Notificar antes dos sorteios",
-  "@contestRemindersDescription": {
-    "description": "Descrição dos lembretes de sorteios"
-  },
-  "reminderTime": "Horário do Lembrete",
-  "@reminderTime": {
-    "description": "Label do horário do lembrete"
-  },
-  "newResults": "Novos Resultados",
-  "@newResults": {
-    "description": "Título das notificações de novos resultados"
-  },
-  "newResultsDescription": "Notificar quando houver novos resultados",
-  "@newResultsDescription": {
-    "description": "Descrição das notificações de novos resultados"
-  },
-  "prizeNotifications": "Jogos Premiados",
-  "@prizeNotifications": {
-    "description": "Título das notificações de prêmios"
-  },
-  "prizeNotificationsDescription": "Notificar quando seus jogos ganharem",
-  "@prizeNotificationsDescription": {
-    "description": "Descrição das notificações de prêmios"
-  },
-  
   "toggleTheme": "Alternar tema",
   "@toggleTheme": {
     "description": "Tooltip para alternar tema"
@@ -888,5 +827,1780 @@
   "shareGamesTitle": "Meus Jogos da Lotofácil:\n\n",
   "@shareGamesTitle": {
     "description": "Título para compartilhar jogos"
+  },
+  "moreHello": "Olá!",
+  "moreStartFirstGame": "COMECE GERANDO SEU PRIMEIRO JOGO",
+  "moreStatsLine": "{games} JOGOS · {wins} VITÓRIAS",
+  "@moreStatsLine": {
+    "placeholders": {
+      "games": {
+        "type": "int"
+      },
+      "wins": {
+        "type": "int"
+      }
+    }
+  },
+  "morePillWins": "Vitórias",
+  "morePillGames": "Jogos",
+  "morePillBest": "Melhor",
+  "morePreferences": "Preferências",
+  "moreVibration": "Vibração",
+  "moreGameSection": "Jogo",
+  "moreDefaultStrategy": "Estratégia padrão",
+  "moreDefaultFilters": "Filtros padrão",
+  "moreActiveCount": "{count} ativos",
+  "@moreActiveCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "moreSmartBalance": "Equilíbrio automático",
+  "moreAnalysisSection": "Análises",
+  "morePatternPredictions": "Previsões de padrões",
+  "moreDataSection": "Dados",
+  "moreExportImport": "Exportar / Importar jogos",
+  "moreSelectContest": "Selecionar concurso",
+  "moreAboutApp": "Sobre o app",
+  "moreRateApp": "Avalie o app",
+  "aboutVersion": "Versão",
+  "aboutDisclaimerTitle": "Aviso legal",
+  "aboutDisclaimerBody": "O LotoGenius é um aplicativo independente, sem qualquer vínculo com a Caixa Econômica Federal ou com a Lotofácil. Os jogos gerados têm caráter exclusivamente recreativo e estatístico — não há garantia de prêmios. Jogue com responsabilidade.",
+  "aboutPrivacyPolicy": "Política de Privacidade",
+  "aboutOpenSourceLicenses": "Licenças de software",
+  "shareAppMessage": "Confira o LotoGenius — gerador inteligente de jogos da Lotofácil!",
+  "general": "Geral",
+  "@general": {
+    "description": "general"
+  },
+  "strategyEyebrow": "ESTRATÉGIA PADRÃO",
+  "@strategyEyebrow": {
+    "description": "strategyEyebrow"
+  },
+  "filtersEyebrow": "FILTROS PADRÃO",
+  "@filtersEyebrow": {
+    "description": "filtersEyebrow"
+  },
+  "languageEyebrow": "IDIOMA",
+  "@languageEyebrow": {
+    "description": "languageEyebrow"
+  },
+  "moreFiltersSummary": "Fixos: {fixed} · Excluídos: {excluded}",
+  "@moreFiltersSummary": {
+    "description": "moreFiltersSummary",
+    "placeholders": {
+      "fixed": {
+        "type": "int"
+      },
+      "excluded": {
+        "type": "int"
+      }
+    }
+  },
+  "moreConfigureIndividualNumbers": "Configure números individuais na tela Gerar.",
+  "@moreConfigureIndividualNumbers": {
+    "description": "moreConfigureIndividualNumbers"
+  },
+  "filterExcludeLow": "Excluir números baixos (1–12)",
+  "@filterExcludeLow": {
+    "description": "filterExcludeLow"
+  },
+  "filterExcludeHigh": "Excluir números altos (13–25)",
+  "@filterExcludeHigh": {
+    "description": "filterExcludeHigh"
+  },
+  "filterExcludeDecade1": "Excluir 1ª dezena (1–9)",
+  "@filterExcludeDecade1": {
+    "description": "filterExcludeDecade1"
+  },
+  "filterExcludeDecade2": "Excluir 2ª dezena (10–19)",
+  "@filterExcludeDecade2": {
+    "description": "filterExcludeDecade2"
+  },
+  "filterExcludeDecade3": "Excluir 3ª dezena (20–25)",
+  "@filterExcludeDecade3": {
+    "description": "filterExcludeDecade3"
+  },
+  "filterMaxGap": "Distância máxima: {gap}",
+  "@filterMaxGap": {
+    "description": "filterMaxGap",
+    "placeholders": {
+      "gap": {
+        "type": "int"
+      }
+    }
+  },
+  "clearAllFilters": "Limpar todos os filtros",
+  "@clearAllFilters": {
+    "description": "clearAllFilters"
+  },
+  "correlationAnalysisTitle": "Análise de Correlação",
+  "@correlationAnalysisTitle": {
+    "description": "correlationAnalysisTitle"
+  },
+  "mlPerformanceTitle": "Performance do ML",
+  "@mlPerformanceTitle": {
+    "description": "mlPerformanceTitle"
+  },
+  "patternPredictionsTitle": "Predições de Padrões",
+  "@patternPredictionsTitle": {
+    "description": "patternPredictionsTitle"
+  },
+  "exportImportTitle": "Exportar/Importar Jogos",
+  "@exportImportTitle": {
+    "description": "exportImportTitle"
+  },
+  "strategyComparisonTitle": "Comparação de Estratégias",
+  "@strategyComparisonTitle": {
+    "description": "strategyComparisonTitle"
+  },
+  "cancel": "Cancelar",
+  "@cancel": {
+    "description": "cancel"
+  },
+  "noDataAvailable": "Nenhum dado disponível",
+  "@noDataAvailable": {
+    "description": "noDataAvailable"
+  },
+  "selectNumber": "Selecione um número",
+  "@selectNumber": {
+    "description": "selectNumber"
+  },
+  "pairs": "Pares",
+  "@pairs": {
+    "description": "pairs"
+  },
+  "triplets": "Triplas",
+  "@triplets": {
+    "description": "triplets"
+  },
+  "correlationNoSignificant": "Nenhuma correlação significativa encontrada",
+  "@correlationNoSignificant": {
+    "description": "correlationNoSignificant"
+  },
+  "correlationSignificantTitle": "Correlações Significativas",
+  "@correlationSignificantTitle": {
+    "description": "correlationSignificantTitle"
+  },
+  "correlationCorrelatedNumbers": "Números Correlacionados",
+  "@correlationCorrelatedNumbers": {
+    "description": "correlationCorrelatedNumbers"
+  },
+  "correlationNoTriplets": "Nenhuma tripla correlacionada encontrada",
+  "@correlationNoTriplets": {
+    "description": "correlationNoTriplets"
+  },
+  "correlationTopTriplets": "Top Triplas Correlacionadas",
+  "@correlationTopTriplets": {
+    "description": "correlationTopTriplets"
+  },
+  "correlationLabel": "Correlação",
+  "@correlationLabel": {
+    "description": "correlationLabel"
+  },
+  "expectedLabel": "Esperado",
+  "@expectedLabel": {
+    "description": "expectedLabel"
+  },
+  "correlationAppearTogether": "Estes números tendem a aparecer juntos",
+  "@correlationAppearTogether": {
+    "description": "correlationAppearTogether"
+  },
+  "correlationRarelyTogether": "Estes números raramente aparecem juntos",
+  "@correlationRarelyTogether": {
+    "description": "correlationRarelyTogether"
+  },
+  "mlNoData": "Nenhum dado de performance",
+  "@mlNoData": {
+    "description": "mlNoData"
+  },
+  "mlNoDataSubtitle": "O histórico será preenchido conforme\nas previsões forem avaliadas",
+  "@mlNoDataSubtitle": {
+    "description": "mlNoDataSubtitle"
+  },
+  "mlEvaluations": "Avaliações",
+  "@mlEvaluations": {
+    "description": "mlEvaluations"
+  },
+  "mlAvgPrecision": "Precisão Média",
+  "@mlAvgPrecision": {
+    "description": "mlAvgPrecision"
+  },
+  "mlAvgRecall": "Recall Média",
+  "@mlAvgRecall": {
+    "description": "mlAvgRecall"
+  },
+  "mlBest": "Melhor",
+  "@mlBest": {
+    "description": "mlBest"
+  },
+  "mlWorst": "Pior",
+  "@mlWorst": {
+    "description": "mlWorst"
+  },
+  "mlEvaluationsHistory": "Histórico de Avaliações",
+  "@mlEvaluationsHistory": {
+    "description": "mlEvaluationsHistory"
+  },
+  "mlPrecision": "Precisão",
+  "@mlPrecision": {
+    "description": "mlPrecision"
+  },
+  "mlRecall": "Recall",
+  "@mlRecall": {
+    "description": "mlRecall"
+  },
+  "mlDate": "Data",
+  "@mlDate": {
+    "description": "mlDate"
+  },
+  "mlHits": "Acertos",
+  "@mlHits": {
+    "description": "mlHits"
+  },
+  "mlDrawnNumbers": "Números Sorteados",
+  "@mlDrawnNumbers": {
+    "description": "mlDrawnNumbers"
+  },
+  "mlClearHistory": "Limpar Histórico",
+  "@mlClearHistory": {
+    "description": "mlClearHistory"
+  },
+  "mlHistoryCleared": "Histórico limpo com sucesso",
+  "@mlHistoryCleared": {
+    "description": "mlHistoryCleared"
+  },
+  "patternsInsufficientData": "Dados insuficientes",
+  "@patternsInsufficientData": {
+    "description": "patternsInsufficientData"
+  },
+  "patternsInsufficientDataSubtitle": "São necessários pelo menos 10 resultados\nhistóricos para gerar predições",
+  "@patternsInsufficientDataSubtitle": {
+    "description": "patternsInsufficientDataSubtitle"
+  },
+  "patternsNoPredictions": "Nenhuma predição disponível",
+  "@patternsNoPredictions": {
+    "description": "patternsNoPredictions"
+  },
+  "patternsDescriptionShort": "Padrões previstos para o próximo sorteio baseados em análise histórica e tendências",
+  "@patternsDescriptionShort": {
+    "description": "patternsDescriptionShort"
+  },
+  "patternTypeSequence": "Sequência",
+  "@patternTypeSequence": {
+    "description": "patternTypeSequence"
+  },
+  "patternTypeCluster": "Cluster",
+  "@patternTypeCluster": {
+    "description": "patternTypeCluster"
+  },
+  "patternTypePair": "Par",
+  "@patternTypePair": {
+    "description": "patternTypePair"
+  },
+  "confidence2": "Confiança",
+  "@confidence2": {
+    "description": "confidence2"
+  },
+  "typeLabel": "Tipo",
+  "@typeLabel": {
+    "description": "typeLabel"
+  },
+  "strategyNoData": "Nenhum dado disponível",
+  "@strategyNoData": {
+    "description": "strategyNoData"
+  },
+  "strategyNoDataSubtitle": "Gere jogos com diferentes estratégias\npara ver comparações",
+  "@strategyNoDataSubtitle": {
+    "description": "strategyNoDataSubtitle"
+  },
+  "strategyRanking": "Ranking de Estratégias",
+  "@strategyRanking": {
+    "description": "strategyRanking"
+  },
+  "strategyTotalGames": "Total de Jogos",
+  "@strategyTotalGames": {
+    "description": "strategyTotalGames"
+  },
+  "strategyChecked": "Conferidos",
+  "@strategyChecked": {
+    "description": "strategyChecked"
+  },
+  "strategyWinRate": "Taxa de Vitórias",
+  "@strategyWinRate": {
+    "description": "strategyWinRate"
+  },
+  "strategyAvgPoints": "Média de Pontos",
+  "@strategyAvgPoints": {
+    "description": "strategyAvgPoints"
+  },
+  "strategyPointDistribution": "Distribuição de Pontos",
+  "@strategyPointDistribution": {
+    "description": "strategyPointDistribution"
+  },
+  "exportGames": "Exportar Jogos",
+  "@exportGames": {
+    "description": "exportGames"
+  },
+  "exportNoGames": "Nenhum jogo para exportar",
+  "@exportNoGames": {
+    "description": "exportNoGames"
+  },
+  "exportAsJson": "Exportar como JSON",
+  "@exportAsJson": {
+    "description": "exportAsJson"
+  },
+  "exportAsCsv": "Exportar como CSV",
+  "@exportAsCsv": {
+    "description": "exportAsCsv"
+  },
+  "exportAsPdf": "Exportar como PDF",
+  "@exportAsPdf": {
+    "description": "exportAsPdf"
+  },
+  "shareAsText": "Compartilhar como Texto",
+  "@shareAsText": {
+    "description": "shareAsText"
+  },
+  "qrCodes": "QR Codes",
+  "@qrCodes": {
+    "description": "qrCodes"
+  },
+  "qrCodesDescription": "Visualize ou compartilhe QR codes dos seus jogos",
+  "@qrCodesDescription": {
+    "description": "qrCodesDescription"
+  },
+  "viewQrCodes": "Ver QR Codes",
+  "@viewQrCodes": {
+    "description": "viewQrCodes"
+  },
+  "importGames": "Importar Jogos",
+  "@importGames": {
+    "description": "importGames"
+  },
+  "importDescription": "Importe jogos de um arquivo JSON ou CSV",
+  "@importDescription": {
+    "description": "importDescription"
+  },
+  "selectFile": "Selecionar Arquivo",
+  "@selectFile": {
+    "description": "selectFile"
+  },
+  "csvExportedSuccess": "Jogos exportados como CSV!",
+  "@csvExportedSuccess": {
+    "description": "csvExportedSuccess"
+  },
+  "pdfExportedSuccess": "PDF exportado com sucesso!",
+  "@pdfExportedSuccess": {
+    "description": "pdfExportedSuccess"
+  },
+  "exportErrorPrefix": "Erro ao exportar: {error}",
+  "@exportErrorPrefix": {
+    "description": "exportErrorPrefix",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "exportPdfErrorPrefix": "Erro ao exportar PDF: {error}",
+  "@exportPdfErrorPrefix": {
+    "description": "exportPdfErrorPrefix",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "shareErrorPrefix": "Erro ao compartilhar: {error}",
+  "@shareErrorPrefix": {
+    "description": "shareErrorPrefix",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "importErrorPrefix": "Erro ao importar: {error}",
+  "@importErrorPrefix": {
+    "description": "importErrorPrefix",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "qrCodesScreenTitle": "QR Codes dos Jogos",
+  "@qrCodesScreenTitle": {
+    "description": "qrCodesScreenTitle"
+  },
+  "gameNumberLabel": "Jogo {index}",
+  "@gameNumberLabel": {
+    "description": "gameNumberLabel",
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "viewFullscreen": "Ver em tela cheia",
+  "@viewFullscreen": {
+    "description": "viewFullscreen"
+  },
+  "noValidGamesInFile": "Nenhum jogo válido encontrado no arquivo",
+  "@noValidGamesInFile": {
+    "description": "noValidGamesInFile"
+  },
+  "confirmImport": "Confirmar Importação",
+  "@confirmImport": {
+    "description": "confirmImport"
+  },
+  "importHowMany": "Importar {count} jogos?",
+  "@importHowMany": {
+    "description": "importHowMany",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "genFiltersTooRestrictive": "Filtros muito restritivos: jogo gerado sem atender todos os critérios de balanceamento.",
+  "@genFiltersTooRestrictive": {
+    "description": "genFiltersTooRestrictive"
+  },
+  "genCheaper": "Mais econômico",
+  "@genCheaper": {
+    "description": "genCheaper"
+  },
+  "genFixedTitle": "FIXOS · Sempre saem",
+  "@genFixedTitle": {
+    "description": "genFixedTitle"
+  },
+  "genFixedSubtitle": "Toque para incluir",
+  "@genFixedSubtitle": {
+    "description": "genFixedSubtitle"
+  },
+  "genExcludedTitle": "EXCLUÍDOS · Nunca saem",
+  "@genExcludedTitle": {
+    "description": "genExcludedTitle"
+  },
+  "genExcludedSubtitleMax": "Máx {max}",
+  "@genExcludedSubtitleMax": {
+    "description": "genExcludedSubtitleMax",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "genSpin": "Girar!",
+  "@genSpin": {
+    "description": "genSpin"
+  },
+  "revealCalculating": "Calculando…",
+  "@revealCalculating": {
+    "description": "revealCalculating"
+  },
+  "revealNumbersCount": "{count} números",
+  "@revealNumbersCount": {
+    "description": "revealNumbersCount",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "revealQuality": "QUALIDADE {score}/100",
+  "@revealQuality": {
+    "description": "revealQuality",
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "revealEvens": "Pares: {count}",
+  "@revealEvens": {
+    "description": "revealEvens",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "revealOdds": "Ímpares: {count}",
+  "@revealOdds": {
+    "description": "revealOdds",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "revealSum": "Soma: {sum}",
+  "@revealSum": {
+    "description": "revealSum",
+    "placeholders": {
+      "sum": {
+        "type": "int"
+      }
+    }
+  },
+  "revealAgain": "De novo",
+  "@revealAgain": {
+    "description": "revealAgain"
+  },
+  "revealViewGames": "Ver jogos",
+  "@revealViewGames": {
+    "description": "revealViewGames"
+  },
+  "intelligent": "Inteligente",
+  "@intelligent": {
+    "description": "intelligent"
+  },
+  "gameDetailNotPrized": "Não premiado\ndesta vez",
+  "@gameDetailNotPrized": {
+    "description": "gameDetailNotPrized"
+  },
+  "compare": "Comparar",
+  "@compare": {
+    "description": "compare"
+  },
+  "delete": "Excluir",
+  "@delete": {
+    "description": "delete"
+  },
+  "previousDraws": "Sorteios anteriores",
+  "@previousDraws": {
+    "description": "previousDraws"
+  },
+  "gamesUnchecked": "NÃO CONFERIDO",
+  "@gamesUnchecked": {
+    "description": "gamesUnchecked"
+  },
+  "statsAnalysisEyebrow": "ANÁLISE",
+  "@statsAnalysisEyebrow": {
+    "description": "statsAnalysisEyebrow"
+  },
+  "statsTabTitle": "Estatísticas",
+  "@statsTabTitle": {
+    "description": "statsTabTitle"
+  },
+  "statsAll25": "Todos os 25 números",
+  "@statsAll25": {
+    "description": "statsAll25"
+  },
+  "statsTop3": "Top 3 números",
+  "@statsTop3": {
+    "description": "statsTop3"
+  },
+  "statsHottest": "NÚMERO MAIS QUENTE",
+  "@statsHottest": {
+    "description": "statsHottest"
+  },
+  "deleteGameTitle": "Excluir jogo?",
+  "deleteGameMessage": "Esta ação não pode ser desfeita após sair da tela.",
+  "deleteGameUndoLabel": "Desfazer",
+  "deleteGameRemoved": "Jogo removido",
+  "shareGamesHeader": "Meus Jogos da Lotofácil:",
+  "shareGameLinePrefix": "Jogo:",
+  "genPartialBatch": "Só foi possível gerar {count} de {requested} jogos diferentes com estes filtros.",
+  "@genPartialBatch": {
+    "description": "genPartialBatch",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "requested": {
+        "type": "int"
+      }
+    }
+  },
+  "genErrorTooSimilar": "Não foi possível gerar um jogo diferente dos já salvos. Ajuste os filtros ou exclua jogos antigos.",
+  "@genErrorTooSimilar": {
+    "description": "genErrorTooSimilar"
+  },
+  "genErrorFilters": "Os filtros escolhidos não permitem montar um jogo. Revise fixos, excluídos e faixas.",
+  "@genErrorFilters": {
+    "description": "genErrorFilters"
+  },
+  "genQuantityBelowFixed": "Você tem {count} números fixos. Remova alguns para jogar com {quantity}.",
+  "@genQuantityBelowFixed": {
+    "description": "genQuantityBelowFixed",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "quantity": {
+        "type": "int"
+      }
+    }
+  },
+  "genFixedLimit": "Limite de fixos atingido: no máximo {max} para este jogo.",
+  "@genFixedLimit": {
+    "description": "genFixedLimit",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "genExcludedLimit": "Você pode excluir no máximo {max} números neste jogo.",
+  "@genExcludedLimit": {
+    "description": "genExcludedLimit",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "revealSpinning": "· · · GIRANDO · · ·",
+  "@revealSpinning": {
+    "description": "revealSpinning"
+  },
+  "revealYourGame": "SEU JOGO DA SORTE",
+  "@revealYourGame": {
+    "description": "revealYourGame"
+  },
+  "revealGameOf": "JOGO {index} DE {total}",
+  "@revealGameOf": {
+    "description": "revealGameOf",
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "importNothingNew": "Todos os jogos do arquivo já estão salvos.",
+  "@importNothingNew": {
+    "description": "importNothingNew"
+  },
+  "importSkippedDuplicates": "{added} jogos importados · {skipped} já existiam.",
+  "@importSkippedDuplicates": {
+    "description": "importSkippedDuplicates",
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "qrCodeHint": "Mostre ou compartilhe este QR code: ele contém os números do jogo.",
+  "@qrCodeHint": {
+    "description": "qrCodeHint"
+  },
+  "notificationsPermissionDenied": "Notificações bloqueadas. Permita nas configurações do Android para ativar.",
+  "@notificationsPermissionDenied": {
+    "description": "notificationsPermissionDenied"
+  },
+  "retry": "Tentar novamente",
+  "@retry": {
+    "description": "retry"
+  },
+  "statsInfoTitle": "Como ler a análise",
+  "@statsInfoTitle": {
+    "description": "statsInfoTitle"
+  },
+  "statsInfoBody": "Os números são calculados a partir dos últimos concursos escolhidos no seletor.\n\n• Quentes: dezenas que mais saíram no período.\n• Frios: dezenas que menos saíram.\n• Mapa de calor: frequência de cada dezena, do azul (menos) ao vermelho (mais).\n• Tendência: compara a frequência entre períodos.\n\nA estatística descreve o passado. Cada sorteio é independente e todas as combinações têm a mesma chance.",
+  "@statsInfoBody": {
+    "description": "statsInfoBody"
+  },
+  "genInfoTitle": "Como funciona o gerador",
+  "@genInfoTitle": {
+    "description": "genInfoTitle"
+  },
+  "genInfoBody": "• Quantidade: jogar com mais números (até 20) aumenta a chance e também o preço da aposta.\n• Estratégia: define como as dezenas são escolhidas (quentes, frias, equilíbrio, ML, cobertura ou genético).\n• Fixos entram sempre no jogo; excluídos nunca entram.\n• O equilíbrio inteligente (em Mais) mantém soma, pares/ímpares e repetições dentro do padrão dos sorteios reais.\n\nNenhuma estratégia aumenta a probabilidade real de acerto: elas apenas organizam suas escolhas.",
+  "@genInfoBody": {
+    "description": "genInfoBody"
+  },
+  "gamesDeleteAll": "Excluir todos os jogos",
+  "@gamesDeleteAll": {
+    "description": "gamesDeleteAll"
+  },
+  "gamesDeleteAllTitle": "Excluir todos os jogos?",
+  "@gamesDeleteAllTitle": {
+    "description": "gamesDeleteAllTitle"
+  },
+  "gamesDeleteAllMessage": "{count} jogos serão removidos. Esta ação não pode ser desfeita.",
+  "@gamesDeleteAllMessage": {
+    "description": "gamesDeleteAllMessage",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mlAvgHits": "Acertos médios",
+  "@mlAvgHits": {
+    "description": "mlAvgHits"
+  },
+  "mlVsChance": "vs. acaso (9/15)",
+  "@mlVsChance": {
+    "description": "mlVsChance"
+  },
+  "statsLoading": "Carregando sorteios…",
+  "@statsLoading": {
+    "description": "statsLoading"
+  },
+  "statsNoData": "Não foi possível carregar os sorteios. Verifique sua conexão.",
+  "@statsNoData": {
+    "description": "statsNoData"
+  },
+  "gamesResultUnavailable": "Último resultado indisponível para conferir.",
+  "@gamesResultUnavailable": {
+    "description": "gamesResultUnavailable"
+  },
+  "navHome": "INÍCIO",
+  "@navHome": {
+    "description": "navHome"
+  },
+  "navGames": "JOGOS",
+  "@navGames": {
+    "description": "navGames"
+  },
+  "navAnalysis": "ANÁLISE",
+  "@navAnalysis": {
+    "description": "navAnalysis"
+  },
+  "navMore": "MAIS",
+  "@navMore": {
+    "description": "navMore"
+  },
+  "strategyMlLabel": "ML (IA)",
+  "@strategyMlLabel": {
+    "description": "strategyMlLabel"
+  },
+  "strategyGeneticLabel": "Genético",
+  "@strategyGeneticLabel": {
+    "description": "strategyGeneticLabel"
+  },
+  "strategyConservativeDesc": "Prioriza números mais sorteados (quentes)",
+  "@strategyConservativeDesc": {
+    "description": "strategyConservativeDesc"
+  },
+  "strategyBalancedDesc": "Mistura números quentes e frios",
+  "@strategyBalancedDesc": {
+    "description": "strategyBalancedDesc"
+  },
+  "strategyAggressiveDesc": "Foca em números menos sorteados (frios)",
+  "@strategyAggressiveDesc": {
+    "description": "strategyAggressiveDesc"
+  },
+  "strategyCoverageDesc": "Maximiza diversidade entre jogos",
+  "@strategyCoverageDesc": {
+    "description": "strategyCoverageDesc"
+  },
+  "strategyMlDesc": "Usa Machine Learning para prever números",
+  "@strategyMlDesc": {
+    "description": "strategyMlDesc"
+  },
+  "strategyGeneticDesc": "Evolui uma população de jogos para maximizar qualidade",
+  "@strategyGeneticDesc": {
+    "description": "strategyGeneticDesc"
+  },
+  "homeLastResultEyebrow": "CONCURSO {number} · {date}",
+  "@homeLastResultEyebrow": {
+    "description": "homeLastResultEyebrow",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "homeSeeMore": "Ver mais",
+  "@homeSeeMore": {
+    "description": "homeSeeMore"
+  },
+  "homeHotColdEyebrow": "ANÁLISE · ÚLTIMOS 25 SORTEIOS",
+  "@homeHotColdEyebrow": {
+    "description": "homeHotColdEyebrow"
+  },
+  "homeHotColdTitle": "Quentes & frios",
+  "@homeHotColdTitle": {
+    "description": "homeHotColdTitle"
+  },
+  "homeYourGamesEyebrow": "{count} JOGOS · DESLIZE",
+  "@homeYourGamesEyebrow": {
+    "description": "homeYourGamesEyebrow",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeYourGamesTitle": "Seus jogos",
+  "@homeYourGamesTitle": {
+    "description": "homeYourGamesTitle"
+  },
+  "homeSeeAll": "Ver todos",
+  "@homeSeeAll": {
+    "description": "homeSeeAll"
+  },
+  "homeStrategiesEyebrow": "ESTRATÉGIAS",
+  "@homeStrategiesEyebrow": {
+    "description": "homeStrategiesEyebrow"
+  },
+  "homeStrategiesTitle": "Padrões",
+  "@homeStrategiesTitle": {
+    "description": "homeStrategiesTitle"
+  },
+  "homeNextDrawEyebrow": "PRÓXIMO SORTEIO · {weekday} {date}",
+  "@homeNextDrawEyebrow": {
+    "description": "homeNextDrawEyebrow",
+    "placeholders": {
+      "weekday": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "homeContestTitle": "Concurso",
+  "@homeContestTitle": {
+    "description": "homeContestTitle"
+  },
+  "homeContestNumber": "nº {number}",
+  "@homeContestNumber": {
+    "description": "homeContestNumber",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "homeEstimate": "ESTIMATIVA",
+  "@homeEstimate": {
+    "description": "homeEstimate"
+  },
+  "homeCountdownIn": "EM",
+  "@homeCountdownIn": {
+    "description": "homeCountdownIn"
+  },
+  "homeStatGames": "JOGOS",
+  "@homeStatGames": {
+    "description": "homeStatGames"
+  },
+  "homeStatHits": "ACERTOS",
+  "@homeStatHits": {
+    "description": "homeStatHits"
+  },
+  "homeStatBest": "MELHOR",
+  "@homeStatBest": {
+    "description": "homeStatBest"
+  },
+  "homeCtaEyebrow": "SLOT MACHINE",
+  "@homeCtaEyebrow": {
+    "description": "homeCtaEyebrow"
+  },
+  "homeCtaLine1": "Gerar",
+  "@homeCtaLine1": {
+    "description": "homeCtaLine1"
+  },
+  "homeCtaLine2": "jogo",
+  "@homeCtaLine2": {
+    "description": "homeCtaLine2"
+  },
+  "home15Hits": "15 ACERTOS",
+  "@home15Hits": {
+    "description": "home15Hits"
+  },
+  "homePrize15": "PRÊMIO 15 PTS",
+  "@homePrize15": {
+    "description": "homePrize15"
+  },
+  "homeWinnersUnknown": "— ganhadores",
+  "@homeWinnersUnknown": {
+    "description": "homeWinnersUnknown"
+  },
+  "homeAccumulated": "Acumulou",
+  "@homeAccumulated": {
+    "description": "homeAccumulated"
+  },
+  "homeWinners": "{count, plural, =1{1 ganhador} other{{count} ganhadores}}",
+  "@homeWinners": {
+    "description": "homeWinners",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hotEyebrow": "QUENTES",
+  "@hotEyebrow": {
+    "description": "hotEyebrow"
+  },
+  "coldEyebrow": "FRIOS",
+  "@coldEyebrow": {
+    "description": "coldEyebrow"
+  },
+  "gameNumberEyebrow": "JOGO #{number}",
+  "@gameNumberEyebrow": {
+    "description": "gameNumberEyebrow",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "pointsUpper": "{count} PTS",
+  "@pointsUpper": {
+    "description": "pointsUpper",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pointsLower": "{count} pts",
+  "@pointsLower": {
+    "description": "pointsLower",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeTileConservative": "Conservador",
+  "@homeTileConservative": {
+    "description": "homeTileConservative"
+  },
+  "homeTileMl": "ML Local",
+  "@homeTileMl": {
+    "description": "homeTileMl"
+  },
+  "homeTileBalancedSub": "Equilibra ímpares/pares + soma",
+  "@homeTileBalancedSub": {
+    "description": "homeTileBalancedSub"
+  },
+  "homeTileConservativeSub": "Números mais sorteados",
+  "@homeTileConservativeSub": {
+    "description": "homeTileConservativeSub"
+  },
+  "homeTileMlSub": "Rede neural treinada",
+  "@homeTileMlSub": {
+    "description": "homeTileMlSub"
+  },
+  "homeTileCoverageSub": "Diversidade máxima",
+  "@homeTileCoverageSub": {
+    "description": "homeTileCoverageSub"
+  },
+  "gamesFilterAll": "Todos",
+  "@gamesFilterAll": {
+    "description": "gamesFilterAll"
+  },
+  "gamesFilterUnchecked": "Não conferidos",
+  "@gamesFilterUnchecked": {
+    "description": "gamesFilterUnchecked"
+  },
+  "gamesFilterChecked": "Conferidos",
+  "@gamesFilterChecked": {
+    "description": "gamesFilterChecked"
+  },
+  "gamesTabTitle": "Meus jogos",
+  "@gamesTabTitle": {
+    "description": "gamesTabTitle"
+  },
+  "gamesCheckedCount": "{count} jogos conferidos",
+  "@gamesCheckedCount": {
+    "description": "gamesCheckedCount",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gamesCheckAll": "Conferir tudo",
+  "@gamesCheckAll": {
+    "description": "gamesCheckAll"
+  },
+  "gamesCheck": "Conferir",
+  "@gamesCheck": {
+    "description": "gamesCheck"
+  },
+  "gamesRowEyebrow": "JOGO #{number} · {strategy}",
+  "@gamesRowEyebrow": {
+    "description": "gamesRowEyebrow",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "strategy": {
+        "type": "String"
+      }
+    }
+  },
+  "gamesEstimatedPrize": "Prêmio estimado · {amount}",
+  "@gamesEstimatedPrize": {
+    "description": "gamesEstimatedPrize",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "gamesEmptyTitle": "Sem jogos ainda",
+  "@gamesEmptyTitle": {
+    "description": "gamesEmptyTitle"
+  },
+  "gamesEmptySubtitle": "Toque em Gerar para começar",
+  "@gamesEmptySubtitle": {
+    "description": "gamesEmptySubtitle"
+  },
+  "statsPeriodAll": "Tudo",
+  "@statsPeriodAll": {
+    "description": "statsPeriodAll"
+  },
+  "statsPeriodCaption": "Últimos {count} concursos · até #{last}",
+  "@statsPeriodCaption": {
+    "description": "statsPeriodCaption",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "last": {
+        "type": "int"
+      }
+    }
+  },
+  "statsNoDataLoaded": "Sem dados carregados",
+  "@statsNoDataLoaded": {
+    "description": "statsNoDataLoaded"
+  },
+  "statsViewHeatmap": "Mapa de calor",
+  "@statsViewHeatmap": {
+    "description": "statsViewHeatmap"
+  },
+  "statsViewTrend": "Tendência",
+  "@statsViewTrend": {
+    "description": "statsViewTrend"
+  },
+  "statsViewFrequency": "Frequência",
+  "@statsViewFrequency": {
+    "description": "statsViewFrequency"
+  },
+  "statsExtremesEyebrow": "EXTREMOS",
+  "@statsExtremesEyebrow": {
+    "description": "statsExtremesEyebrow"
+  },
+  "statsTop5": "Top 5",
+  "@statsTop5": {
+    "description": "statsTop5"
+  },
+  "statsTrendStable": "estável",
+  "@statsTrendStable": {
+    "description": "statsTrendStable"
+  },
+  "statsHeroPrefix": "Saiu ",
+  "@statsHeroPrefix": {
+    "description": "statsHeroPrefix"
+  },
+  "statsHeroCount": "{count} de {total}",
+  "@statsHeroCount": {
+    "description": "statsHeroCount",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "statsHeroSuffix": " vezes",
+  "@statsHeroSuffix": {
+    "description": "statsHeroSuffix"
+  },
+  "statsFrequencyEyebrow": "FREQUÊNCIA",
+  "@statsFrequencyEyebrow": {
+    "description": "statsFrequencyEyebrow"
+  },
+  "statsEvolutionEyebrow": "EVOLUÇÃO",
+  "@statsEvolutionEyebrow": {
+    "description": "statsEvolutionEyebrow"
+  },
+  "statsRankingEyebrow": "RANKING",
+  "@statsRankingEyebrow": {
+    "description": "statsRankingEyebrow"
+  },
+  "genEyebrow": "GERADOR",
+  "@genEyebrow": {
+    "description": "genEyebrow"
+  },
+  "genTitle": "Novo jogo",
+  "@genTitle": {
+    "description": "genTitle"
+  },
+  "genHowManyNumbers": "QUANTOS NÚMEROS",
+  "@genHowManyNumbers": {
+    "description": "genHowManyNumbers"
+  },
+  "genPricier": "+ chance · + caro",
+  "@genPricier": {
+    "description": "genPricier"
+  },
+  "genStrategyEyebrow": "ESTRATÉGIA",
+  "@genStrategyEyebrow": {
+    "description": "genStrategyEyebrow"
+  },
+  "genSpinEyebrow": "{count} NÚMEROS · {strategy}",
+  "@genSpinEyebrow": {
+    "description": "genSpinEyebrow",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "strategy": {
+        "type": "String"
+      }
+    }
+  },
+  "genFiltersEyebrow": "FILTROS",
+  "@genFiltersEyebrow": {
+    "description": "genFiltersEyebrow"
+  },
+  "genFiltersSummary": "{fixed} fixos · {excluded} excluídos",
+  "@genFiltersSummary": {
+    "description": "genFiltersSummary",
+    "placeholders": {
+      "fixed": {
+        "type": "int"
+      },
+      "excluded": {
+        "type": "int"
+      }
+    }
+  },
+  "detailTicketEyebrow": "LOTOFÁCIL · TICKET",
+  "@detailTicketEyebrow": {
+    "description": "detailTicketEyebrow"
+  },
+  "detailOdds": "ÍMPARES",
+  "@detailOdds": {
+    "description": "detailOdds"
+  },
+  "detailEvens": "PARES",
+  "@detailEvens": {
+    "description": "detailEvens"
+  },
+  "detailSum": "SOMA",
+  "@detailSum": {
+    "description": "detailSum"
+  },
+  "detailContestEyebrow": "CONCURSO {number}",
+  "@detailContestEyebrow": {
+    "description": "detailContestEyebrow",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "detailPoints": "{count} pontos",
+  "@detailPoints": {
+    "description": "detailPoints",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "detailYouWon": "VOCÊ GANHOU",
+  "@detailYouWon": {
+    "description": "detailYouWon"
+  },
+  "detailQualityEyebrow": "QUALIDADE DO JOGO",
+  "@detailQualityEyebrow": {
+    "description": "detailQualityEyebrow"
+  },
+  "detailOddEvenDistribution": "Distribuição ímpares/pares",
+  "@detailOddEvenDistribution": {
+    "description": "detailOddEvenDistribution"
+  },
+  "detailSumInRange": "Soma na faixa ideal",
+  "@detailSumInRange": {
+    "description": "detailSumInRange"
+  },
+  "detailStatisticalAlignment": "Alinhamento estatístico",
+  "@detailStatisticalAlignment": {
+    "description": "detailStatisticalAlignment"
+  },
+  "detailPatternConformity": "Conformidade de padrões",
+  "@detailPatternConformity": {
+    "description": "detailPatternConformity"
+  },
+  "detailBalancedAll": "Equilibrado em todos os critérios.",
+  "@detailBalancedAll": {
+    "description": "detailBalancedAll"
+  },
+  "detailWeakest": "Ponto mais fraco: {criterion}.",
+  "@detailWeakest": {
+    "description": "detailWeakest",
+    "placeholders": {
+      "criterion": {
+        "type": "String"
+      }
+    }
+  },
+  "qualityExcellent": "Excelente",
+  "@qualityExcellent": {
+    "description": "qualityExcellent"
+  },
+  "qualityVeryGood": "Muito Bom",
+  "@qualityVeryGood": {
+    "description": "qualityVeryGood"
+  },
+  "qualityGood": "Bom",
+  "@qualityGood": {
+    "description": "qualityGood"
+  },
+  "qualityFair": "Regular",
+  "@qualityFair": {
+    "description": "qualityFair"
+  },
+  "qualityLow": "Baixo",
+  "@qualityLow": {
+    "description": "qualityLow"
+  },
+  "cmpHeaderEyebrow": "COMPARAÇÃO · JOGO #{number}",
+  "@cmpHeaderEyebrow": {
+    "description": "cmpHeaderEyebrow",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "cmpYourNumbers": "SEUS NÚMEROS",
+  "@cmpYourNumbers": {
+    "description": "cmpYourNumbers"
+  },
+  "cmpNoDraws": "Nenhum sorteio carregado",
+  "@cmpNoDraws": {
+    "description": "cmpNoDraws"
+  },
+  "cmpCheckConnection": "Verifique sua conexão e tente novamente.",
+  "@cmpCheckConnection": {
+    "description": "cmpCheckConnection"
+  },
+  "cmpDrawsEyebrow": "SORTEIOS",
+  "@cmpDrawsEyebrow": {
+    "description": "cmpDrawsEyebrow"
+  },
+  "cmpSortMostPoints": "Mais pontos",
+  "@cmpSortMostPoints": {
+    "description": "cmpSortMostPoints"
+  },
+  "cmpSortRecent": "Recentes",
+  "@cmpSortRecent": {
+    "description": "cmpSortRecent"
+  },
+  "cmpHistoricalPerformance": "DESEMPENHO HISTÓRICO",
+  "@cmpHistoricalPerformance": {
+    "description": "cmpHistoricalPerformance"
+  },
+  "cmpAverage": "MÉDIA",
+  "@cmpAverage": {
+    "description": "cmpAverage"
+  },
+  "cmpWorst": "PIOR",
+  "@cmpWorst": {
+    "description": "cmpWorst"
+  },
+  "cmpBestContest": "Melhor: concurso #{number} ({points} pontos)",
+  "@cmpBestContest": {
+    "description": "cmpBestContest",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "cmpPrizeTiers": "FAIXAS PREMIADAS",
+  "@cmpPrizeTiers": {
+    "description": "cmpPrizeTiers"
+  },
+  "cmpWinningContests": "CONCURSOS PREMIADOS",
+  "@cmpWinningContests": {
+    "description": "cmpWinningContests"
+  },
+  "cmpCountOf": "{count} de {total}",
+  "@cmpCountOf": {
+    "description": "cmpCountOf",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "cmpTotalPrize": "PRÊMIO TOTAL",
+  "@cmpTotalPrize": {
+    "description": "cmpTotalPrize"
+  },
+  "cmpPtsUnit": "pts",
+  "@cmpPtsUnit": {
+    "description": "cmpPtsUnit"
+  },
+  "cmpNoPrize": "Sem prêmio",
+  "@cmpNoPrize": {
+    "description": "cmpNoPrize"
+  },
+  "splashTagline": "SUA SORTE, CALCULADA",
+  "@splashTagline": {
+    "description": "splashTagline"
+  },
+  "mlLoadError": "Erro ao carregar dados: {error}",
+  "@mlLoadError": {
+    "description": "mlLoadError",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "mlBestWorstPrecision": "Melhor/Pior Precisão",
+  "@mlBestWorstPrecision": {
+    "description": "mlBestWorstPrecision"
+  },
+  "mlMoreEvaluations": "... e mais {count} avaliações",
+  "@mlMoreEvaluations": {
+    "description": "mlMoreEvaluations",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mlHitsOf15": "{count}/15 acertos",
+  "@mlHitsOf15": {
+    "description": "mlHitsOf15",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mlTop15Predicted": "Top 15 Previstos",
+  "@mlTop15Predicted": {
+    "description": "mlTop15Predicted"
+  },
+  "mlClearHistoryConfirm": "Tem certeza que deseja limpar todo o histórico de performance?",
+  "@mlClearHistoryConfirm": {
+    "description": "mlClearHistoryConfirm"
+  },
+  "patternsTopN": "Top {count} Predições",
+  "@patternsTopN": {
+    "description": "patternsTopN",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "patternsPredictedNumbers": "Números Previstos",
+  "@patternsPredictedNumbers": {
+    "description": "patternsPredictedNumbers"
+  },
+  "patternsReason": "Razão",
+  "@patternsReason": {
+    "description": "patternsReason"
+  },
+  "patternReasonSequence": "Sequência frequente ({count}x) com números em alta",
+  "@patternReasonSequence": {
+    "description": "patternReasonSequence",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "patternReasonCluster": "Cluster frequente ({count}x) com números em alta",
+  "@patternReasonCluster": {
+    "description": "patternReasonCluster",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "patternReasonPair": "Par frequente ({count}x) com números em alta",
+  "@patternReasonPair": {
+    "description": "patternReasonPair",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "corrLoadStatsHint": "Carregue estatísticas para ver\nanálises de correlação",
+  "@corrLoadStatsHint": {
+    "description": "corrLoadStatsHint"
+  },
+  "corrAntiCorrelated": "Números Anti-Correlacionados",
+  "@corrAntiCorrelated": {
+    "description": "corrAntiCorrelated"
+  },
+  "corrNoneForNumber": "Nenhuma correlação significativa encontrada\npara o número {number}",
+  "@corrNoneForNumber": {
+    "description": "corrNoneForNumber",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "corrCorrelationValue": "Correlação: {value}%",
+  "@corrCorrelationValue": {
+    "description": "corrCorrelationValue",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "corrCoOccurrencesValue": "Co-ocorrências: {count}x",
+  "@corrCoOccurrencesValue": {
+    "description": "corrCoOccurrencesValue",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "corrCorrelationLower": "correlação",
+  "@corrCorrelationLower": {
+    "description": "corrCorrelationLower"
+  },
+  "corrCoOccurrences": "Co-ocorrências",
+  "@corrCoOccurrences": {
+    "description": "corrCoOccurrences"
+  },
+  "scWinsPercent": "{rate}% vitórias",
+  "@scWinsPercent": {
+    "description": "scWinsPercent",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "ptsValue": "{value} pts",
+  "@ptsValue": {
+    "description": "ptsValue",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "scWinningGamesCount": "{count} jogos premiados (11+ pontos)",
+  "@scWinningGamesCount": {
+    "description": "scWinningGamesCount",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scCheckedGames": "Jogos Conferidos",
+  "@scCheckedGames": {
+    "description": "scCheckedGames"
+  },
+  "scWinningGames": "Jogos Premiados",
+  "@scWinningGames": {
+    "description": "scWinningGames"
+  },
+  "scPointsDistEntry": "{points} pts: {count}x",
+  "@scPointsDistEntry": {
+    "description": "scPointsDistEntry",
+    "placeholders": {
+      "points": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "exportAvailableCount": "{count} jogos disponíveis para exportação",
+  "@exportAvailableCount": {
+    "description": "exportAvailableCount",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "exportShareText": "Meus jogos da Lotofácil",
+  "@exportShareText": {
+    "description": "exportShareText"
+  },
+  "qrShareText": "QR Code do meu jogo da Lotofácil",
+  "@qrShareText": {
+    "description": "qrShareText"
+  },
+  "qrShareError": "Erro ao compartilhar QR code: {error}",
+  "@qrShareError": {
+    "description": "qrShareError",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "qrDialogTitle": "QR Code do Jogo",
+  "@qrDialogTitle": {
+    "description": "qrDialogTitle"
+  },
+  "qrGameWithNumbers": "Jogo com {count} números",
+  "@qrGameWithNumbers": {
+    "description": "qrGameWithNumbers",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gamesCountLabel": "{count, plural, =1{1 JOGO} other{{count} JOGOS}}",
+  "@gamesCountLabel": {
+    "description": "gamesCountLabel",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gamesSortDate": "Data",
+  "@gamesSortDate": {
+    "description": "gamesSortDate"
+  },
+  "gamesSortPoints": "Pontos",
+  "@gamesSortPoints": {
+    "description": "gamesSortPoints"
+  },
+  "statsPatternsEyebrow": "PADRÕES OBSERVADOS",
+  "@statsPatternsEyebrow": {
+    "description": "statsPatternsEyebrow"
+  },
+  "statsDistributionTitle": "Distribuição",
+  "@statsDistributionTitle": {
+    "description": "statsDistributionTitle"
+  },
+  "statsOddEvenTitle": "Ímpares vs pares",
+  "@statsOddEvenTitle": {
+    "description": "statsOddEvenTitle"
+  },
+  "statsOdds": "Ímpares",
+  "@statsOdds": {
+    "description": "statsOdds"
+  },
+  "statsEvens": "Pares",
+  "@statsEvens": {
+    "description": "statsEvens"
+  },
+  "statsPerDrawAverage": "Média por sorteio",
+  "@statsPerDrawAverage": {
+    "description": "statsPerDrawAverage"
+  },
+  "statsSumTitle": "Soma dos 15 números",
+  "@statsSumTitle": {
+    "description": "statsSumTitle"
+  },
+  "statsMin": "Mínima",
+  "@statsMin": {
+    "description": "statsMin"
+  },
+  "statsAverage": "Média",
+  "@statsAverage": {
+    "description": "statsAverage"
+  },
+  "statsMax": "Máxima",
+  "@statsMax": {
+    "description": "statsMax"
+  },
+  "statsIdealRange": "Faixa ideal: {min}–{max}",
+  "@statsIdealRange": {
+    "description": "statsIdealRange",
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "statsDecadesTitle": "Décadas",
+  "@statsDecadesTitle": {
+    "description": "statsDecadesTitle"
+  },
+  "statsPerRangeAverage": "Média de números por faixa",
+  "@statsPerRangeAverage": {
+    "description": "statsPerRangeAverage"
+  },
+  "detailQrCode": "QR Code",
+  "@detailQrCode": {
+    "description": "detailQrCode"
+  },
+  "homeSeeEverything": "Ver tudo",
+  "@homeSeeEverything": {
+    "description": "homeSeeEverything"
+  },
+  "moreSyncResults": "Sincronizar resultados",
+  "@moreSyncResults": {
+    "description": "moreSyncResults"
+  },
+  "moreSyncDone": "Resultados atualizados até o concurso {contest}.",
+  "@moreSyncDone": {
+    "description": "moreSyncDone",
+    "placeholders": {
+      "contest": {
+        "type": "int"
+      }
+    }
+  },
+  "moreDeleteAll": "Apagar tudo",
+  "@moreDeleteAll": {
+    "description": "moreDeleteAll"
+  },
+  "moreScanTicket": "Ler recibo da lotérica",
+  "@moreScanTicket": {
+    "description": "moreScanTicket"
+  },
+  "ticketEyebrow": "LOTÉRICA",
+  "@ticketEyebrow": {
+    "description": "ticketEyebrow"
+  },
+  "ticketTitle": "Ler recibo",
+  "@ticketTitle": {
+    "description": "ticketTitle"
+  },
+  "ticketIntroTitle": "Importe seu jogo da lotérica",
+  "@ticketIntroTitle": {
+    "description": "ticketIntroTitle"
+  },
+  "ticketIntroBody": "Fotografe o recibo inteiro, com boa luz e sem dobras. O app lê o QR code e as dezenas impressas no próprio aparelho — nada é enviado para a internet. Depois é só conferir e salvar.",
+  "@ticketIntroBody": {
+    "description": "ticketIntroBody"
+  },
+  "ticketTakePhoto": "Fotografar recibo",
+  "@ticketTakePhoto": {
+    "description": "ticketTakePhoto"
+  },
+  "ticketFromGallery": "Escolher da galeria",
+  "@ticketFromGallery": {
+    "description": "ticketFromGallery"
+  },
+  "ticketReading": "Lendo recibo…",
+  "@ticketReading": {
+    "description": "ticketReading"
+  },
+  "ticketNotLotofacil": "Este recibo não é da Lotofácil.",
+  "@ticketNotLotofacil": {
+    "description": "ticketNotLotofacil"
+  },
+  "ticketReadAnother": "Ler outro recibo",
+  "@ticketReadAnother": {
+    "description": "ticketReadAnother"
+  },
+  "ticketNoQr": "QR CODE NÃO LIDO · CONCURSO NÃO IDENTIFICADO",
+  "@ticketNoQr": {
+    "description": "ticketNoQr"
+  },
+  "ticketContest": "CONCURSO {contest}",
+  "@ticketContest": {
+    "description": "ticketContest",
+    "placeholders": {
+      "contest": {
+        "type": "int"
+      }
+    }
+  },
+  "ticketContestRange": "CONCURSOS {first}–{last}",
+  "@ticketContestRange": {
+    "description": "ticketContestRange",
+    "placeholders": {
+      "first": {
+        "type": "int"
+      },
+      "last": {
+        "type": "int"
+      }
+    }
+  },
+  "ticketReviewHint": "Confira as dezenas com o recibo antes de salvar. Toque em um número para corrigir.",
+  "@ticketReviewHint": {
+    "description": "ticketReviewHint"
+  },
+  "ticketNoNumbers": "Não consegui ler as dezenas. Marque-as na grade abaixo ou tente outra foto.",
+  "@ticketNoNumbers": {
+    "description": "ticketNoNumbers"
+  },
+  "ticketGameLabel": "JOGO {label}",
+  "@ticketGameLabel": {
+    "description": "ticketGameLabel",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "ticketAddGame": "Adicionar jogo",
+  "@ticketAddGame": {
+    "description": "ticketAddGame"
+  },
+  "ticketInvalidCount": "Cada jogo precisa ter de 15 a 20 números.",
+  "@ticketInvalidCount": {
+    "description": "ticketInvalidCount"
+  },
+  "ticketSave": "{count, plural, =1{Salvar jogo} other{Salvar {count} jogos}}",
+  "@ticketSave": {
+    "description": "ticketSave",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ticketSaved": "{count, plural, =1{1 jogo importado} other{{count} jogos importados}}",
+  "@ticketSaved": {
+    "description": "ticketSaved",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ticketSavedChecked": "{count, plural, =1{1 jogo importado} other{{count} jogos importados}} e conferido(s) no concurso {contest}",
+  "@ticketSavedChecked": {
+    "description": "ticketSavedChecked",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "contest": {
+        "type": "int"
+      }
+    }
+  },
+  "ticketNothingNew": "Esses jogos já estão salvos.",
+  "@ticketNothingNew": {
+    "description": "ticketNothingNew"
   }
 }

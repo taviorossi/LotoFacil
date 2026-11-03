@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import '../services/locale_preference.dart';
 
 class LocaleProvider with ChangeNotifier {
-  static const String _localeKey = 'locale_preference';
   Locale _locale = const Locale('pt');
 
   Locale get locale => _locale;
@@ -13,10 +12,9 @@ class LocaleProvider with ChangeNotifier {
 
   Future<void> _loadLocalePreference() async {
     try {
-      final prefs = await SharedPreferences.getInstance();
-      final localeString = prefs.getString(_localeKey);
-      if (localeString != null) {
-        _locale = Locale(localeString);
+      final loaded = await LocalePreference.load();
+      if (loaded != _locale) {
+        _locale = loaded;
         notifyListeners();
       }
     } catch (e) {
@@ -29,8 +27,7 @@ class LocaleProvider with ChangeNotifier {
     _locale = locale;
     notifyListeners();
     try {
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setString(_localeKey, locale.languageCode);
+      await LocalePreference.save(locale);
     } catch (e) {
       debugPrint('Erro ao salvar preferência de idioma: $e');
     }

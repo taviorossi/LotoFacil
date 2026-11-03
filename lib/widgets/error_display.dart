@@ -21,7 +21,7 @@ class ErrorDisplay extends StatelessWidget {
     required BuildContext context,
     VoidCallback? onRetry,
   }) {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
     return ErrorDisplay(
       message: l10n.noConnection,
       icon: Icons.wifi_off,
@@ -35,7 +35,7 @@ class ErrorDisplay extends StatelessWidget {
     required BuildContext context,
     VoidCallback? onRetry,
   }) {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
     return ErrorDisplay(
       message: l10n.connectionTimeout,
       icon: Icons.timer_off,
@@ -49,7 +49,7 @@ class ErrorDisplay extends StatelessWidget {
     required BuildContext context,
     VoidCallback? onRetry,
   }) {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
     return ErrorDisplay(
       message: l10n.errorLoadingData,
       icon: Icons.error_outline,
@@ -91,7 +91,7 @@ class ErrorDisplay extends StatelessWidget {
             Semantics(
               header: true,
               child: Text(
-                l10n?.error ?? 'Erro',
+                l10n.error,
                 textAlign: TextAlign.center,
                 style: theme.textTheme.titleLarge?.copyWith(
                   color: theme.colorScheme.onSurface.withValues(alpha: 0.87),
@@ -121,7 +121,7 @@ class ErrorDisplay extends StatelessWidget {
               FilledButton.icon(
                 onPressed: onRetry,
                 icon: const Icon(Icons.refresh, size: 20),
-                label: Text(retryLabel ?? l10n?.tryAgain ?? 'Tentar Novamente'),
+                label: Text(retryLabel ?? l10n.tryAgain),
                 style: FilledButton.styleFrom(
                   backgroundColor: theme.colorScheme.error,
                   foregroundColor: theme.colorScheme.onError,

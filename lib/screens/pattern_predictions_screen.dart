@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../l10n/app_localizations.dart';
 import '../providers/statistics_provider.dart';
 import '../services/pattern_predictor.dart';
 import '../services/pattern_analyzer.dart';
@@ -15,15 +16,16 @@ class PatternPredictionsScreen extends StatefulWidget {
 class _PatternPredictionsScreenState extends State<PatternPredictionsScreen> {
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Predições de Padrões'),
+        title: Text(l10n.patternPredictionsTitle),
         actions: [
           IconButton(
             icon: const Icon(Icons.refresh),
             onPressed: () {
               HapticService.lightImpact();
-              setState(() {});
+              context.read<StatisticsProvider>().loadStatistics();
             },
           ),
         ],
@@ -44,14 +46,14 @@ class _PatternPredictionsScreenState extends State<PatternPredictionsScreen> {
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    'Dados insuficientes',
+                    l10n.patternsInsufficientData,
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                           color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6),
                         ),
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'São necessários pelo menos 10 resultados\nhistóricos para gerar predições',
+                    l10n.patternsInsufficientDataSubtitle,
                     textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                           color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
@@ -68,7 +70,7 @@ class _PatternPredictionsScreenState extends State<PatternPredictionsScreen> {
           if (predictions.isEmpty) {
             return Center(
               child: Text(
-                'Nenhuma predição disponível',
+                l10n.patternsNoPredictions,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
                     ),
@@ -77,9 +79,7 @@ class _PatternPredictionsScreenState extends State<PatternPredictionsScreen> {
           }
 
           return RefreshIndicator(
-            onRefresh: () async {
-              setState(() {});
-            },
+            onRefresh: provider.loadStatistics,
             child: SingleChildScrollView(
               padding: const EdgeInsets.all(16),
               child: Column(
@@ -98,7 +98,7 @@ class _PatternPredictionsScreenState extends State<PatternPredictionsScreen> {
                           const SizedBox(width: 12),
                           Expanded(
                             child: Text(
-                              'Padrões previstos para o próximo sorteio baseados em análise histórica e tendências',
+                              l10n.patternsDescriptionShort,
                               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                                     color: Theme.of(context).colorScheme.onPrimaryContainer,
                                   ),
@@ -110,7 +110,7 @@ class _PatternPredictionsScreenState extends State<PatternPredictionsScreen> {
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    'Top ${predictions.length} Predições',
+                    l10n.patternsTopN(predictions.length),
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                           fontWeight: FontWeight.bold,
                         ),
@@ -126,7 +126,21 @@ class _PatternPredictionsScreenState extends State<PatternPredictionsScreen> {
     );
   }
 
+  /// Localized explanation; falls back to the predictor's own text.
+  String _reason(AppLocalizations l10n, PatternPrediction pred) {
+    if (pred.frequency <= 0) return pred.reason;
+    switch (pred.type) {
+      case PatternType.sequence:
+        return l10n.patternReasonSequence(pred.frequency);
+      case PatternType.cluster:
+        return l10n.patternReasonCluster(pred.frequency);
+      case PatternType.pair:
+        return l10n.patternReasonPair(pred.frequency);
+    }
+  }
+
   Widget _buildPredictionCard(BuildContext context, PatternPrediction pred) {
+    final l10n = AppLocalizations.of(context);
     final confidenceColor = pred.confidence >= 0.7
         ? Colors.green
         : pred.confidence >= 0.4
@@ -140,10 +154,10 @@ class _PatternPredictionsScreenState extends State<PatternPredictionsScreen> {
             : Icons.compare_arrows;
 
     final typeLabel = pred.type == PatternType.sequence
-        ? 'Sequência'
+        ? l10n.patternTypeSequence
         : pred.type == PatternType.cluster
-            ? 'Cluster'
-            : 'Par';
+            ? l10n.patternTypeCluster
+            : l10n.patternTypePair;
 
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
@@ -197,7 +211,7 @@ class _PatternPredictionsScreenState extends State<PatternPredictionsScreen> {
               ),
               const SizedBox(height: 8),
               Text(
-                pred.reason,
+                _reason(l10n, pred),
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
                       color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6),
                       fontStyle: FontStyle.italic,
@@ -247,6 +261,7 @@ class _PatternPredictionsScreenState extends State<PatternPredictionsScreen> {
 
   void _showPredictionDetails(BuildContext context, PatternPrediction pred) {
     HapticService.lightImpact();
+    final l10n = AppLocalizations.of(context);
     final confidenceColor = pred.confidence >= 0.7
         ? Colors.green
         : pred.confidence >= 0.4
@@ -269,10 +284,10 @@ class _PatternPredictionsScreenState extends State<PatternPredictionsScreen> {
             const SizedBox(width: 8),
             Text(
               pred.type == PatternType.sequence
-                  ? 'Sequência'
+                  ? l10n.patternTypeSequence
                   : pred.type == PatternType.cluster
-                      ? 'Cluster'
-                      : 'Par',
+                      ? l10n.patternTypeCluster
+                      : l10n.patternTypePair,
             ),
           ],
         ),
@@ -281,15 +296,15 @@ class _PatternPredictionsScreenState extends State<PatternPredictionsScreen> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _buildDetailRow('Confiança', '${(pred.confidence * 100).toStringAsFixed(2)}%'),
-              _buildDetailRow('Tipo', pred.type == PatternType.sequence
-                  ? 'Sequência'
+              _buildDetailRow(l10n.confidence2, '${(pred.confidence * 100).toStringAsFixed(2)}%'),
+              _buildDetailRow(l10n.typeLabel, pred.type == PatternType.sequence
+                  ? l10n.patternTypeSequence
                   : pred.type == PatternType.cluster
-                      ? 'Cluster'
-                      : 'Par'),
+                      ? l10n.patternTypeCluster
+                      : l10n.patternTypePair),
               const Divider(),
               Text(
-                'Números Previstos',
+                l10n.patternsPredictedNumbers,
                 style: Theme.of(context).textTheme.titleSmall?.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
@@ -302,14 +317,14 @@ class _PatternPredictionsScreenState extends State<PatternPredictionsScreen> {
               ),
               const Divider(),
               Text(
-                'Razão',
+                l10n.patternsReason,
                 style: Theme.of(context).textTheme.titleSmall?.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
               ),
               const SizedBox(height: 4),
               Text(
-                pred.reason,
+                _reason(l10n, pred),
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7),
                     ),
@@ -320,7 +335,7 @@ class _PatternPredictionsScreenState extends State<PatternPredictionsScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Fechar'),
+            child: Text(l10n.close),
           ),
         ],
       ),

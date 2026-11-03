@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/game_provider.dart';
+import '../providers/statistics_provider.dart';
 import '../models/lottery_result.dart';
 import '../services/lottery_api_service.dart';
 import '../services/haptic_service.dart';
@@ -29,16 +30,16 @@ class _ContestSelectorScreenState extends State<ContestSelectorScreen> {
     }
     if (error.contains('NetworkException') || error.contains('ApiException')) {
       if (error.contains('conexão') || error.contains('internet')) {
-        return l10n?.noConnection ?? 'Sem conexão com a internet';
+        return l10n.noConnection;
       }
       if (error.contains('Timeout') || error.contains('tempo')) {
-        return l10n?.connectionTimeout ?? 'Tempo de conexão esgotado';
+        return l10n.connectionTimeout;
       }
-      return l10n?.errorLoadingData ?? 'Erro ao buscar dados';
+      return l10n.errorLoadingData;
     }
     if (error.contains('Exception')) {
       final message = error.split(':').last.trim();
-      return message.isEmpty ? (l10n?.anErrorOccurred ?? 'Ocorreu um erro') : message;
+      return message.isEmpty ? l10n.anErrorOccurred : message;
     }
     return error.replaceAll('Exception:', '').replaceAll('Error:', '').trim();
   }
@@ -46,40 +47,59 @@ class _ContestSelectorScreenState extends State<ContestSelectorScreen> {
   @override
   void initState() {
     super.initState();
-    _loadContests();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _loadContests());
   }
 
-  Future<void> _loadContests() async {
+  static const _contestCount = 21;
+
+  Future<void> _loadContests({bool refresh = false}) async {
     setState(() {
       _isLoading = true;
       _error = null;
     });
 
+    // The statistics already hold the recent draws; reuse them instead of
+    // fetching 21 contests one by one.
+    final stats = context.read<StatisticsProvider>();
+    if (refresh || !stats.hasData) await stats.loadStatistics();
+    if (!mounted) return;
+    if (stats.hasData) {
+      setState(() {
+        _contests = stats.historicalResults.take(_contestCount).toList();
+        _isLoading = false;
+      });
+      return;
+    }
+
     try {
       final latest = await _apiService.getLatestResult();
       if (latest != null) {
         final contests = <LotteryResult>[latest];
-        for (int i = 1; i <= 20; i++) {
+        for (int i = 1; i < _contestCount; i++) {
           final contest =
               await _apiService.getResultByNumber(latest.number - i);
+          if (!mounted) return;
           if (contest != null) {
             contests.add(contest);
           } else {
             break;
           }
         }
+        if (!mounted) return;
         setState(() {
           _contests = contests;
           _isLoading = false;
         });
       } else {
+        if (!mounted) return;
         final l10n = AppLocalizations.of(context);
         setState(() {
-          _error = l10n?.couldNotLoadContests ?? 'Não foi possível carregar os concursos';
+          _error = l10n.couldNotLoadContests;
           _isLoading = false;
         });
       }
     } catch (e) {
+      if (!mounted) return;
       setState(() {
         _error = _simplifyError(e.toString(), context);
         _isLoading = false;
@@ -92,13 +112,13 @@ class _ContestSelectorScreenState extends State<ContestSelectorScreen> {
     final l10n = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n?.selectContest ?? 'Selecionar Concurso'),
+        title: Text(l10n.selectContest),
         actions: [
           IconButton(
             icon: const Icon(Icons.refresh),
             onPressed: () {
               HapticService.lightImpact();
-              _loadContests();
+              _loadContests(refresh: true);
             },
           ),
         ],
@@ -142,7 +162,7 @@ class _ContestSelectorScreenState extends State<ContestSelectorScreen> {
                               ),
                             ),
                             title: Text(
-                              l10n?.contest(contest.number) ?? 'Concurso ${contest.number}',
+                              l10n.contest(contest.number),
                               style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                                     fontWeight: FontWeight.w600,
                                     color: Theme.of(context).colorScheme.onSurface,
@@ -176,7 +196,7 @@ class _ContestSelectorScreenState extends State<ContestSelectorScreen> {
     Navigator.pop(context);
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(l10n?.checkWithContest(contest.number) ?? 'Jogos conferidos com concurso ${contest.number}'),
+        content: Text(l10n.checkWithContest(contest.number)),
       ),
     );
   }

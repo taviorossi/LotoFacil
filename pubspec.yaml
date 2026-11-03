@@ -27,26 +27,23 @@ dependencies:
   package_info_plus: ^9.0.0
   fl_chart: ^0.66.0
   file_picker: ^8.1.0
+  google_fonts: ^6.2.1
+  image_picker: ^1.2.4
+  google_mlkit_text_recognition: ^0.16.0
+  google_mlkit_barcode_scanning: ^0.15.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^2.0.0
+  flutter_lints: ^5.0.0
   flutter_launcher_icons: ^0.13.1
 
 flutter:
   uses-material-design: true
   generate: true
-  
+
   assets:
     - assets/icon/
-
-flutter_intl:
-  enabled: true
-  class_name: AppLocalizations
-  main_locale: pt
-  arb_dir: lib/l10n
-  output_dir: lib/generated
 
 flutter_launcher_icons:
   android: true

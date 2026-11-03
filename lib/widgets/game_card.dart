@@ -177,6 +177,7 @@ class GameCard extends StatelessWidget {
                               await stats.loadStatistics();
                             }
                             
+                            if (!context.mounted) return;
                             if (stats.latestResult != null) {
                               Provider.of<GameProvider>(context, listen: false)
                                   .checkGame(index, stats.latestResult!);

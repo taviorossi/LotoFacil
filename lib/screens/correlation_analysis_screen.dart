@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../l10n/app_localizations.dart';
 import '../providers/statistics_provider.dart';
 import '../services/correlation_analyzer.dart';
 import '../services/haptic_service.dart';
@@ -17,9 +18,10 @@ class _CorrelationAnalysisScreenState extends State<CorrelationAnalysisScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Análise de Correlação'),
+        title: Text(l10n.correlationAnalysisTitle),
         actions: [
           PopupMenuButton<String>(
             onSelected: (value) {
@@ -27,8 +29,8 @@ class _CorrelationAnalysisScreenState extends State<CorrelationAnalysisScreen> {
               HapticService.selectionClick();
             },
             itemBuilder: (context) => [
-              const PopupMenuItem(value: 'pairs', child: Text('Pares')),
-              const PopupMenuItem(value: 'triplets', child: Text('Triplas')),
+              PopupMenuItem(value: 'pairs', child: Text(l10n.pairs)),
+              PopupMenuItem(value: 'triplets', child: Text(l10n.triplets)),
             ],
             child: const Icon(Icons.more_vert),
           ),
@@ -50,14 +52,14 @@ class _CorrelationAnalysisScreenState extends State<CorrelationAnalysisScreen> {
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    'Nenhum dado disponível',
+                    l10n.noDataAvailable,
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                           color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6),
                         ),
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Carregue estatísticas para ver\nanálises de correlação',
+                    l10n.corrLoadStatsHint,
                     textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                           color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
@@ -77,6 +79,7 @@ class _CorrelationAnalysisScreenState extends State<CorrelationAnalysisScreen> {
   }
 
   Widget _buildPairsView(BuildContext context, StatisticsProvider provider) {
+    final l10n = AppLocalizations.of(context);
     final analyzer = provider.correlationAnalyzer;
     final results = provider.historicalResults;
     final significantCorrelations = analyzer.getSignificantCorrelations(results);
@@ -91,7 +94,7 @@ class _CorrelationAnalysisScreenState extends State<CorrelationAnalysisScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Selecione um número',
+                  l10n.selectNumber,
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.bold,
                       ),
@@ -129,10 +132,11 @@ class _CorrelationAnalysisScreenState extends State<CorrelationAnalysisScreen> {
   }
 
   Widget _buildAllCorrelations(BuildContext context, List<NumberCorrelation> correlations) {
+    final l10n = AppLocalizations.of(context);
     if (correlations.isEmpty) {
       return Center(
         child: Text(
-          'Nenhuma correlação significativa encontrada',
+          l10n.correlationNoSignificant,
           style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                 color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
               ),
@@ -144,7 +148,7 @@ class _CorrelationAnalysisScreenState extends State<CorrelationAnalysisScreen> {
       padding: const EdgeInsets.symmetric(horizontal: 16),
       children: [
         Text(
-          'Correlações Significativas',
+          l10n.correlationSignificantTitle,
           style: Theme.of(context).textTheme.titleLarge?.copyWith(
                 fontWeight: FontWeight.bold,
               ),
@@ -160,6 +164,7 @@ class _CorrelationAnalysisScreenState extends State<CorrelationAnalysisScreen> {
     StatisticsProvider provider,
     int number,
   ) {
+    final l10n = AppLocalizations.of(context);
     final analyzer = provider.correlationAnalyzer;
     final results = provider.historicalResults;
     final correlated = analyzer.getCorrelatedNumbers(results, number);
@@ -169,7 +174,7 @@ class _CorrelationAnalysisScreenState extends State<CorrelationAnalysisScreen> {
       padding: const EdgeInsets.symmetric(horizontal: 16),
       children: [
         if (correlated.isNotEmpty) ...[
-          _buildSectionHeader(context, 'Números Correlacionados', Colors.green),
+          _buildSectionHeader(context, l10n.correlationCorrelatedNumbers, Colors.green),
           const SizedBox(height: 8),
           Wrap(
             spacing: 8,
@@ -179,7 +184,7 @@ class _CorrelationAnalysisScreenState extends State<CorrelationAnalysisScreen> {
           const SizedBox(height: 16),
         ],
         if (antiCorrelated.isNotEmpty) ...[
-          _buildSectionHeader(context, 'Números Anti-Correlacionados', Colors.red),
+          _buildSectionHeader(context, l10n.corrAntiCorrelated, Colors.red),
           const SizedBox(height: 8),
           Wrap(
             spacing: 8,
@@ -193,7 +198,7 @@ class _CorrelationAnalysisScreenState extends State<CorrelationAnalysisScreen> {
             child: Padding(
               padding: const EdgeInsets.all(32.0),
               child: Text(
-                'Nenhuma correlação significativa encontrada\npara o número $number',
+                l10n.corrNoneForNumber(number),
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
@@ -206,6 +211,7 @@ class _CorrelationAnalysisScreenState extends State<CorrelationAnalysisScreen> {
   }
 
   Widget _buildTripletsView(BuildContext context, StatisticsProvider provider) {
+    final l10n = AppLocalizations.of(context);
     final analyzer = provider.correlationAnalyzer;
     final results = provider.historicalResults;
     final topTriplets = analyzer.getTopTripletCorrelations(results, topCount: 20);
@@ -213,7 +219,7 @@ class _CorrelationAnalysisScreenState extends State<CorrelationAnalysisScreen> {
     if (topTriplets.isEmpty) {
       return Center(
         child: Text(
-          'Nenhuma tripla correlacionada encontrada',
+          l10n.correlationNoTriplets,
           style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                 color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
               ),
@@ -225,7 +231,7 @@ class _CorrelationAnalysisScreenState extends State<CorrelationAnalysisScreen> {
       padding: const EdgeInsets.all(16),
       children: [
         Text(
-          'Top Triplas Correlacionadas',
+          l10n.correlationTopTriplets,
           style: Theme.of(context).textTheme.titleLarge?.copyWith(
                 fontWeight: FontWeight.bold,
               ),
@@ -237,6 +243,7 @@ class _CorrelationAnalysisScreenState extends State<CorrelationAnalysisScreen> {
   }
 
   Widget _buildCorrelationCard(BuildContext context, NumberCorrelation corr) {
+    final l10n = AppLocalizations.of(context);
     final isPositive = corr.isPositive;
     final color = isPositive ? Colors.green : Colors.red;
 
@@ -263,14 +270,14 @@ class _CorrelationAnalysisScreenState extends State<CorrelationAnalysisScreen> {
           children: [
             const SizedBox(height: 4),
             Text(
-              'Correlação: ${(corr.correlation * 100).toStringAsFixed(1)}%',
+              l10n.corrCorrelationValue((corr.correlation * 100).toStringAsFixed(1)),
               style: TextStyle(
                 color: color,
                 fontWeight: FontWeight.w600,
               ),
             ),
             Text(
-              'Co-ocorrências: ${corr.coOccurrences}x',
+              l10n.corrCoOccurrencesValue(corr.coOccurrences),
               style: Theme.of(context).textTheme.bodySmall,
             ),
           ],
@@ -311,7 +318,7 @@ class _CorrelationAnalysisScreenState extends State<CorrelationAnalysisScreen> {
                   ),
                 ),
                 Text(
-                  'correlação',
+                  AppLocalizations.of(context).corrCorrelationLower,
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6),
                       ),
@@ -365,6 +372,7 @@ class _CorrelationAnalysisScreenState extends State<CorrelationAnalysisScreen> {
 
   void _showCorrelationDetails(BuildContext context, NumberCorrelation corr) {
     HapticService.lightImpact();
+    final l10n = AppLocalizations.of(context);
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
@@ -373,14 +381,14 @@ class _CorrelationAnalysisScreenState extends State<CorrelationAnalysisScreen> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _buildDetailRow('Correlação', '${(corr.correlation * 100).toStringAsFixed(2)}%'),
-            _buildDetailRow('Co-ocorrências', '${corr.coOccurrences}x'),
-            _buildDetailRow('Esperado', '${corr.expectedCoOccurrences.toStringAsFixed(1)}x'),
+            _buildDetailRow(l10n.correlationLabel, '${(corr.correlation * 100).toStringAsFixed(2)}%'),
+            _buildDetailRow(l10n.corrCoOccurrences, '${corr.coOccurrences}x'),
+            _buildDetailRow(l10n.expectedLabel, '${corr.expectedCoOccurrences.toStringAsFixed(1)}x'),
             const Divider(),
             Text(
               corr.isPositive
-                  ? 'Estes números tendem a aparecer juntos'
-                  : 'Estes números raramente aparecem juntos',
+                  ? l10n.correlationAppearTogether
+                  : l10n.correlationRarelyTogether,
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7),
                   ),
@@ -390,7 +398,7 @@ class _CorrelationAnalysisScreenState extends State<CorrelationAnalysisScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Fechar'),
+            child: Text(l10n.close),
           ),
         ],
       ),

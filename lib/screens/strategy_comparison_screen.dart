@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../l10n/app_localizations.dart';
+import '../l10n/strategy_labels.dart';
 import '../providers/game_provider.dart';
 import '../services/strategy_comparison.dart';
 import '../models/generation_strategy.dart';
@@ -10,9 +12,10 @@ class StrategyComparisonScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Comparação de Estratégias'),
+        title: Text(l10n.strategyComparisonTitle),
       ),
       body: Consumer<GameProvider>(
         builder: (context, gameProvider, child) {
@@ -33,14 +36,14 @@ class StrategyComparisonScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    'Nenhum dado disponível',
+                    l10n.noDataAvailable,
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                           color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6),
                         ),
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Gere jogos com diferentes estratégias\npara ver comparações',
+                    l10n.strategyNoDataSubtitle,
                     textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                           color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
@@ -71,6 +74,7 @@ class StrategyComparisonScreen extends StatelessWidget {
     BuildContext context,
     List<MapEntry<GenerationStrategy, StrategyPerformance>> ranking,
   ) {
+    final l10n = AppLocalizations.of(context);
     if (ranking.isEmpty) return const SizedBox.shrink();
 
     return Card(
@@ -81,14 +85,14 @@ class StrategyComparisonScreen extends StatelessWidget {
           children: [
             Row(
               children: [
-                Icon(
+                const Icon(
                   Icons.emoji_events,
                   color: Colors.amber,
                   size: 24,
                 ),
                 const SizedBox(width: 8),
                 Text(
-                  'Ranking de Estratégias',
+                  l10n.strategyRanking,
                   style: Theme.of(context).textTheme.titleLarge?.copyWith(
                         fontWeight: FontWeight.bold,
                       ),
@@ -114,6 +118,7 @@ class StrategyComparisonScreen extends StatelessWidget {
     GenerationStrategy strategy,
     StrategyPerformance perf,
   ) {
+    final l10n = AppLocalizations.of(context);
     final medalColors = [
       Colors.amber,
       Colors.grey[400]!,
@@ -149,7 +154,7 @@ class StrategyComparisonScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  strategy.displayName,
+                  strategy.label(l10n),
                   style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                         fontWeight: FontWeight.w600,
                       ),
@@ -157,9 +162,9 @@ class StrategyComparisonScreen extends StatelessWidget {
                 const SizedBox(height: 4),
                 Row(
                   children: [
-                    _buildSmallChip('${(perf.winRate * 100).toStringAsFixed(1)}% vitórias', Colors.green),
+                    _buildSmallChip(l10n.scWinsPercent((perf.winRate * 100).toStringAsFixed(1)), Colors.green),
                     const SizedBox(width: 8),
-                    _buildSmallChip('${perf.averagePoints.toStringAsFixed(1)} pts', Colors.blue),
+                    _buildSmallChip(l10n.ptsValue(perf.averagePoints.toStringAsFixed(1)), Colors.blue),
                   ],
                 ),
               ],
@@ -189,6 +194,7 @@ class StrategyComparisonScreen extends StatelessWidget {
   }
 
   Widget _buildStrategyCard(BuildContext context, StrategyPerformance perf) {
+    final l10n = AppLocalizations.of(context);
     final winRateColor = perf.winRate >= 0.3
         ? Colors.green
         : perf.winRate >= 0.15
@@ -209,7 +215,7 @@ class StrategyComparisonScreen extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    perf.strategy.displayName,
+                    perf.strategy.label(l10n),
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                           fontWeight: FontWeight.bold,
                         ),
@@ -226,7 +232,7 @@ class StrategyComparisonScreen extends StatelessWidget {
                   Expanded(
                     child: _buildMetricItem(
                       context,
-                      'Total de Jogos',
+                      l10n.strategyTotalGames,
                       '${perf.totalGames}',
                       Icons.casino,
                       Colors.blue,
@@ -235,7 +241,7 @@ class StrategyComparisonScreen extends StatelessWidget {
                   Expanded(
                     child: _buildMetricItem(
                       context,
-                      'Conferidos',
+                      l10n.strategyChecked,
                       '${perf.checkedGames}',
                       Icons.check_circle,
                       Colors.green,
@@ -249,7 +255,7 @@ class StrategyComparisonScreen extends StatelessWidget {
                   Expanded(
                     child: _buildMetricItem(
                       context,
-                      'Taxa de Vitórias',
+                      l10n.strategyWinRate,
                       '${(perf.winRate * 100).toStringAsFixed(1)}%',
                       Icons.emoji_events,
                       winRateColor,
@@ -258,7 +264,7 @@ class StrategyComparisonScreen extends StatelessWidget {
                   Expanded(
                     child: _buildMetricItem(
                       context,
-                      'Média de Pontos',
+                      l10n.strategyAvgPoints,
                       perf.averagePoints.toStringAsFixed(1),
                       Icons.star,
                       Colors.orange,
@@ -277,10 +283,10 @@ class StrategyComparisonScreen extends StatelessWidget {
                   ),
                   child: Row(
                     children: [
-                      Icon(Icons.celebration, color: Colors.green, size: 20),
+                      const Icon(Icons.celebration, color: Colors.green, size: 20),
                       const SizedBox(width: 8),
                       Text(
-                        '${perf.winningGames} jogos premiados (11+ pontos)',
+                        l10n.scWinningGamesCount(perf.winningGames),
                         style: TextStyle(
                           color: Colors.green[700],
                           fontWeight: FontWeight.w600,
@@ -327,24 +333,25 @@ class StrategyComparisonScreen extends StatelessWidget {
 
   void _showStrategyDetails(BuildContext context, StrategyPerformance perf) {
     HapticService.lightImpact();
+    final l10n = AppLocalizations.of(context);
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(perf.strategy.displayName),
+        title: Text(perf.strategy.label(l10n)),
         content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _buildDetailRow(context, 'Total de Jogos', '${perf.totalGames}'),
-              _buildDetailRow(context, 'Jogos Conferidos', '${perf.checkedGames}'),
-              _buildDetailRow(context, 'Jogos Premiados', '${perf.winningGames}'),
-              _buildDetailRow(context, 'Taxa de Vitórias', '${(perf.winRate * 100).toStringAsFixed(2)}%'),
-              _buildDetailRow(context, 'Média de Pontos', perf.averagePoints.toStringAsFixed(2)),
+              _buildDetailRow(context, l10n.strategyTotalGames, '${perf.totalGames}'),
+              _buildDetailRow(context, l10n.scCheckedGames, '${perf.checkedGames}'),
+              _buildDetailRow(context, l10n.scWinningGames, '${perf.winningGames}'),
+              _buildDetailRow(context, l10n.strategyWinRate, '${(perf.winRate * 100).toStringAsFixed(2)}%'),
+              _buildDetailRow(context, l10n.strategyAvgPoints, perf.averagePoints.toStringAsFixed(2)),
               if (perf.pointsDistribution.isNotEmpty) ...[
                 const Divider(),
                 Text(
-                  'Distribuição de Pontos',
+                  l10n.strategyPointDistribution,
                   style: Theme.of(context).textTheme.titleSmall?.copyWith(
                         fontWeight: FontWeight.bold,
                       ),
@@ -361,8 +368,8 @@ class StrategyComparisonScreen extends StatelessWidget {
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Text(
-                        '${entry.key} pts: ${entry.value}x',
-                        style: TextStyle(
+                        l10n.scPointsDistEntry(entry.key, entry.value),
+                        style: const TextStyle(
                           fontWeight: FontWeight.w600,
                           fontSize: 12,
                         ),
@@ -377,7 +384,7 @@ class StrategyComparisonScreen extends StatelessWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Fechar'),
+            child: Text(l10n.close),
           ),
         ],
       ),

@@ -58,7 +58,7 @@ class MLPredictor {
         }
       }
     } else {
-      final uniformProb = 1.0 / 25.0;
+      const uniformProb = 1.0 / 25.0;
       for (int i = 1; i <= 25; i++) {
         _numberProbabilities[i] = uniformProb;
         _probabilityHistory[i]!.add(uniformProb);
@@ -112,19 +112,16 @@ class MLPredictor {
     return sorted.take(count).map((e) => e.key).toList();
   }
 
-  /// Ajusta probabilidades baseado em um novo resultado
+  /// Ajusta probabilidades baseado em um novo resultado.
+  /// Aplica o mesmo _decayFactor usado em train(), tratando o resultado novo
+  /// como peso 1.0 e antigos como _decayFactor — assim train() e
+  /// updateWithResult() ficam consistentes.
   void updateWithResult(LotteryResult result) {
-    for (final number in result.drawnNumbers) {
-      if (number >= 1 && number <= 25) {
-        _numberProbabilities[number] =
-            ((_numberProbabilities[number] ?? 0.0) * 0.9) + 0.1;
-      }
-    }
-
+    final drawn = result.drawnNumbers.toSet();
     for (int i = 1; i <= 25; i++) {
-      if (!result.drawnNumbers.contains(i)) {
-        _numberProbabilities[i] = (_numberProbabilities[i] ?? 0.0) * 0.95;
-      }
+      final prior = _numberProbabilities[i] ?? 0.0;
+      final increment = drawn.contains(i) ? 1.0 : 0.0;
+      _numberProbabilities[i] = prior * _decayFactor + increment;
     }
 
     final total = _numberProbabilities.values.fold(0.0, (a, b) => a + b);

@@ -72,7 +72,7 @@ class GeneticAlgorithm {
         final parent2 = _tournamentSelection(population);
 
         // Crossover
-        GeneticIndividual? child;
+        GeneticIndividual child;
         if (_random.nextDouble() < crossoverRate) {
           child = _crossover(parent1, parent2);
         } else {
@@ -80,13 +80,11 @@ class GeneticAlgorithm {
         }
 
         // Mutação
-        if (_random.nextDouble() < mutationRate && child != null) {
+        if (_random.nextDouble() < mutationRate) {
           child = _mutate(child);
         }
 
-        if (child != null) {
-          newPopulation.add(child);
-        }
+        newPopulation.add(child);
       }
 
       population = newPopulation;

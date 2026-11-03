@@ -5,9 +5,14 @@ import 'dart:math';
 class NumberCorrelation {
   final int number1;
   final int number2;
+
+  /// Phi coefficient (-1..1) between "number1 drawn" and "number2 drawn".
   final double correlation;
   final int coOccurrences;
   final double expectedCoOccurrences;
+
+  /// |phi| above this is unlikely to be chance for the sample size.
+  final double threshold;
 
   NumberCorrelation({
     required this.number1,
@@ -15,20 +20,27 @@ class NumberCorrelation {
     required this.correlation,
     required this.coOccurrences,
     required this.expectedCoOccurrences,
+    this.threshold = 0.3,
   });
 
   /// Retorna se a correlação é significativa (positiva ou negativa)
-  bool get isSignificant => correlation.abs() > 0.3;
+  bool get isSignificant => correlation.abs() > threshold;
 
   /// Retorna se a correlação é positiva (números aparecem juntos)
-  bool get isPositive => correlation > 0.3;
+  bool get isPositive => correlation > 0;
 
   /// Retorna se a correlação é negativa (números raramente aparecem juntos)
-  bool get isNegative => correlation < -0.3;
+  bool get isNegative => correlation < 0;
 }
 
 /// Serviço para análise de correlação entre números
 class CorrelationAnalyzer {
+  /// Significance cutoff for phi over [draws] draws. Under independence phi
+  /// has a standard error of about 1/sqrt(n); 2.5 SE keeps chance hits to
+  /// roughly 1% of the 300 pairs.
+  static double significanceThreshold(int draws) =>
+      draws <= 0 ? 1.0 : 2.5 / sqrt(draws);
+
   /// Calcula correlação entre todos os pares de números
   Map<String, NumberCorrelation> analyzeCorrelations(
     List<LotteryResult> results,
@@ -37,6 +49,7 @@ class CorrelationAnalyzer {
 
     final correlations = <String, NumberCorrelation>{};
     final totalResults = results.length;
+    final threshold = significanceThreshold(totalResults);
 
     final individualFrequencies = <int, int>{};
     for (int i = 1; i <= 25; i++) {
@@ -73,19 +86,15 @@ class CorrelationAnalyzer {
         final freq1 = individualFrequencies[i] ?? 0;
         final freq2 = individualFrequencies[j] ?? 0;
 
-        final prob1 = freq1 / totalResults;
-        final prob2 = freq2 / totalResults;
-        final expectedCoOccur = prob1 * prob2 * totalResults;
+        final n = totalResults.toDouble();
+        final expected = freq1 * freq2 / n;
 
-        final observed = coOccur.toDouble();
-        final expected = expectedCoOccur;
-
-        double correlation = 0.0;
-        if (expected > 0) {
-          final diff = observed - expected;
-          final maxDiff = min(freq1, freq2).toDouble();
-          correlation = maxDiff > 0 ? (diff / maxDiff).clamp(-1.0, 1.0) : 0.0;
-        }
+        // Phi: Pearson correlation of the two drawn/not-drawn indicators.
+        final denominator =
+            sqrt(freq1 * (n - freq1) * freq2 * (n - freq2));
+        final correlation = denominator > 0
+            ? ((coOccur * n - freq1 * freq2) / denominator).clamp(-1.0, 1.0)
+            : 0.0;
 
         correlations[key] = NumberCorrelation(
           number1: i,
@@ -93,6 +102,7 @@ class CorrelationAnalyzer {
           correlation: correlation,
           coOccurrences: coOccur,
           expectedCoOccurrences: expected,
+          threshold: threshold,
         );
       }
     }
@@ -103,11 +113,12 @@ class CorrelationAnalyzer {
   /// Retorna correlações significativas (positivas ou negativas)
   List<NumberCorrelation> getSignificantCorrelations(
     List<LotteryResult> results, {
-    double threshold = 0.3,
+    double? threshold,
   }) {
     final allCorrelations = analyzeCorrelations(results);
+    final cutoff = threshold ?? significanceThreshold(results.length);
     return allCorrelations.values
-        .where((c) => c.correlation.abs() > threshold)
+        .where((c) => c.correlation.abs() > cutoff)
         .toList()
       ..sort((a, b) => b.correlation.abs().compareTo(a.correlation.abs()));
   }
@@ -116,16 +127,17 @@ class CorrelationAnalyzer {
   List<int> getCorrelatedNumbers(
     List<LotteryResult> results,
     int number, {
-    double threshold = 0.3,
+    double? threshold,
   }) {
     final correlations = analyzeCorrelations(results);
+    final cutoff = threshold ?? significanceThreshold(results.length);
     final correlated = <int>[];
 
     for (int i = 1; i <= 25; i++) {
       if (i == number) continue;
       final key = number < i ? '$number-$i' : '$i-$number';
       final corr = correlations[key];
-      if (corr != null && corr.correlation > threshold) {
+      if (corr != null && corr.correlation > cutoff) {
         correlated.add(i);
       }
     }
@@ -137,16 +149,17 @@ class CorrelationAnalyzer {
   List<int> getAntiCorrelatedNumbers(
     List<LotteryResult> results,
     int number, {
-    double threshold = 0.3,
+    double? threshold,
   }) {
     final correlations = analyzeCorrelations(results);
+    final cutoff = threshold ?? significanceThreshold(results.length);
     final antiCorrelated = <int>[];
 
     for (int i = 1; i <= 25; i++) {
       if (i == number) continue;
       final key = number < i ? '$number-$i' : '$i-$number';
       final corr = correlations[key];
-      if (corr != null && corr.correlation < -threshold) {
+      if (corr != null && corr.correlation < -cutoff) {
         antiCorrelated.add(i);
       }
     }

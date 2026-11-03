@@ -21,14 +21,14 @@ class StrategySelector extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          AppLocalizations.of(context)!.generationStrategy,
+          AppLocalizations.of(context).generationStrategy,
           style: Theme.of(context).textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.bold,
               ),
         ),
         const SizedBox(height: 8),
         Text(
-          AppLocalizations.of(context)!.chooseStrategy,
+          AppLocalizations.of(context).chooseStrategy,
           style: Theme.of(context).textTheme.bodySmall?.copyWith(
                 color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6),
               ),
@@ -69,7 +69,9 @@ class StrategySelector extends StatelessWidget {
                   children: [
                     Radio<GenerationStrategy>(
                       value: strategy,
+                      // ignore: deprecated_member_use
                       groupValue: selectedStrategy,
+                      // ignore: deprecated_member_use
                       onChanged: (value) {
                         if (value != null) {
                           HapticService.selectionClick();

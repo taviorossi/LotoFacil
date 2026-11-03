@@ -1,0 +1,69 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project
+
+LotoGenius — a Flutter (Dart SDK >=3.0.0 <4.0.0) Android app that generates and analyzes games for the Brazilian Lotofácil lottery (pick 15–20 of 25 numbers). The Dart package name is `lotofacil` (imports are `package:lotofacil/...`). User-facing strings and many code comments/exception messages are Portuguese; UI is localized via ARB files (pt/en/es).
+
+## Commands
+
+```bash
+flutter pub get                          # install deps
+flutter run                              # run on connected device/emulator
+flutter analyze                          # static analysis (uses analysis_options.yaml)
+flutter test                             # run all tests
+flutter test test/services/lotofacil_service_test.dart   # run a single test file
+flutter test --name "respects fixedNumbers"              # run tests matching a name
+flutter build apk --release              # build release APK
+flutter gen-l10n                         # regenerate AppLocalizations from lib/l10n/*.arb
+dart run flutter_launcher_icons          # regenerate launcher icons from assets/icon/
+dart run tool/calibrate_balance.dart [count]  # recompute BalanceCriteria windows from live Caixa history
+```
+
+Lints in `analysis_options.yaml` extend `flutter_lints` and additionally enforce `prefer_const_constructors`, `prefer_const_literals_to_create_immutables`, and `avoid_print` — use a logger or remove prints before committing.
+
+Prefer the `dart` MCP server tools (`mcp__dart__analyze_files`, `mcp__dart__run_tests`, `mcp__dart__hot_reload`, `mcp__dart__dart_format`, `mcp__dart__pub`) over the shell equivalents when available.
+
+## Architecture
+
+### Layering
+
+`main.dart` initializes `NotificationService` and `HapticService` before `runApp`, creates **one `StatisticsService` shared by `StatisticsProvider` and `GameProvider`'s `LotofacilService`** (so strategies use the loaded draws — don't construct a second one; get quality scores via `GameProvider.qualityAnalyzer`), wires five `ChangeNotifierProvider`s under a single `MultiProvider`, then renders `SplashScreen` → `MainNavigationScreen` (bottom-dock shell hosting `tabs/home_tab`, `games_tab`, `statistics_tab`, `more_tab`, plus an offline banner driven by `connectivity_plus`). Switch tabs from anywhere with `MainNavigationScreen.currentTab` / `showTab(context, tab)`. State generally flows **screens → providers → services → models**; a few screens/widgets instantiate pure analyzers directly (e.g. `StrategyComparison`, `CoverageAnalyzer`).
+
+- **providers/** — `ChangeNotifier`s that own UI state, persist through `shared_preferences`, and delegate to services. `GameProvider` orchestrates generation (`_generateDistinct`: retries until a game differs enough from saved games, scaled by quantity/fixed count; throws `GameGenerationException` with a code the UI localizes), filters, wheels (`WheelGenerator`), prize checking, and saved games; it takes an optional injected `LotofacilService`.
+- **services/** — business logic, constructor-injectable for tests (e.g. `LotofacilService({StatisticsService?, Random?, GeneticAlgorithm?, BalanceCriteria?, GameQualityAnalyzer?})`). Pass a seeded `Random` for deterministic tests.
+- **models/** — data classes, including `GenerationStrategy` enum and `BalanceCriteria`.
+- **exceptions/** — `ApiException` (with `NetworkException` subtype) and `GameException`.
+- **theme/** — `app_theme.dart`, `app_colors.dart`, `design_tokens.dart`; shared design widgets in `widgets/design/`. Dark mode works through `LotoSurface.of(context)` (`pageBg`, `surface`, `textPrimary`, `textMuted`, `cardBorder`, `softTint`, `surfaceCoral/Ice`), mirroring the design's flipping CSS tokens. Never use `LotoTokens.cream/paper/cream2/ink/inkSoft` for page/card backgrounds or text on them, and always pass an explicit color to `LotoTokens.sans/mono` (their default is fixed ink). Text on lime stays `LotoTokens.ink` in both themes.
+- **Receipt import** (`TicketImportScreen` → `TicketScanService` → `TicketParser`) — the CAIXA receipt QR is `APOSTA{json}` (undocumented; inferred from one sample: `pro` "8" = Lotofácil, `ci`/`cf` = contests, `nsb` = ticket serial — never store or show it). It does **not** contain the numbers; they come from on-device OCR (ML Kit) of the printed lines and are always confirmed by the user on editable grids. Keep parsing in `ticket_parser.dart` (pure, unit-tested) and ML Kit calls in the service.
+- **Prizes** — games with 16–20 numbers are C(n,15) bets; use `PrizeInfo.totalPrize(result, gameSize, hits)`, and look up the contest a game was checked against with `StatisticsProvider.resultForContest`, not `latestResult`.
+
+### Generation pipeline
+
+`LotofacilService.generateGame(quantity, ...)` is the single entry point (`generateMultipleGames` wraps it). Flow:
+
+1. `_validateGenerationFeasibility` throws early if fixed/excluded numbers, low/high toggles, decade toggles (`_decade1` 1–9, `_decade2` 10–19, `_decade3` 20–25) and `maxGap` can't be satisfied together.
+2. `GenerationStrategy.genetic` runs `GeneticAlgorithm`; if it yields nothing valid it falls back to `balanced`.
+3. With `smartBalance: true`, a constraint-propagating fast path builds up to 20 candidates and returns the highest `GameQualityAnalyzer` score among the first 5 balanced ones.
+4. Otherwise it falls back to up to 500 random attempts (1 when `smartBalance` is false).
+
+"Balanced" (`_isBalanced`) is defined by `BalanceCriteria`: odd/even diff, sum range (`calculateSumRange` = `quantity*11 .. quantity*15`), repeats vs. the latest draw, prime count, Fibonacci count, longest consecutive run, plus optional `maxGap`. These thresholds are **empirical p5..p95 windows from ~2000 historical draws**, not heuristics — if you change them, re-derive with `tool/fetch_history.py` + `tool/analyze_thresholds.py` (or `tool/calibrate_balance.dart`) and update the doc comment in `balance_criteria.dart` and the expectations in `test/services/lotofacil_service_test.dart`.
+
+Strategies (`GenerationStrategy`): `conservative` (hot numbers), `balanced`, `aggressive` (cold numbers), `coverage` (diversity vs. `previousGames`), `mlBased`, `genetic`. `MonteCarlo` exists in `services/monte_carlo.dart` but is not currently wired to any strategy.
+
+### Statistics
+
+`StatisticsService` is the facade that composes the analyzers and predictors (`MLPredictor`, `PatternPredictor`, `MLPerformanceTracker`, `GapAnalyzer`, `PositionAnalyzer`, `TrendAnalyzer`, `CorrelationAnalyzer`, `PatternAnalyzer`) and caches results through `StatisticsCacheService`. `StatisticsProvider` exposes it to the UI; `LotofacilService` reads `latestResult` and frequencies from it.
+
+### Data & caching
+
+`LotteryApiService` calls Caixa's public endpoint `https://servicebus2.caixa.gov.br/portaldeloterias/api/lotofacil` (`/{contest}` for a specific draw) with retry + connectivity checks, caching responses via `ApiCacheService`. Saved games are stored compressed under `saved_games_compressed` in `SharedPreferences` (see `CompressionService`); the legacy `saved_games` key is still read for backward compatibility — preserve that fallback when touching persistence.
+
+### Localization
+
+Configured by `l10n.yaml`: ARBs in `lib/l10n/`, template `app_pt.arb`, output class `AppLocalizations` with `nullable-getter: false`. The generated `lib/l10n/app_localizations*.dart` files are checked in — edit the ARBs (all three locales) and run `flutter gen-l10n` rather than hand-editing them. An empty `lib/l10n/intl_en.arb` stub (gitignored) and an untracked `lib/generated/` folder can appear locally (Flutter Intl IDE plugin output); nothing imports them, and the stub makes `flutter gen-l10n` fail with "Multiple arb files with the same 'en' locale" — delete it before regenerating. Runtime locale is controlled by `LocaleProvider`.
+
+### Platform
+
+Android-only: `flutter_launcher_icons.ios: false` and there is no `ios/` folder. Assume Android-only when adding platform-specific code unless explicitly extending support.

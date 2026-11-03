@@ -14,6 +14,9 @@ enum GenerationStrategy {
   
   /// ML: Usa Machine Learning para prever números mais prováveis
   mlBased,
+
+  /// Genético: Evolui uma população de jogos via algoritmo genético
+  genetic,
 }
 
 extension GenerationStrategyExtension on GenerationStrategy {
@@ -29,6 +32,8 @@ extension GenerationStrategyExtension on GenerationStrategy {
         return 'Cobertura';
       case GenerationStrategy.mlBased:
         return 'ML (IA)';
+      case GenerationStrategy.genetic:
+        return 'Genético';
     }
   }
 
@@ -44,6 +49,8 @@ extension GenerationStrategyExtension on GenerationStrategy {
         return 'Maximiza diversidade entre jogos';
       case GenerationStrategy.mlBased:
         return 'Usa Machine Learning para prever números';
+      case GenerationStrategy.genetic:
+        return 'Evolui uma população de jogos para maximizar qualidade';
     }
   }
 }

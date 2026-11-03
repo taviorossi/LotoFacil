@@ -12,7 +12,9 @@ import 'compression_service.dart';
 class ExportService {
   final CompressionService _compressionService = CompressionService();
   
-  Future<String> exportGamesAsJson(List<Game> games, {bool compress = true}) async {
+  /// Plain JSON by default: the file is named `.json`, and [importGames]
+  /// still accepts the compressed (gzip+base64) form older versions wrote.
+  Future<String> exportGamesAsJson(List<Game> games, {bool compress = false}) async {
     final jsonData = {
       'version': '1.0',
       'exportDate': DateTime.now().toIso8601String(),
@@ -31,9 +33,12 @@ class ExportService {
     return jsonString;
   }
 
-  Future<String> exportGamesAsCsv(List<Game> games) async {
+  Future<String> exportGamesAsCsv(
+    List<Game> games, {
+    ExportLabels labels = const ExportLabels(),
+  }) async {
     final buffer = StringBuffer();
-    buffer.writeln('Jogo,Números,Data de Criação,Pontos,Concurso');
+    buffer.writeln(labels.csvHeader);
     
     for (int i = 0; i < games.length; i++) {
       final game = games[i];
@@ -47,94 +52,103 @@ class ExportService {
     return buffer.toString();
   }
 
-  Future<File?> saveToFile(String content, String fileName, {bool compress = false}) async {
-    try {
-      final directory = await getApplicationDocumentsDirectory();
-      final file = File('${directory.path}/$fileName');
-      
-      if (compress) {
-        // Salva dados comprimidos como bytes
-        final compressed = _compressionService.compressString(content);
-        final bytes = base64Decode(compressed);
-        await file.writeAsBytes(bytes);
-      } else {
-        await file.writeAsString(content);
-      }
-      
-      return file;
-    } catch (e) {
-      return null;
-    }
+  /// Writes [content] to the app documents dir. Throws on failure so the
+  /// caller can report it instead of silently doing nothing.
+  Future<File> saveToFile(String content, String fileName) async {
+    final directory = await getApplicationDocumentsDirectory();
+    final file = File('${directory.path}/$fileName');
+    await file.writeAsString(content);
+    return file;
   }
 
-  Future<List<Game>> importGamesFromJson(String jsonString) async {
+  /// Imports games from any format this app produces: JSON export (plain or
+  /// compressed), a single-game QR payload, or CSV. Games that aren't valid
+  /// Lotofácil games and repeats within the file are dropped.
+  Future<List<Game>> importGames(String content) async {
+    final trimmed = content.trim();
+    final games = _tryParseJson(trimmed) ?? _parseCsv(trimmed);
+
+    final seen = <String>{};
+    return games
+        .where((g) => g.isValid && seen.add(g.formattedNumbers))
+        .toList();
+  }
+
+  /// Returns null when [content] isn't JSON (plain or compressed).
+  List<Game>? _tryParseJson(String content) {
+    dynamic data;
     try {
-      String decodedJson;
-      
-      // Tenta descomprimir primeiro (dados novos comprimidos)
+      data = json.decode(content);
+    } catch (_) {
       try {
-        decodedJson = _compressionService.decompressString(jsonString);
-      } catch (e) {
-        // Se falhar, assume que são dados não comprimidos (compatibilidade)
-        decodedJson = jsonString;
+        data = json.decode(_compressionService.decompressString(content));
+      } catch (_) {
+        return null;
       }
-      
-      final jsonData = json.decode(decodedJson);
-      if (jsonData is Map && jsonData.containsKey('games')) {
-        final gamesList = jsonData['games'] as List;
-        return gamesList.map((g) => Game.fromJson(g as Map<String, dynamic>)).toList();
-      }
-      return <Game>[];
-    } catch (e) {
-      throw Exception('Erro ao importar arquivo JSON: $e');
     }
+
+    if (data is Map && data['type'] == 'lotofacil_game') {
+      return [_gameFromMap(data)].whereType<Game>().toList();
+    }
+    if (data is Map && data['games'] is List) {
+      return (data['games'] as List)
+          .whereType<Map>()
+          .map(_gameFromMap)
+          .whereType<Game>()
+          .toList();
+    }
+    return const [];
   }
 
-  Future<List<Game>> importGamesFromCsv(String csvString) async {
+  Game? _gameFromMap(Map raw) {
     try {
-      final lines = csvString.split('\n');
-      final games = <Game>[];
-      
-        for (int i = 1; i < lines.length; i++) {
-          final line = lines[i].trim();
-          if (line.isEmpty) continue;
-          
-          final parts = line.split(',');
-          if (parts.length >= 2) {
-            final numbersStr = parts[1].replaceAll('"', '').trim();
-          final numbers = numbersStr
-              .split(' ')
-              .map((n) => int.tryParse(n.trim()))
-              .where((n) => n != null && n >= 1 && n <= 25)
-              .cast<int>()
-              .toList();
-          
-          if (numbers.length >= 15 && numbers.length <= 20) {
-            games.add(Game(numbers: numbers));
-          }
-        }
-      }
-      
-      return games;
-    } catch (e) {
-      throw Exception('Erro ao importar arquivo CSV');
+      final map = Map<String, dynamic>.from(raw);
+      map['createdAt'] ??= DateTime.now().toIso8601String();
+      return Game.fromJson(map);
+    } catch (_) {
+      return null;
     }
   }
 
+  List<Game> _parseCsv(String csvString) {
+    final games = <Game>[];
+    final lines = const LineSplitter().convert(csvString);
+    // Line 0 is the header written by exportGamesAsCsv.
+    for (int i = 1; i < lines.length; i++) {
+      final line = lines[i].trim();
+      if (line.isEmpty) continue;
+
+      final parts = line.split(',');
+      if (parts.length < 2) continue;
+      final numbers = parts[1]
+          .replaceAll('"', '')
+          .trim()
+          .split(RegExp(r'\s+'))
+          .map((n) => int.tryParse(n))
+          .whereType<int>()
+          .toSet()
+          .toList();
+      games.add(Game(numbers: numbers));
+    }
+    return games;
+  }
+
+  /// Returns the picked file's text, or null when the user cancels.
+  /// Throws when the file can't be read.
   Future<String?> pickFile() async {
+    final result = await FilePicker.platform.pickFiles(
+      type: FileType.custom,
+      allowedExtensions: ['json', 'csv', 'txt'],
+    );
+    final path = result?.files.single.path;
+    if (path == null) return null;
+
+    final bytes = await File(path).readAsBytes();
     try {
-      final result = await FilePicker.platform.pickFiles(
-        type: FileType.custom,
-        allowedExtensions: ['json', 'csv'],
-      );
-      
-      if (result != null && result.files.single.path != null) {
-        final file = File(result.files.single.path!);
-        return await file.readAsString();
-      }
-      return null;
-    } catch (e) {
-      return null;
+      return utf8.decode(bytes);
+    } on FormatException {
+      // Spreadsheet apps often save CSV as Latin-1.
+      return latin1.decode(bytes);
     }
   }
 
@@ -151,7 +165,10 @@ class ExportService {
   }
 
   /// Gera PDF profissional com todos os jogos
-  Future<Uint8List> exportGamesAsPdf(List<Game> games) async {
+  Future<Uint8List> exportGamesAsPdf(
+    List<Game> games, {
+    ExportLabels labels = const ExportLabels(),
+  }) async {
     final pdf = pw.Document();
     final dateFormat = DateFormat('dd/MM/yyyy HH:mm');
     final exportDate = DateTime.now();
@@ -181,7 +198,7 @@ class ExportService {
                 ),
                 pw.Text(
                   dateFormat.format(exportDate),
-                  style: pw.TextStyle(
+                  style: const pw.TextStyle(
                     fontSize: 10,
                     color: PdfColors.grey700,
                   ),
@@ -200,8 +217,8 @@ class ExportService {
             ),
             child: pw.Center(
               child: pw.Text(
-                'Gerado pelo LotoGenius - ${games.length} jogo${games.length != 1 ? 's' : ''}',
-                style: pw.TextStyle(
+                '${labels.pdfGeneratedBy} - ${games.length} ${games.length != 1 ? labels.gamePlural : labels.gameSingular}',
+                style: const pw.TextStyle(
                   fontSize: 10,
                   color: PdfColors.grey600,
                 ),
@@ -213,7 +230,7 @@ class ExportService {
           return [
             pw.SizedBox(height: 20),
             pw.Text(
-              'Meus Jogos da Lotofácil',
+              labels.pdfTitle,
               style: pw.TextStyle(
                 fontSize: 18,
                 fontWeight: pw.FontWeight.bold,
@@ -221,8 +238,8 @@ class ExportService {
             ),
             pw.SizedBox(height: 10),
             pw.Text(
-              'Total de jogos: ${games.length}',
-              style: pw.TextStyle(
+              '${labels.pdfTotalGames} ${games.length}',
+              style: const pw.TextStyle(
                 fontSize: 12,
                 color: PdfColors.grey700,
               ),
@@ -254,7 +271,7 @@ class ExportService {
                     pw.Padding(
                       padding: const pw.EdgeInsets.all(8),
                       child: pw.Text(
-                        'Números',
+                        labels.numbers,
                         style: pw.TextStyle(
                           fontWeight: pw.FontWeight.bold,
                           fontSize: 10,
@@ -264,7 +281,7 @@ class ExportService {
                     pw.Padding(
                       padding: const pw.EdgeInsets.all(8),
                       child: pw.Text(
-                        'Data',
+                        labels.date,
                         style: pw.TextStyle(
                           fontWeight: pw.FontWeight.bold,
                           fontSize: 10,
@@ -274,7 +291,7 @@ class ExportService {
                     pw.Padding(
                       padding: const pw.EdgeInsets.all(8),
                       child: pw.Text(
-                        'Pontos',
+                        labels.points,
                         style: pw.TextStyle(
                           fontWeight: pw.FontWeight.bold,
                           fontSize: 10,
@@ -284,7 +301,7 @@ class ExportService {
                     pw.Padding(
                       padding: const pw.EdgeInsets.all(8),
                       child: pw.Text(
-                        'Concurso',
+                        labels.contest,
                         style: pw.TextStyle(
                           fontWeight: pw.FontWeight.bold,
                           fontSize: 10,
@@ -361,15 +378,39 @@ class ExportService {
     return pdf.save();
   }
 
-  /// Salva PDF em arquivo
-  Future<File?> savePdfToFile(Uint8List pdfBytes, String fileName) async {
-    try {
-      final directory = await getApplicationDocumentsDirectory();
-      final file = File('${directory.path}/$fileName');
-      await file.writeAsBytes(pdfBytes);
-      return file;
-    } catch (e) {
-      return null;
-    }
+  /// Salva PDF em arquivo. Throws on failure.
+  Future<File> savePdfToFile(Uint8List pdfBytes, String fileName) async {
+    final directory = await getApplicationDocumentsDirectory();
+    final file = File('${directory.path}/$fileName');
+    await file.writeAsBytes(pdfBytes);
+    return file;
   }
+}
+
+/// Text used in CSV/PDF exports. Defaults are the original Portuguese
+/// strings; the UI passes localized values.
+class ExportLabels {
+  final String csvHeader;
+  final String pdfTitle;
+  final String pdfTotalGames;
+  final String pdfGeneratedBy;
+  final String numbers;
+  final String date;
+  final String points;
+  final String contest;
+  final String gameSingular;
+  final String gamePlural;
+
+  const ExportLabels({
+    this.csvHeader = 'Jogo,Números,Data de Criação,Pontos,Concurso',
+    this.pdfTitle = 'Meus Jogos da Lotofácil',
+    this.pdfTotalGames = 'Total de jogos:',
+    this.pdfGeneratedBy = 'Gerado pelo LotoGenius',
+    this.numbers = 'Números',
+    this.date = 'Data',
+    this.points = 'Pontos',
+    this.contest = 'Concurso',
+    this.gameSingular = 'jogo',
+    this.gamePlural = 'jogos',
+  });
 }

@@ -1,4 +1,4 @@
-package com.example.lotofacil
+package br.com.lotogenius.app
 
 import io.flutter.embedding.android.FlutterActivity
 

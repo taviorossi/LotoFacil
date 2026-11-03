@@ -1,8 +1,11 @@
+import 'dart:async';
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../providers/statistics_provider.dart';
-import '../theme/app_colors.dart';
 import '../l10n/app_localizations.dart';
+import '../providers/statistics_provider.dart';
+import '../theme/design_tokens.dart';
+import '../widgets/design/loto_widgets.dart';
 import 'main_navigation_screen.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -13,271 +16,218 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen>
-    with SingleTickerProviderStateMixin {
-  late AnimationController _animationController;
-  late Animation<double> _fadeAnimation;
-  late Animation<double> _scaleAnimation;
-
-  String _currentStatus = '';
-  double _progress = 0.0;
+    with TickerProviderStateMixin {
+  late final AnimationController _drop;
+  late final AnimationController _progress;
 
   @override
   void initState() {
     super.initState();
-    _animationController = AnimationController(
+    _drop = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 1500),
+      duration: const Duration(milliseconds: 1400),
+    )..forward();
+    _progress = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 2100),
     );
 
-    _fadeAnimation = Tween<double>(
-      begin: 0.0,
-      end: 1.0,
-    ).animate(CurvedAnimation(
-      parent: _animationController,
-      curve: Curves.easeIn,
-    ));
-
-    _scaleAnimation = Tween<double>(
-      begin: 0.8,
-      end: 1.0,
-    ).animate(CurvedAnimation(
-      parent: _animationController,
-      curve: Curves.easeOutBack,
-    ));
-
-    _animationController.forward();
-    
-    // Aguardar o primeiro frame para garantir que os inherited widgets estejam disponíveis
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _initializeApp();
-    });
+    WidgetsBinding.instance.addPostFrameCallback((_) => _bootstrap());
   }
 
-  Future<void> _initializeApp() async {
+  Future<void> _bootstrap() async {
     if (!mounted) return;
-    
-    final statisticsProvider =
-        Provider.of<StatisticsProvider>(context, listen: false);
+    // Kick off statistics load in the background — don't block navigation on it.
+    // The home tab listens to StatisticsProvider and will rebuild when data arrives.
+    unawaited(
+      Provider.of<StatisticsProvider>(context, listen: false)
+          .loadStatistics()
+          .catchError((Object e) {
+        debugPrint('SplashScreen: background stats load failed: $e');
+      }),
+    );
 
-    // Obter localizações uma vez no início para evitar múltiplas chamadas
-    final l10n = AppLocalizations.of(context);
-
+    // Wait only for the splash animation, then navigate.
     try {
-      // Step 1: Carregar configurações locais (GameProvider já está carregando)
-      if (mounted) {
-        setState(() {
-          _currentStatus = l10n?.loadingLocalData ?? 'Carregando dados locais...';
-          _progress = 0.2;
-        });
-      }
-
-      // Aguardar o GameProvider terminar de carregar
-      await Future.delayed(const Duration(milliseconds: 500));
-
-      // Step 2: Carregar estatísticas da API
-      if (mounted) {
-        setState(() {
-          _currentStatus = l10n?.loadingStatistics ?? 'Carregando estatísticas...';
-          _progress = 0.5;
-        });
-      }
-
-      // Adicionar timeout para evitar que trave indefinidamente
-      try {
-        await statisticsProvider.loadStatistics().timeout(
-          const Duration(seconds: 30),
-          onTimeout: () {
-            debugPrint('SplashScreen: Timeout ao carregar estatísticas');
-          },
-        );
-      } catch (e, stackTrace) {
-        // Log do erro mas continua a execução
-        debugPrint('SplashScreen: Erro ao carregar estatísticas: $e');
-        debugPrint('Stack trace: $stackTrace');
-        // Continua mesmo com erro - o app pode funcionar sem dados da API
-      }
-
-      // Step 3: Finalizar carregamento
-      if (mounted) {
-        setState(() {
-          _currentStatus = l10n?.finalizing ?? 'Finalizando...';
-          _progress = 0.9;
-        });
-      }
-
-      await Future.delayed(const Duration(milliseconds: 300));
-
-      if (mounted) {
-        setState(() {
-          _progress = 1.0;
-        });
-      }
-
-      // Aguardar um pouco antes de navegar
-      await Future.delayed(const Duration(milliseconds: 500));
-
-      if (mounted) {
-        Navigator.of(context).pushReplacement(
-          MaterialPageRoute(
-            builder: (context) => const MainNavigationScreen(),
-          ),
-        );
-      }
-    } catch (e, stackTrace) {
-      // Em caso de erro crítico, ainda navega para a tela principal
-      // O app pode funcionar sem dados da API
-      debugPrint('SplashScreen: Erro crítico na inicialização: $e');
-      debugPrint('Stack trace: $stackTrace');
-      
-      if (mounted) {
-        setState(() {
-          _currentStatus = l10n?.loadingError ?? 'Erro ao carregar. Continuando...';
-          _progress = 1.0;
-        });
-
-        await Future.delayed(const Duration(milliseconds: 1000));
-
-        if (mounted) {
-          Navigator.of(context).pushReplacement(
-            MaterialPageRoute(
-              builder: (context) => const MainNavigationScreen(),
-            ),
-          );
-        }
-      }
+      await _progress.forward().orCancel;
+    } on TickerCanceled {
+      return;
     }
+    if (!mounted) return;
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute(builder: (_) => const MainNavigationScreen()),
+    );
   }
 
   @override
   void dispose() {
-    _animationController.dispose();
+    _drop.dispose();
+    _progress.dispose();
     super.dispose();
   }
 
+  static const _fallingNumbers = [3, 7, 11, 13, 18, 22, 25];
+
+  // Two staggered rows inside the top 20% of the screen, spaced so that
+  // 56dp (BallSize.lg) balls never overlap on a 360dp-wide phone.
+  // Row A (4 balls @ y=4%): indices 0,2,4,6  ·  Row B (3 balls @ y=15%): indices 1,3,5
+  static const _ballX = [0.06, 0.18, 0.30, 0.42, 0.54, 0.66, 0.78];
+  static const _ballY = [0.04, 0.15, 0.04, 0.15, 0.04, 0.15, 0.04];
+
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final primaryColor = Theme.of(context).primaryColor;
-
     return Scaffold(
-      body: Container(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: isDark
-                ? [
-                    AppColors.darkBackground,
-                    AppColors.darkSurface,
-                  ]
-                : [
-                    AppColors.primaryGreen,
-                    AppColors.secondaryGreen,
-                  ],
+      backgroundColor: LotoTokens.forest,
+      body: Stack(
+        children: [
+          const Positioned.fill(
+            child: HalftoneBackground(
+              dotColor: Color(0x1FD9FF3D),
+              dotSize: 1.5,
+              spacing: 14,
+            ),
           ),
-        ),
-        child: SafeArea(
-          child: Center(
-            child: FadeTransition(
-              opacity: _fadeAnimation,
-              child: ScaleTransition(
-                scale: _scaleAnimation,
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    // Logo/Ícone do App
-                    Container(
-                      width: 120,
-                      height: 120,
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        shape: BoxShape.circle,
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withOpacity(0.2),
-                            blurRadius: 20,
-                            offset: const Offset(0, 10),
-                          ),
-                        ],
-                      ),
-                      child: Icon(
-                        Icons.casino,
-                        size: 70,
-                        color: primaryColor,
-                      ),
+          // Falling balls (cascade down, parallax + rotation)
+          ...List.generate(_fallingNumbers.length, (i) {
+            final n = _fallingNumbers[i];
+            final delay = 0.05 + i * 0.08;
+            final variant = i % 3 == 0
+                ? BallVariant.lime
+                : i % 3 == 1
+                    ? BallVariant.cream
+                    : BallVariant.defaultGreen;
+            return AnimatedBuilder(
+              animation: _drop,
+              builder: (context, _) {
+                final screen = MediaQuery.of(context).size;
+                final t = ((_drop.value - delay) / (1 - delay)).clamp(0.0, 1.0);
+                final eased = Curves.easeOutCubic.transform(t);
+                final targetY = screen.height * _ballY[i];
+                final left = screen.width * _ballX[i];
+                return Positioned(
+                  left: left,
+                  top: -80 + eased * (targetY + 80),
+                  child: Transform.rotate(
+                    angle: i * 0.9 * eased,
+                    child: Opacity(
+                      opacity: eased,
+                      child: Ball(n: n, variant: variant, size: BallSize.lg),
                     ),
-                    const SizedBox(height: 40),
+                  ),
+                );
+              },
+            );
+          }),
 
-                    // Nome do App
-                    Text(
+          // Centerpiece
+          Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                _BigFifteen(controller: _drop),
+                const SizedBox(height: 28),
+                ScaleTransition(
+                  scale: CurvedAnimation(
+                    parent: _drop,
+                    curve: const Interval(0.35, 1, curve: Curves.easeOutBack),
+                  ),
+                  child: FadeTransition(
+                    opacity: CurvedAnimation(
+                      parent: _drop,
+                      curve: const Interval(0.35, 1, curve: Curves.easeIn),
+                    ),
+                    child: Text(
                       'LotoGenius',
-                      style: TextStyle(
-                        fontSize: 32,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
-                        letterSpacing: 1.2,
-                      ),
+                      style: LotoTokens.display(size: 56, color: LotoTokens.cream),
                     ),
-                    const SizedBox(height: 8),
-                    Text(
-                      AppLocalizations.of(context)?.appSubtitle ??
-                          'Gerador Inteligente de Jogos',
-                      style: TextStyle(
-                        fontSize: 16,
-                        color: Colors.white.withOpacity(0.9),
-                      ),
-                    ),
-                    const SizedBox(height: 60),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                FadeTransition(
+                  opacity: CurvedAnimation(
+                    parent: _drop,
+                    curve: const Interval(0.55, 1),
+                  ),
+                  child: Eyebrow(
+                    '${AppLocalizations.of(context).splashTagline} · v1.0',
+                    color: LotoTokens.lime,
+                    opacity: 1,
+                  ),
+                ),
+              ],
+            ),
+          ),
 
-                    // Indicador de Progresso
-                    Container(
-                      width: MediaQuery.of(context).size.width * 0.7,
-                      child: Column(
-                        children: [
-                          // Barra de progresso
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(10),
-                            child: LinearProgressIndicator(
-                              value: _progress,
-                              minHeight: 6,
-                              backgroundColor: Colors.white.withOpacity(0.3),
-                              valueColor: AlwaysStoppedAnimation<Color>(
-                                Colors.white,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(height: 24),
+          // Bottom progress bar
+          Positioned(
+            left: 40,
+            right: 40,
+            bottom: 60,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(999),
+              child: AnimatedBuilder(
+                animation: _progress,
+                builder: (context, _) {
+                  return LinearProgressIndicator(
+                    value: _progress.value,
+                    minHeight: 4,
+                    backgroundColor: LotoTokens.cream.withValues(alpha: 0.15),
+                    valueColor: const AlwaysStoppedAnimation(LotoTokens.lime),
+                  );
+                },
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
 
-                          // Status atual
-                          Text(
-                            _currentStatus,
-                            style: TextStyle(
-                              fontSize: 14,
-                              color: Colors.white.withOpacity(0.9),
-                            ),
-                            textAlign: TextAlign.center,
-                          ),
-                          const SizedBox(height: 8),
+class _BigFifteen extends StatelessWidget {
+  final AnimationController controller;
+  const _BigFifteen({required this.controller});
 
-                          // Percentual
-                          Text(
-                            '${(_progress * 100).toInt()}%',
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: Colors.white.withOpacity(0.7),
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: controller,
+      builder: (context, _) {
+        final t = Curves.elasticOut.transform(
+          ((controller.value - 0.15) / 0.85).clamp(0.0, 1.0),
+        );
+        return Transform.scale(
+          scale: 0.4 + t * 0.6,
+          child: Transform.rotate(
+            angle: -math.pi / 16 + (math.pi / 16) * t,
+            child: Container(
+              width: 110,
+              height: 110,
+              decoration: BoxDecoration(
+                color: LotoTokens.lime,
+                shape: BoxShape.circle,
+                border: Border.all(color: LotoTokens.ink, width: 3),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.25),
+                    offset: const Offset(0, 8),
+                    blurRadius: 0,
+                  ),
+                ],
+              ),
+              alignment: Alignment.center,
+              child: Text(
+                '15',
+                style: LotoTokens.mono(
+                  size: 56,
+                  color: LotoTokens.ink,
+                  letterSpacing: -2,
                 ),
               ),
             ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 }

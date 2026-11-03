@@ -4,9 +4,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/timezone.dart' as tz;
 import 'package:timezone/data/latest_all.dart' as tz;
 import 'dart:async';
-import 'dart:io';
+import '../l10n/app_localizations.dart';
 import '../models/game.dart';
 import '../models/lottery_result.dart';
+import 'locale_preference.dart';
 
 /// Serviço para gerenciar notificações locais
 class NotificationService {
@@ -18,10 +19,34 @@ class NotificationService {
       FlutterLocalNotificationsPlugin();
   bool _initialized = false;
 
-  // IDs de notificações
-  static const int _reminderNotificationId = 1001;
+  // IDs de notificações. Reminders use their own range (base + weekday) so
+  // they never collide with the one-off notifications.
   static const int _newResultNotificationId = 1002;
   static const int _prizeNotificationId = 1003;
+  static const int _reminderIdBase = 2000;
+
+  /// Reminder IDs used by older versions (1001 + Mon/Wed/Fri).
+  static const List<int> _legacyReminderIds = [1002, 1004, 1006];
+  static const String _legacyRemindersClearedKey = 'notifications_legacy_reminders_cleared';
+
+  /// Lotofácil draws run Monday to Saturday.
+  static const List<int> drawWeekdays = [
+    DateTime.monday,
+    DateTime.tuesday,
+    DateTime.wednesday,
+    DateTime.thursday,
+    DateTime.friday,
+    DateTime.saturday,
+  ];
+
+  /// Notification payloads: which tab a tap should open.
+  static const String payloadGames = 'games';
+  static const String payloadHome = 'home';
+
+  final StreamController<String> _taps = StreamController<String>.broadcast();
+
+  /// Payloads of notifications tapped while the app is running.
+  Stream<String> get taps => _taps.stream;
 
   // Chaves para SharedPreferences
   static const String _enabledKey = 'notifications_enabled';
@@ -31,37 +56,27 @@ class NotificationService {
   static const String _reminderTimeKey = 'notifications_reminder_time';
   static const String _lastNotifiedContestKey = 'last_notified_contest';
 
-  /// Inicializa o serviço de notificações
+  /// Inicializa o serviço de notificações. Does not ask for permission;
+  /// that happens when the user turns notifications on
+  /// ([requestPermission]) so startup is never blocked by a system dialog.
   Future<bool> initialize() async {
     if (_initialized) return true;
 
     try {
-      // Inicializa timezone
       tz.initializeTimeZones();
-      if (Platform.isAndroid || Platform.isIOS) {
-        final String timeZoneName = await _getLocalTimeZone();
-        tz.setLocalLocation(tz.getLocation(timeZoneName));
-      } else {
-        tz.setLocalLocation(tz.getLocation('America/Sao_Paulo'));
-      }
+      tz.setLocalLocation(_deviceLocation());
 
-      // Configuração Android
       const androidSettings = AndroidInitializationSettings('@mipmap/ic_launcher');
-
-      // Configuração iOS
       const iosSettings = DarwinInitializationSettings(
-        requestAlertPermission: true,
-        requestBadgePermission: true,
-        requestSoundPermission: true,
+        requestAlertPermission: false,
+        requestBadgePermission: false,
+        requestSoundPermission: false,
       );
-
-      // Configuração inicial
       const initSettings = InitializationSettings(
         android: androidSettings,
         iOS: iosSettings,
       );
 
-      // Inicializa o plugin
       final initialized = await _notifications.initialize(
         initSettings,
         onDidReceiveNotificationResponse: _onNotificationTapped,
@@ -69,12 +84,7 @@ class NotificationService {
 
       if (initialized ?? false) {
         _initialized = true;
-
-        // Solicita permissões no Android 13+
-        if (defaultTargetPlatform == TargetPlatform.android) {
-          await _requestAndroidPermissions();
-        }
-
+        await _clearLegacyReminders();
         debugPrint('NotificationService: Inicializado com sucesso');
       }
 
@@ -85,35 +95,86 @@ class NotificationService {
     }
   }
 
-  /// Obtém o timezone local do dispositivo
-  Future<String> _getLocalTimeZone() async {
-    try {
-      // Para Android e iOS, usa o timezone local que já foi configurado pelo sistema
-      // Retorna o nome padrão do Brasil
-      return 'America/Sao_Paulo';
-    } catch (e) {
-      debugPrint('NotificationService: Erro ao obter timezone: $e');
-      return 'America/Sao_Paulo'; // Fallback para Brasil
+  /// Fixed-offset zone matching the device clock, so reminders fire at the
+  /// user's local time wherever they are. Brazil has no DST, so a fixed
+  /// offset is exact there; elsewhere it is right until the next DST change
+  /// (reminders are rescheduled whenever settings change).
+  tz.Location _deviceLocation() {
+    final offset = DateTime.now().timeZoneOffset;
+    if (offset.inMinutes % 60 == 0) {
+      final hours = offset.inHours;
+      // IANA "Etc/GMT" names use inverted signs: UTC-3 is "Etc/GMT+3".
+      final name = hours == 0
+          ? 'Etc/GMT'
+          : 'Etc/GMT${hours > 0 ? '-' : '+'}${hours.abs()}';
+      try {
+        return tz.getLocation(name);
+      } catch (_) {}
+    }
+    return tz.getLocation('America/Sao_Paulo');
+  }
+
+  /// Older versions scheduled Mon/Wed/Fri reminders with IDs that overlap
+  /// the new-result ID; cancel them once so they stop firing.
+  Future<void> _clearLegacyReminders() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (prefs.getBool(_legacyRemindersClearedKey) ?? false) return;
+    for (final id in _legacyReminderIds) {
+      await _notifications.cancel(id);
+    }
+    await prefs.setBool(_legacyRemindersClearedKey, true);
+    if (await isEnabled() && await isReminderEnabled()) {
+      await scheduleContestReminder();
     }
   }
 
-  /// Solicita permissões no Android 13+
-  Future<void> _requestAndroidPermissions() async {
-    try {
-      final androidPlugin = _notifications.resolvePlatformSpecificImplementation<
+  AndroidFlutterLocalNotificationsPlugin? get _android =>
+      _notifications.resolvePlatformSpecificImplementation<
           AndroidFlutterLocalNotificationsPlugin>();
-      if (androidPlugin != null) {
-        await androidPlugin.requestNotificationsPermission();
-      }
+
+  /// Asks for the Android 13+ notification permission. Returns whether
+  /// notifications can be shown.
+  Future<bool> requestPermission() async {
+    try {
+      final android = _android;
+      if (android == null) return true;
+      if (await android.areNotificationsEnabled() ?? false) return true;
+      return await android.requestNotificationsPermission() ?? false;
     } catch (e) {
       debugPrint('NotificationService: Erro ao solicitar permissões: $e');
+      return false;
     }
   }
 
-  /// Callback quando uma notificação é tocada
-  void _onNotificationTapped(NotificationResponse response) {
-    debugPrint('NotificationService: Notificação tocada: ${response.id}');
+  /// Whether the system currently allows this app to show notifications.
+  Future<bool> systemAllowsNotifications() async {
+    try {
+      return await _android?.areNotificationsEnabled() ?? true;
+    } catch (_) {
+      return true;
+    }
   }
+
+  void _onNotificationTapped(NotificationResponse response) {
+    final payload = response.payload;
+    if (payload != null) _taps.add(payload);
+  }
+
+  /// Payload of the notification that launched the app, if any.
+  Future<String?> launchPayload() async {
+    try {
+      final details = await _notifications.getNotificationAppLaunchDetails();
+      if (details?.didNotificationLaunchApp ?? false) {
+        return details!.notificationResponse?.payload;
+      }
+    } catch (e) {
+      debugPrint('NotificationService: Erro ao ler notificação de abertura: $e');
+    }
+    return null;
+  }
+
+  Future<AppLocalizations> _strings() async =>
+      lookupAppLocalizations(await LocalePreference.load());
 
   /// Verifica se as notificações estão habilitadas
   Future<bool> isEnabled() async {
@@ -125,9 +186,11 @@ class NotificationService {
   Future<void> setEnabled(bool enabled) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(_enabledKey, enabled);
-    
-    if (!enabled) {
-      // Cancela todas as notificações quando desabilita
+
+    if (enabled) {
+      // Bring back reminders that were cancelled when notifications went off.
+      await scheduleContestReminder();
+    } else {
       await cancelAll();
     }
   }
@@ -142,13 +205,11 @@ class NotificationService {
   Future<void> setReminderEnabled(bool enabled) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(_reminderEnabledKey, enabled);
-    
+
     if (enabled) {
-      // Agenda o lembrete quando habilitado
       await scheduleContestReminder();
     } else {
-      // Cancela o lembrete quando desabilitado
-      await _notifications.cancel(_reminderNotificationId);
+      await cancelReminders();
     }
   }
 
@@ -186,14 +247,14 @@ class NotificationService {
   Future<void> setReminderTime(int minutes) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setInt(_reminderTimeKey, minutes);
-    
+
     // Reagenda o lembrete com o novo horário
     if (await isReminderEnabled()) {
       await scheduleContestReminder();
     }
   }
 
-  /// Agenda lembrete de sorteio (Lotofácil geralmente ocorre às segundas, quartas e sextas)
+  /// Agenda um lembrete semanal para cada dia de sorteio (segunda a sábado).
   Future<void> scheduleContestReminder() async {
     if (!await isEnabled() || !await isReminderEnabled()) {
       return;
@@ -203,42 +264,36 @@ class NotificationService {
       final reminderTime = await getReminderTime();
       final hour = reminderTime ~/ 60;
       final minute = reminderTime % 60;
+      final l10n = await _strings();
 
-      // Cancela lembrete anterior
-      await _notifications.cancel(_reminderNotificationId);
+      await cancelReminders();
 
-      // Agenda para segunda, quarta e sexta
-      final weekdays = [DateTime.monday, DateTime.wednesday, DateTime.friday];
-
-      for (final weekday in weekdays) {
-        final androidDetails = AndroidNotificationDetails(
+      final details = NotificationDetails(
+        android: AndroidNotificationDetails(
           'contest_reminders',
-          'Lembretes de Sorteios',
-          channelDescription: 'Notificações para lembrar dos sorteios da Lotofácil',
+          l10n.contestReminders,
+          channelDescription: l10n.contestRemindersDescription,
           importance: Importance.high,
           priority: Priority.high,
           enableVibration: true,
           playSound: true,
-        );
-
-        const iosDetails = DarwinNotificationDetails(
+        ),
+        iOS: const DarwinNotificationDetails(
           presentAlert: true,
           presentBadge: true,
           presentSound: true,
-        );
+        ),
+      );
 
-        final details = NotificationDetails(
-          android: androidDetails,
-          iOS: iosDetails,
-        );
-
+      for (final weekday in drawWeekdays) {
         await _notifications.zonedSchedule(
-          _reminderNotificationId + weekday,
-          'Lembrete de Sorteio',
-          'Hoje tem sorteio da Lotofácil! Não esqueça de apostar.',
-          _nextInstanceOfDayOfWeek(weekday, hour, minute),
+          _reminderIdBase + weekday,
+          l10n.contestReminderTitle,
+          l10n.contestReminderBody,
+          nextInstanceOf(weekday, hour, minute, tz.TZDateTime.now(tz.local)),
           details,
-          androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+          payload: payloadHome,
+          androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
           uiLocalNotificationDateInterpretation:
               UILocalNotificationDateInterpretation.absoluteTime,
           matchDateTimeComponents: DateTimeComponents.dayOfWeekAndTime,
@@ -251,22 +306,16 @@ class NotificationService {
     }
   }
 
-  /// Calcula o próximo horário para um dia da semana específico
-  tz.TZDateTime _nextInstanceOfDayOfWeek(int weekday, int hour, int minute) {
-    final now = tz.TZDateTime.now(tz.local);
-    var scheduledDate = tz.TZDateTime(tz.local, now.year, now.month, now.day, hour, minute);
-    
-    // Se já passou hoje, agenda para a próxima ocorrência
-    if (scheduledDate.isBefore(now)) {
-      scheduledDate = scheduledDate.add(const Duration(days: 7));
+  /// First moment at or after [now] that falls on [weekday] at hour:minute.
+  @visibleForTesting
+  static tz.TZDateTime nextInstanceOf(
+      int weekday, int hour, int minute, tz.TZDateTime now) {
+    var scheduled = tz.TZDateTime(
+        now.location, now.year, now.month, now.day, hour, minute);
+    while (scheduled.weekday != weekday || scheduled.isBefore(now)) {
+      scheduled = scheduled.add(const Duration(days: 1));
     }
-    
-    // Ajusta para o dia da semana correto
-    while (scheduledDate.weekday != weekday) {
-      scheduledDate = scheduledDate.add(const Duration(days: 1));
-    }
-    
-    return scheduledDate;
+    return scheduled;
   }
 
   /// Notifica sobre novo resultado disponível
@@ -278,45 +327,41 @@ class NotificationService {
     // Verifica se já notificou sobre este concurso
     final prefs = await SharedPreferences.getInstance();
     final lastNotified = prefs.getInt(_lastNotifiedContestKey) ?? 0;
-    
+
     if (result.number <= lastNotified) {
       return; // Já notificou sobre este concurso
     }
 
     try {
-      final androidDetails = AndroidNotificationDetails(
-        'new_results',
-        'Novos Resultados',
-        channelDescription: 'Notificações quando novos resultados estão disponíveis',
-        importance: Importance.high,
-        priority: Priority.high,
-        enableVibration: true,
-        playSound: true,
-        styleInformation: BigTextStyleInformation(
-          'Concurso ${result.number} realizado!\n'
-          'Números: ${result.drawnNumbers.map((n) => n.toString().padLeft(2, '0')).join(' ')}',
-        ),
-      );
-
-      const iosDetails = DarwinNotificationDetails(
-        presentAlert: true,
-        presentBadge: true,
-        presentSound: true,
-      );
-
+      final l10n = await _strings();
+      final numbers =
+          result.drawnNumbers.map((n) => n.toString().padLeft(2, '0')).join(' ');
       final details = NotificationDetails(
-        android: androidDetails,
-        iOS: iosDetails,
+        android: AndroidNotificationDetails(
+          'new_results',
+          l10n.newResults,
+          channelDescription: l10n.newResultsDescription,
+          importance: Importance.high,
+          priority: Priority.high,
+          enableVibration: true,
+          playSound: true,
+          styleInformation: BigTextStyleInformation('${l10n.newResultBody}\n$numbers'),
+        ),
+        iOS: const DarwinNotificationDetails(
+          presentAlert: true,
+          presentBadge: true,
+          presentSound: true,
+        ),
       );
 
       await _notifications.show(
         _newResultNotificationId,
-        'Novo Resultado - Concurso ${result.number}',
-        'Confira os números sorteados',
+        l10n.newResultTitle(result.number),
+        l10n.newResultBody,
         details,
+        payload: payloadGames,
       );
 
-      // Salva o número do concurso notificado
       await prefs.setInt(_lastNotifiedContestKey, result.number);
 
       debugPrint('NotificationService: Notificação de novo resultado enviada');
@@ -332,45 +377,34 @@ class NotificationService {
     }
 
     try {
+      final l10n = await _strings();
       final prizeCount = prizeGames.length;
       final bestMatch = prizeGames
           .map((g) => g.matchesCount ?? 0)
           .reduce((a, b) => a > b ? a : b);
 
-      String title;
-      String body;
-
-      if (prizeCount == 1) {
-        title = 'Parabéns! Você ganhou!';
-        body =
-            'Um de seus jogos teve $bestMatch acertos no concurso ${result.number}!';
-      } else {
-        title = 'Parabéns! Você ganhou!';
-        body =
-            '$prizeCount de seus jogos tiveram acertos no concurso ${result.number}! Melhor: $bestMatch acertos.';
-      }
-
-      final androidDetails = AndroidNotificationDetails(
-        'prizes',
-        'Jogos Premiados',
-        channelDescription: 'Notificações quando seus jogos são premiados',
-        importance: Importance.max,
-        priority: Priority.max,
-        enableVibration: true,
-        playSound: true,
-        styleInformation: BigTextStyleInformation(body),
-      );
-
-      const iosDetails = DarwinNotificationDetails(
-        presentAlert: true,
-        presentBadge: true,
-        presentSound: true,
-        interruptionLevel: InterruptionLevel.critical,
-      );
+      final title = l10n.prizeTitle;
+      final body = prizeCount == 1
+          ? l10n.prizeBodySingle(bestMatch, result.number)
+          : l10n.prizeBodyMultiple(prizeCount, result.number, bestMatch);
 
       final details = NotificationDetails(
-        android: androidDetails,
-        iOS: iosDetails,
+        android: AndroidNotificationDetails(
+          'prizes',
+          l10n.prizeNotifications,
+          channelDescription: l10n.prizeNotificationsDescription,
+          importance: Importance.max,
+          priority: Priority.max,
+          enableVibration: true,
+          playSound: true,
+          styleInformation: BigTextStyleInformation(body),
+        ),
+        iOS: const DarwinNotificationDetails(
+          presentAlert: true,
+          presentBadge: true,
+          presentSound: true,
+          interruptionLevel: InterruptionLevel.critical,
+        ),
       );
 
       await _notifications.show(
@@ -378,6 +412,7 @@ class NotificationService {
         title,
         body,
         details,
+        payload: payloadGames,
       );
 
       debugPrint('NotificationService: Notificação de prêmio enviada');
@@ -389,14 +424,13 @@ class NotificationService {
   /// Cancela todas as notificações
   Future<void> cancelAll() async {
     await _notifications.cancelAll();
-      debugPrint('NotificationService: Todas as notificações canceladas');
+    debugPrint('NotificationService: Todas as notificações canceladas');
   }
 
   /// Cancela notificações de lembrete
   Future<void> cancelReminders() async {
-    final weekdays = [DateTime.monday, DateTime.wednesday, DateTime.friday];
-    for (final weekday in weekdays) {
-      await _notifications.cancel(_reminderNotificationId + weekday);
+    for (final weekday in drawWeekdays) {
+      await _notifications.cancel(_reminderIdBase + weekday);
     }
   }
 }

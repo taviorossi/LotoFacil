@@ -25,7 +25,7 @@ class EmptyState extends StatelessWidget {
     required BuildContext context,
     VoidCallback? onGenerateGame,
   }) {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
     return EmptyState(
       icon: Icons.casino_outlined,
       title: l10n.noGames,
@@ -40,7 +40,7 @@ class EmptyState extends StatelessWidget {
     required BuildContext context,
     VoidCallback? onClearSearch,
   }) {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
     return EmptyState(
       icon: Icons.search_off,
       title: l10n.emptyStateNoSearchResults,
@@ -55,7 +55,7 @@ class EmptyState extends StatelessWidget {
     required BuildContext context,
     VoidCallback? onRefresh,
   }) {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
     return EmptyState(
       icon: Icons.analytics_outlined,
       title: l10n.emptyStateNoData,

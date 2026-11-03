@@ -10,11 +10,16 @@ class PatternPrediction {
   final double confidence;
   final String reason;
 
+  /// How many times the underlying pattern occurred (used to build a
+  /// localized [reason] in the UI).
+  final int frequency;
+
   PatternPrediction({
     required this.numbers,
     required this.type,
     required this.confidence,
     required this.reason,
+    this.frequency = 0,
   });
 }
 
@@ -66,20 +71,14 @@ class PatternPredictor {
       final hasRisingNumbers = patternNumbers.any((n) => risingNumbers.contains(n));
 
       if (hasRisingNumbers) {
-        final frequencyWeight = (pattern.frequency / results.length).clamp(0.0, 0.5);
-        final trendWeight = patternNumbers
-                .where((n) => risingNumbers.contains(n))
-                .length /
-            patternNumbers.length *
-            0.5;
-
-        final confidence = (frequencyWeight + trendWeight).clamp(0.0, 1.0);
+        final confidence = _confidence(pattern, patternNumbers, risingNumbers, results.length);
 
         predictions.add(PatternPrediction(
           numbers: patternNumbers,
           type: PatternType.sequence,
           confidence: confidence,
           reason: 'Sequência frequente (${pattern.frequency}x) com números em alta',
+          frequency: pattern.frequency,
         ));
       }
     }
@@ -107,26 +106,36 @@ class PatternPredictor {
       final hasRisingNumbers = patternNumbers.any((n) => risingNumbers.contains(n));
 
       if (hasRisingNumbers) {
-        final frequencyWeight = (pattern.frequency / results.length).clamp(0.0, 0.4);
-        final trendWeight = patternNumbers
-                .where((n) => risingNumbers.contains(n))
-                .length /
-            patternNumbers.length *
-            0.4;
-        final recencyWeight = 0.2;
-
-        final confidence = (frequencyWeight + trendWeight + recencyWeight).clamp(0.0, 1.0);
+        final confidence = _confidence(pattern, patternNumbers, risingNumbers, results.length);
 
         predictions.add(PatternPrediction(
           numbers: patternNumbers,
           type: PatternType.cluster,
           confidence: confidence,
           reason: 'Cluster frequente (${pattern.frequency}x) com números em alta',
+          frequency: pattern.frequency,
         ));
       }
     }
 
     return predictions;
+  }
+
+  /// Share of the analysed draws in which the pattern appeared, nudged up
+  /// (at most +10% relative) when its numbers are trending up. It's a
+  /// historical rate, not a probability boost: e.g. any given pair shows up
+  /// in ~35% of draws by chance alone.
+  static double _confidence(
+    Pattern pattern,
+    List<int> patternNumbers,
+    List<int> risingNumbers,
+    int draws,
+  ) {
+    if (draws == 0 || patternNumbers.isEmpty) return 0;
+    final rate = pattern.frequency / draws;
+    final risingShare =
+        patternNumbers.where(risingNumbers.contains).length / patternNumbers.length;
+    return (rate * (1 + 0.1 * risingShare)).clamp(0.0, 0.95);
   }
 
   /// Prediz pares que podem aparecer
@@ -149,21 +158,14 @@ class PatternPredictor {
       final hasRisingNumbers = patternNumbers.any((n) => risingNumbers.contains(n));
 
       if (hasRisingNumbers && pattern.frequency >= 5) {
-        final frequencyWeight = (pattern.frequency / results.length).clamp(0.0, 0.3);
-        final trendWeight = patternNumbers
-                .where((n) => risingNumbers.contains(n))
-                .length /
-            patternNumbers.length *
-            0.5;
-        final recencyWeight = 0.2;
-
-        final confidence = (frequencyWeight + trendWeight + recencyWeight).clamp(0.0, 1.0);
+        final confidence = _confidence(pattern, patternNumbers, risingNumbers, results.length);
 
         predictions.add(PatternPrediction(
           numbers: patternNumbers,
           type: PatternType.pair,
           confidence: confidence,
           reason: 'Par frequente (${pattern.frequency}x) com números em alta',
+          frequency: pattern.frequency,
         ));
       }
     }

@@ -23,7 +23,18 @@ class StatisticsCacheService {
   static const Duration _cacheTtl = Duration(minutes: 30);
   
   /// Verifica se o cache é válido baseado no timestamp e nos dados
-  bool _isCacheValid(String? timestampStr, List<LotteryResult> currentResults) {
+  /// Identifies the data a cached computation was derived from: the latest
+  /// contest and how many results were used.
+  static String signatureOf(List<LotteryResult> results) =>
+      results.isEmpty ? 'empty' : '${results.first.number}:${results.length}';
+
+  static String _sigKey(String cacheKey) => '${cacheKey}_sig';
+
+  bool _isCacheValid(
+    String? timestampStr,
+    List<LotteryResult> currentResults,
+    String? storedSignature,
+  ) {
     if (timestampStr == null) return false;
     
     try {
@@ -35,9 +46,9 @@ class StatisticsCacheService {
         return false;
       }
       
-      // Verifica se os dados mudaram (comparando número do último resultado)
-      // Isso é uma verificação simples, mas eficaz
-      return true;
+      // Stale as soon as a new contest arrives or a different number of
+      // results was loaded.
+      return storedSignature == signatureOf(currentResults);
     } catch (e) {
       debugPrint('Erro ao verificar validade do cache: $e');
       return false;
@@ -51,7 +62,7 @@ class StatisticsCacheService {
       final cachedData = prefs.getString(_frequencyMapKey);
       final timestampStr = prefs.getString(_frequencyMapTimestampKey);
       
-      if (cachedData == null || !_isCacheValid(timestampStr, currentResults)) {
+      if (cachedData == null || !_isCacheValid(timestampStr, currentResults, prefs.getString(_sigKey(_frequencyMapKey)))) {
         return null;
       }
       
@@ -64,7 +75,7 @@ class StatisticsCacheService {
   }
   
   /// Salva frequências no cache
-  Future<void> cacheFrequencyMap(Map<int, int> frequencyMap) async {
+  Future<void> cacheFrequencyMap(Map<int, int> frequencyMap, List<LotteryResult> source) async {
     try {
       final prefs = await SharedPreferences.getInstance();
       final jsonData = frequencyMap.map((key, value) => MapEntry(key.toString(), value));
@@ -72,6 +83,7 @@ class StatisticsCacheService {
       
       await prefs.setString(_frequencyMapKey, json.encode(jsonData));
       await prefs.setString(_frequencyMapTimestampKey, timestamp);
+      await prefs.setString(_sigKey(_frequencyMapKey), signatureOf(source));
     } catch (e) {
       debugPrint('Erro ao salvar cache de frequências: $e');
     }
@@ -84,7 +96,7 @@ class StatisticsCacheService {
       final cachedData = prefs.getString(_gapFrequencyKey);
       final timestampStr = prefs.getString(_gapFrequencyTimestampKey);
       
-      if (cachedData == null || !_isCacheValid(timestampStr, currentResults)) {
+      if (cachedData == null || !_isCacheValid(timestampStr, currentResults, prefs.getString(_sigKey(_gapFrequencyKey)))) {
         return null;
       }
       
@@ -97,7 +109,7 @@ class StatisticsCacheService {
   }
   
   /// Salva análise de gaps no cache
-  Future<void> cacheGapFrequency(Map<int, int> gapFrequency) async {
+  Future<void> cacheGapFrequency(Map<int, int> gapFrequency, List<LotteryResult> source) async {
     try {
       final prefs = await SharedPreferences.getInstance();
       final jsonData = gapFrequency.map((key, value) => MapEntry(key.toString(), value));
@@ -105,6 +117,7 @@ class StatisticsCacheService {
       
       await prefs.setString(_gapFrequencyKey, json.encode(jsonData));
       await prefs.setString(_gapFrequencyTimestampKey, timestamp);
+      await prefs.setString(_sigKey(_gapFrequencyKey), signatureOf(source));
     } catch (e) {
       debugPrint('Erro ao salvar cache de gaps: $e');
     }
@@ -117,7 +130,7 @@ class StatisticsCacheService {
       final cachedData = prefs.getString(_positionFrequencyKey);
       final timestampStr = prefs.getString(_positionFrequencyTimestampKey);
       
-      if (cachedData == null || !_isCacheValid(timestampStr, currentResults)) {
+      if (cachedData == null || !_isCacheValid(timestampStr, currentResults, prefs.getString(_sigKey(_positionFrequencyKey)))) {
         return null;
       }
       
@@ -136,7 +149,7 @@ class StatisticsCacheService {
   }
   
   /// Salva análise de posições no cache
-  Future<void> cachePositionFrequency(Map<int, Map<int, int>> positionFrequency) async {
+  Future<void> cachePositionFrequency(Map<int, Map<int, int>> positionFrequency, List<LotteryResult> source) async {
     try {
       final prefs = await SharedPreferences.getInstance();
       final jsonData = positionFrequency.map((key, value) {
@@ -147,6 +160,7 @@ class StatisticsCacheService {
       
       await prefs.setString(_positionFrequencyKey, json.encode(jsonData));
       await prefs.setString(_positionFrequencyTimestampKey, timestamp);
+      await prefs.setString(_sigKey(_positionFrequencyKey), signatureOf(source));
     } catch (e) {
       debugPrint('Erro ao salvar cache de posições: $e');
     }
@@ -159,7 +173,7 @@ class StatisticsCacheService {
       final cachedData = prefs.getString(_patternsKey);
       final timestampStr = prefs.getString(_patternsTimestampKey);
       
-      if (cachedData == null || !_isCacheValid(timestampStr, currentResults)) {
+      if (cachedData == null || !_isCacheValid(timestampStr, currentResults, prefs.getString(_sigKey(_patternsKey)))) {
         return null;
       }
       
