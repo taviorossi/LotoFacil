@@ -464,7 +464,7 @@ class _GameRow extends StatelessWidget {
                                       : const Color(0xFFEEEEEE),
                               borderRadius: BorderRadius.circular(6),
                             ),
-                            child: Text('Q$quality', style: LotoTokens.mono(size: 10)),
+                            child: Text(l10n.balanceBadge(quality), style: LotoTokens.mono(size: 10)),
                           ),
                         ],
                       ),

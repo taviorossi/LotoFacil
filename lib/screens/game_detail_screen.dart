@@ -473,6 +473,11 @@ class _QualityCard extends StatelessWidget {
             ),
             const SizedBox(height: 10),
           ],
+          // What the score is — and isn't.
+          Text(
+            AppLocalizations.of(context).detailBalanceNote,
+            style: LotoTokens.sans(size: 11, color: s.textMuted, height: 1.4),
+          ),
         ],
       ),
     );

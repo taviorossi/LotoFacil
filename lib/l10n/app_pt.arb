@@ -683,14 +683,6 @@
   "@numbersLabel": {
     "description": "Label de números"
   },
-  "quality": "Qualidade",
-  "@quality": {
-    "description": "Label de qualidade"
-  },
-  "showHighQualityOnly": "Mostrar apenas jogos de alta qualidade (≥65)",
-  "@showHighQualityOnly": {
-    "description": "Texto de mostrar apenas alta qualidade"
-  },
   "showCoverageAnalysis": "Mostrar análise de cobertura",
   "@showCoverageAnalysis": {
     "description": "Texto de mostrar análise de cobertura"
@@ -1127,7 +1119,7 @@
       }
     }
   },
-  "revealQuality": "QUALIDADE {score}/100",
+  "revealQuality": "EQUILÍBRIO {score}/100",
   "@revealQuality": {
     "description": "revealQuality",
     "placeholders": {
@@ -1798,7 +1790,7 @@
   "@detailYouWon": {
     "description": "detailYouWon"
   },
-  "detailQualityEyebrow": "QUALIDADE DO JOGO",
+  "detailQualityEyebrow": "EQUILÍBRIO DO JOGO",
   "@detailQualityEyebrow": {
     "description": "detailQualityEyebrow"
   },
@@ -2267,5 +2259,18 @@
   "homeTileAggressiveSub": "Números menos sorteados",
   "@homeTileAggressiveSub": {
     "description": "homeTileAggressiveSub"
+  },
+  "balanceBadge": "EQ{score}",
+  "@balanceBadge": {
+    "description": "balanceBadge",
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "detailBalanceNote": "Mede o quanto o jogo se parece com os sorteios reais (soma, pares/ímpares, distribuição). Não muda a chance de ganhar: todas as combinações têm a mesma probabilidade.",
+  "@detailBalanceNote": {
+    "description": "detailBalanceNote"
   }
 }

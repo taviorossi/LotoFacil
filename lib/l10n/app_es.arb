@@ -209,8 +209,6 @@
   "date": "Fecha",
   "points": "Puntos",
   "numbersLabel": "Números",
-  "quality": "Calidad",
-  "showHighQualityOnly": "Mostrar solo juegos de alta calidad (≥65)",
   "showCoverageAnalysis": "Mostrar análisis de cobertura",
   "searchByNumbers": "Buscar por números...",
   "share": "Compartir",
@@ -641,7 +639,7 @@
       }
     }
   },
-  "revealQuality": "CALIDAD {score}/100",
+  "revealQuality": "EQUILIBRIO {score}/100",
   "@revealQuality": {
     "description": "revealQuality",
     "placeholders": {
@@ -893,7 +891,7 @@
   "detailContestEyebrow": "CONCURSO {number}",
   "detailPoints": "{count} puntos",
   "detailYouWon": "GANASTE",
-  "detailQualityEyebrow": "CALIDAD DEL JUEGO",
+  "detailQualityEyebrow": "EQUILIBRIO DEL JUEGO",
   "detailOddEvenDistribution": "Distribución impares/pares",
   "detailSumInRange": "Suma en el rango ideal",
   "detailStatisticalAlignment": "Alineación estadística",
@@ -980,5 +978,7 @@
   "ticketSavedChecked": "{count, plural, =1{1 juego importado} other{{count} juegos importados}} y verificado(s) en el sorteo {contest}",
   "ticketNothingNew": "Estos juegos ya están guardados.",
   "strategyOther": "Otro",
-  "homeTileAggressiveSub": "Números menos sorteados"
+  "homeTileAggressiveSub": "Números menos sorteados",
+  "balanceBadge": "EQ{score}",
+  "detailBalanceNote": "Mide cuánto se parece el juego a los sorteos reales (suma, pares/impares, distribución). No cambia la probabilidad de ganar: todas las combinaciones son igual de probables."
 }

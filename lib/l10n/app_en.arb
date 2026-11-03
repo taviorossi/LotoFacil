@@ -209,8 +209,6 @@
   "date": "Date",
   "points": "Points",
   "numbersLabel": "Numbers",
-  "quality": "Quality",
-  "showHighQualityOnly": "Show only high quality games (≥65)",
   "showCoverageAnalysis": "Show coverage analysis",
   "searchByNumbers": "Search by numbers...",
   "share": "Share",
@@ -641,7 +639,7 @@
       }
     }
   },
-  "revealQuality": "QUALITY {score}/100",
+  "revealQuality": "BALANCE {score}/100",
   "@revealQuality": {
     "description": "revealQuality",
     "placeholders": {
@@ -893,7 +891,7 @@
   "detailContestEyebrow": "CONTEST {number}",
   "detailPoints": "{count} points",
   "detailYouWon": "YOU WON",
-  "detailQualityEyebrow": "GAME QUALITY",
+  "detailQualityEyebrow": "GAME BALANCE",
   "detailOddEvenDistribution": "Odd/even distribution",
   "detailSumInRange": "Sum in the ideal range",
   "detailStatisticalAlignment": "Statistical alignment",
@@ -980,5 +978,7 @@
   "ticketSavedChecked": "{count, plural, =1{1 game imported} other{{count} games imported}} and checked against contest {contest}",
   "ticketNothingNew": "These games are already saved.",
   "strategyOther": "Other",
-  "homeTileAggressiveSub": "Least drawn numbers"
+  "homeTileAggressiveSub": "Least drawn numbers",
+  "balanceBadge": "BAL{score}",
+  "detailBalanceNote": "Measures how much the game resembles real draws (sum, odd/even, spread). It doesn't change your odds: every combination is equally likely."
 }

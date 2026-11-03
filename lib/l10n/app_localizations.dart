@@ -1024,18 +1024,6 @@ abstract class AppLocalizations {
   /// **'Números'**
   String get numbersLabel;
 
-  /// Label de qualidade
-  ///
-  /// In pt, this message translates to:
-  /// **'Qualidade'**
-  String get quality;
-
-  /// Texto de mostrar apenas alta qualidade
-  ///
-  /// In pt, this message translates to:
-  /// **'Mostrar apenas jogos de alta qualidade (≥65)'**
-  String get showHighQualityOnly;
-
   /// Texto de mostrar análise de cobertura
   ///
   /// In pt, this message translates to:
@@ -1681,7 +1669,7 @@ abstract class AppLocalizations {
   /// revealQuality
   ///
   /// In pt, this message translates to:
-  /// **'QUALIDADE {score}/100'**
+  /// **'EQUILÍBRIO {score}/100'**
   String revealQuality(int score);
 
   /// revealEvens
@@ -2455,7 +2443,7 @@ abstract class AppLocalizations {
   /// detailQualityEyebrow
   ///
   /// In pt, this message translates to:
-  /// **'QUALIDADE DO JOGO'**
+  /// **'EQUILÍBRIO DO JOGO'**
   String get detailQualityEyebrow;
 
   /// detailOddEvenDistribution
@@ -2979,6 +2967,18 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Números menos sorteados'**
   String get homeTileAggressiveSub;
+
+  /// balanceBadge
+  ///
+  /// In pt, this message translates to:
+  /// **'EQ{score}'**
+  String balanceBadge(int score);
+
+  /// detailBalanceNote
+  ///
+  /// In pt, this message translates to:
+  /// **'Mede o quanto o jogo se parece com os sorteios reais (soma, pares/ímpares, distribuição). Não muda a chance de ganhar: todas as combinações têm a mesma probabilidade.'**
+  String get detailBalanceNote;
 }
 
 class _AppLocalizationsDelegate

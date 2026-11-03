@@ -510,13 +510,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get numbersLabel => 'Números';
 
   @override
-  String get quality => 'Qualidade';
-
-  @override
-  String get showHighQualityOnly =>
-      'Mostrar apenas jogos de alta qualidade (≥65)';
-
-  @override
   String get showCoverageAnalysis => 'Mostrar análise de cobertura';
 
   @override
@@ -873,7 +866,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String revealQuality(int score) {
-    return 'QUALIDADE $score/100';
+    return 'EQUILÍBRIO $score/100';
   }
 
   @override
@@ -1332,7 +1325,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get detailYouWon => 'VOCÊ GANHOU';
 
   @override
-  String get detailQualityEyebrow => 'QUALIDADE DO JOGO';
+  String get detailQualityEyebrow => 'EQUILÍBRIO DO JOGO';
 
   @override
   String get detailOddEvenDistribution => 'Distribuição ímpares/pares';
@@ -1661,4 +1654,13 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get homeTileAggressiveSub => 'Números menos sorteados';
+
+  @override
+  String balanceBadge(int score) {
+    return 'EQ$score';
+  }
+
+  @override
+  String get detailBalanceNote =>
+      'Mede o quanto o jogo se parece com os sorteios reais (soma, pares/ímpares, distribuição). Não muda a chance de ganhar: todas as combinações têm a mesma probabilidade.';
 }

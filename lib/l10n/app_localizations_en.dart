@@ -506,12 +506,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get numbersLabel => 'Numbers';
 
   @override
-  String get quality => 'Quality';
-
-  @override
-  String get showHighQualityOnly => 'Show only high quality games (≥65)';
-
-  @override
   String get showCoverageAnalysis => 'Show coverage analysis';
 
   @override
@@ -867,7 +861,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String revealQuality(int score) {
-    return 'QUALITY $score/100';
+    return 'BALANCE $score/100';
   }
 
   @override
@@ -1324,7 +1318,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get detailYouWon => 'YOU WON';
 
   @override
-  String get detailQualityEyebrow => 'GAME QUALITY';
+  String get detailQualityEyebrow => 'GAME BALANCE';
 
   @override
   String get detailOddEvenDistribution => 'Odd/even distribution';
@@ -1653,4 +1647,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeTileAggressiveSub => 'Least drawn numbers';
+
+  @override
+  String balanceBadge(int score) {
+    return 'BAL$score';
+  }
+
+  @override
+  String get detailBalanceNote =>
+      'Measures how much the game resembles real draws (sum, odd/even, spread). It doesn\'t change your odds: every combination is equally likely.';
 }
