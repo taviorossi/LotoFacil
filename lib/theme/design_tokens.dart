@@ -95,7 +95,9 @@ class LotoTokens {
 /// Surface tokens that flip with theme brightness. Brand accents (lime, forest,
 /// coral, gold, etc.) keep their constants on LotoTokens — only neutrals flip.
 ///
-/// Dark values pulled verbatim from the design hand-off (tokens.css `.app-root.dark`).
+/// Dark values started from the design hand-off (tokens.css `.app-root.dark`),
+/// then moved to warm neutrals: its forest greens put page, cards and heroes
+/// within a shade of each other and tinted the whole screen green.
 @immutable
 class LotoSurface extends ThemeExtension<LotoSurface> {
   /// Page background — replaces LotoTokens.cream as the scaffold bg.
@@ -104,8 +106,11 @@ class LotoSurface extends ThemeExtension<LotoSurface> {
   /// Elevated card / sheet surface — replaces LotoTokens.paper or .cream2.
   final Color surface;
 
-  /// "Hero" / billboard surface — always darker than [pageBg]. Used for the
-  /// next-draw ticket, stats hottest hero, more-tab profile card, etc.
+  /// "Hero" / billboard surface — the darkest block in light mode, a raised
+  /// one in dark (a darker-than-page block barely shows there). Used for the
+  /// next-draw ticket, stats hottest hero, more-tab profile card, etc. For
+  /// selected / primary controls use [textPrimary] + [pageBg] instead, which
+  /// contrast in both modes.
   final Color invertedSurface;
 
   /// Bottom nav dock background — slightly deeper than [invertedSurface] in dark.
@@ -169,18 +174,19 @@ class LotoSurface extends ThemeExtension<LotoSurface> {
     surfaceLime: Color(0xFFEFFFB1),
   );
 
-  // Dark palette — tokens.css `.app-root.dark`.
+  // Dark palette — warm neutrals, each step clearly apart (page < card <
+  // tint / hero), so the lime accents carry the brand instead of the base.
   static const dark = LotoSurface(
-    pageBg: Color(0xFF0E1F14),          // --cream
-    surface: Color(0xFF16291C),         // --paper
-    invertedSurface: Color(0xFF0A2418), // --hero-bg, slightly elevated over pageBg
-    dockBg: Color(0xFF0A1A0F),          // .app-root.dark .tabbar background
+    pageBg: Color(0xFF121411),          // --cream
+    surface: Color(0xFF1D1F1B),         // --paper
+    invertedSurface: Color(0xFF282B25), // --hero-bg, raised over page and cards
+    dockBg: Color(0xFF0A0B09),          // .app-root.dark .tabbar background
     textPrimary: Color(0xFFF2EAD0),     // --ink
-    textMuted: Color(0xFF8FA396),       // --ink-soft
+    textMuted: Color(0xFFA9A595),       // --ink-soft
     onInverted: Color(0xFFF2EAD0),
     hairline: Color(0x24F2EAD0),        // rgba(242,234,208,0.14)
     cardBorder: Color(0x8CF2EAD0),      // rgba(242,234,208,0.55)
-    softTint: Color(0xFF1A3023),        // --cream-2
+    softTint: Color(0xFF2B2E28),        // --cream-2
     surfaceCoral: Color(0xFF3B1E16),    // --surface-coral
     surfaceIce: Color(0xFF14304A),      // --surface-ice
     surfaceLime: Color(0xFF2A3A0D),     // --surface-lime

@@ -48,8 +48,10 @@ class AppTheme {
       scaffoldBackgroundColor: s.pageBg,
       colorScheme: ColorScheme(
         brightness: brightness,
-        primary: s.invertedSurface,
-        onPrimary: s.onInverted,
+        // --ink / --cream: the same as the hero in light, but readable on the
+        // dark page too (checkboxes, focus, pickers…).
+        primary: s.textPrimary,
+        onPrimary: s.pageBg,
         secondary: LotoTokens.lime,
         onSecondary: LotoTokens.ink,
         tertiary: LotoTokens.green,
@@ -60,13 +62,12 @@ class AppTheme {
         surfaceContainerLow: s.pageBg,
         surfaceContainer: s.softTint,
         onSurfaceVariant: s.textMuted,
-        outline: s.invertedSurface,
+        outline: s.textPrimary,
         outlineVariant: s.hairline,
         error: LotoTokens.error,
         onError: Colors.white,
       ),
-      // `primary` is the (dark) hero surface, which vanishes on the dark page,
-      // so spinners/progress bars get an explicit accent.
+      // Spinners/progress bars get the brand accent rather than `primary`.
       progressIndicatorTheme: ProgressIndicatorThemeData(
         color: isDark ? LotoTokens.lime : LotoTokens.green,
       ),
@@ -81,8 +82,8 @@ class AppTheme {
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          backgroundColor: s.invertedSurface,
-          foregroundColor: s.onInverted,
+          backgroundColor: s.textPrimary,
+          foregroundColor: s.pageBg,
           padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 14),
           minimumSize: const Size(0, 50),
           shape: const StadiumBorder(),
@@ -134,9 +135,9 @@ class AppTheme {
         elevation: 0,
       ),
       snackBarTheme: SnackBarThemeData(
-        backgroundColor: s.invertedSurface,
+        backgroundColor: s.textPrimary,
         contentTextStyle: GoogleFonts.spaceGrotesk(
-          color: s.onInverted,
+          color: s.pageBg,
           fontWeight: FontWeight.w600,
         ),
         behavior: SnackBarBehavior.floating,
@@ -148,8 +149,8 @@ class AppTheme {
         thickness: 1,
         space: 1,
       ),
-      // Brand "forest" highlight color in both modes for selection / focus.
-      highlightColor: (isDark ? LotoTokens.moss : LotoTokens.forest).withValues(alpha: 0.12),
+      // Brand "forest" highlight in light; a neutral one on the dark base.
+      highlightColor: (isDark ? s.textPrimary : LotoTokens.forest).withValues(alpha: 0.12),
     );
   }
 

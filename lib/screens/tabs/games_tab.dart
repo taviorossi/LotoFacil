@@ -339,7 +339,7 @@ class _FilterChip extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
         decoration: BoxDecoration(
-          color: active ? s.invertedSurface : s.surface,
+          color: active ? s.textPrimary : s.surface,
           borderRadius: BorderRadius.circular(999),
           border: Border.all(color: s.cardBorder, width: 1.5),
         ),
@@ -351,7 +351,7 @@ class _FilterChip extends StatelessWidget {
               style: LotoTokens.sans(
                 size: 13,
                 weight: FontWeight.w700,
-                color: active ? s.onInverted : s.textPrimary,
+                color: active ? s.pageBg : s.textPrimary,
               ),
             ),
             const SizedBox(width: 6),
@@ -466,6 +466,7 @@ class _GameRow extends StatelessWidget {
     final checked = game.matchesCount != null;
     final win = checked && game.matchesCount! >= 11;
     final matched = game.matches?.toSet() ?? const <int>{};
+    final dark = Theme.of(context).brightness == Brightness.dark;
 
     return GestureDetector(
       onTap: onTap,
@@ -474,8 +475,9 @@ class _GameRow extends StatelessWidget {
         decoration: BoxDecoration(
           color: s.surface,
           borderRadius: BorderRadius.circular(22),
-          border: Border.all(color: s.cardBorder, width: 1.5),
-          boxShadow: win
+          border: Border.all(color: win && dark ? LotoTokens.lime : s.cardBorder, width: win && dark ? 2 : 1.5),
+          // The lime glow turns olive on the dark base; there the outline marks wins.
+          boxShadow: win && !dark
               ? [BoxShadow(color: LotoTokens.lime.withValues(alpha: 0.5), spreadRadius: 3)]
               : null,
         ),

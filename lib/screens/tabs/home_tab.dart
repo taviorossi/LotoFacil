@@ -671,14 +671,14 @@ class _MiniGameCard extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                   decoration: BoxDecoration(
-                    color: win ? LotoTokens.green : s.invertedSurface,
+                    color: win ? LotoTokens.green : s.textPrimary,
                     borderRadius: BorderRadius.circular(999),
                   ),
                   child: Text(
                     l10n.pointsUpper(game.matchesCount!),
                     style: LotoTokens.mono(
                       size: 10,
-                      color: win ? Colors.white : s.onInverted,
+                      color: win ? Colors.white : s.pageBg,
                     ),
                   ),
                 ),

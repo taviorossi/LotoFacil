@@ -33,7 +33,7 @@ class Ball extends StatelessWidget {
         BallSize.xl => 24,
       };
 
-  _BallPalette _palette(bool isDark) {
+  _BallPalette _palette(bool isDark, LotoSurface s) {
     switch (variant) {
       case BallVariant.defaultGreen:
         return const _BallPalette(
@@ -68,11 +68,11 @@ class Ball extends StatelessWidget {
           haloLime: true,
         );
       case BallVariant.ghost:
-        // Dark: paper-colored face (#16291C) with cream text + cream border.
+        // Dark: card-colored face with cream text + cream border.
         return isDark
-            ? const _BallPalette(
-                colors: [Color(0xFF16291C), Color(0xFF16291C), Color(0xFF16291C)],
-                text: Color(0xFFF2EAD0),
+            ? _BallPalette(
+                colors: [s.surface, s.surface, s.surface],
+                text: s.textPrimary,
                 flat: true,
                 border: true,
               )
@@ -83,11 +83,12 @@ class Ball extends StatelessWidget {
                 border: true,
               );
       case BallVariant.dim:
-        // Dim balls need a proper dark variant; the cream-grey reads bad on dark.
+        // Dim balls need a proper dark variant; the cream-grey reads bad on
+        // dark. Muted, but the number stays legible (~4:1).
         return isDark
             ? const _BallPalette(
-                colors: [Color(0xFF243A2A), Color(0xFF243A2A), Color(0xFF1F3325)],
-                text: Color(0xFF5E7263),
+                colors: [Color(0xFF30332D), Color(0xFF30332D), Color(0xFF2A2D27)],
+                text: Color(0xFF908C80),
                 flat: true,
               )
             : const _BallPalette(
@@ -102,7 +103,8 @@ class Ball extends StatelessWidget {
   Widget build(BuildContext context) {
     final d = _diameter;
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final p = _palette(isDark);
+    final s = LotoSurface.of(context);
+    final p = _palette(isDark, s);
     final label = n.toString().padLeft(2, '0');
 
     return SizedBox(
@@ -128,7 +130,7 @@ class Ball extends StatelessWidget {
               color: p.flat ? p.colors[0] : null,
               border: p.border
                   ? Border.all(
-                      color: isDark ? const Color(0xFFF2EAD0) : LotoTokens.ink,
+                      color: s.textPrimary,
                       width: 1.5,
                     )
                   : null,
@@ -139,10 +141,11 @@ class Ball extends StatelessWidget {
                     offset: const Offset(0, 2),
                     blurRadius: 0,
                   ),
+                // Fainter on dark, where the glow reads as an olive ring.
                 if (p.haloLime)
                   BoxShadow(
-                    color: LotoTokens.lime.withValues(alpha: 0.35),
-                    spreadRadius: 3,
+                    color: LotoTokens.lime.withValues(alpha: isDark ? 0.18 : 0.35),
+                    spreadRadius: isDark ? 2 : 3,
                   ),
               ],
             ),
@@ -177,7 +180,7 @@ class Ball extends StatelessWidget {
                 child: Icon(
                   Icons.check,
                   size: 12,
-                  color: isDark ? const Color(0xFF0E1F14) : LotoTokens.lime,
+                  color: isDark ? LotoTokens.ink : LotoTokens.lime,
                 ),
               ),
             ),

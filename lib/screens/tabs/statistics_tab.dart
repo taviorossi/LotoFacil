@@ -343,14 +343,14 @@ class _ViewTab extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 10),
           decoration: BoxDecoration(
-            color: active ? s.invertedSurface : Colors.transparent,
+            color: active ? s.textPrimary : Colors.transparent,
             borderRadius: BorderRadius.circular(14),
             border: Border.all(color: s.cardBorder, width: 1.5),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(icon, size: 14, color: active ? s.onInverted : s.textPrimary),
+              Icon(icon, size: 14, color: active ? s.pageBg : s.textPrimary),
               const SizedBox(width: 6),
               Flexible(
                 child: Text(
@@ -359,7 +359,7 @@ class _ViewTab extends StatelessWidget {
                   style: LotoTokens.sans(
                     size: 12,
                     weight: FontWeight.w700,
-                    color: active ? s.onInverted : s.textPrimary,
+                    color: active ? s.pageBg : s.textPrimary,
                   ),
                 ),
               ),
