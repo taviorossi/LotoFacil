@@ -51,7 +51,6 @@
   "balanced": "Equilibrada",
   "aggressive": "Agresiva",
   "coverage": "Cobertura",
-  "mlBased": "Basada en IA",
   "generatedGames": "Juegos Generados ({count})",
   "@generatedGames": {
     "placeholders": {
@@ -84,8 +83,6 @@
   "noContestsAvailable": "No hay concursos disponibles",
   "couldNotLoadContests": "No se pudieron cargar los concursos",
   "detailedStatistics": "Estadísticas detalladas",
-  "howAIThinks": "¿Cómo piensa la IA?",
-  "howAIThinksDescription": "El modelo analiza los últimos 100 sorteos. Los números que salen más veces recientemente ganan más peso (Decaimiento Temporal). Con cada nuevo concurso procesado, ajusta las probabilidades para sugerir los números más calientes del momento.",
   "understood": "Entendido",
   "exportImport": "Exportar/Importar",
   "export": "Exportar",
@@ -191,9 +188,6 @@
   "settingsAndPreferences": "Ajustes y preferencias",
   "shareAndImportGames": "Compartir e importar juegos",
   "chooseContestToCheck": "Elegir concurso para verificar juegos",
-  "mlAnalytics": "Machine Learning & Analytics",
-  "mlPerformance": "Rendimiento del ML",
-  "mlPerformanceDescription": "Historial y métricas de predicciones",
   "strategyComparison": "Comparación de Estrategias",
   "strategyComparisonDescription": "Análisis de rendimiento por estrategia",
   "correlationAnalysis": "Análisis de Correlación",
@@ -433,10 +427,6 @@
   "@correlationAnalysisTitle": {
     "description": "correlationAnalysisTitle"
   },
-  "mlPerformanceTitle": "Rendimiento del ML",
-  "@mlPerformanceTitle": {
-    "description": "mlPerformanceTitle"
-  },
   "patternPredictionsTitle": "Predicciones de Patrones",
   "@patternPredictionsTitle": {
     "description": "patternPredictionsTitle"
@@ -504,66 +494,6 @@
   "correlationRarelyTogether": "Estos números raramente aparecen juntos",
   "@correlationRarelyTogether": {
     "description": "correlationRarelyTogether"
-  },
-  "mlNoData": "Sin datos de rendimiento",
-  "@mlNoData": {
-    "description": "mlNoData"
-  },
-  "mlNoDataSubtitle": "El historial se completará a medida que se evalúen las predicciones",
-  "@mlNoDataSubtitle": {
-    "description": "mlNoDataSubtitle"
-  },
-  "mlEvaluations": "Evaluaciones",
-  "@mlEvaluations": {
-    "description": "mlEvaluations"
-  },
-  "mlAvgPrecision": "Precisión Media",
-  "@mlAvgPrecision": {
-    "description": "mlAvgPrecision"
-  },
-  "mlAvgRecall": "Recall Media",
-  "@mlAvgRecall": {
-    "description": "mlAvgRecall"
-  },
-  "mlBest": "Mejor",
-  "@mlBest": {
-    "description": "mlBest"
-  },
-  "mlWorst": "Peor",
-  "@mlWorst": {
-    "description": "mlWorst"
-  },
-  "mlEvaluationsHistory": "Historial de Evaluaciones",
-  "@mlEvaluationsHistory": {
-    "description": "mlEvaluationsHistory"
-  },
-  "mlPrecision": "Precisión",
-  "@mlPrecision": {
-    "description": "mlPrecision"
-  },
-  "mlRecall": "Recall",
-  "@mlRecall": {
-    "description": "mlRecall"
-  },
-  "mlDate": "Fecha",
-  "@mlDate": {
-    "description": "mlDate"
-  },
-  "mlHits": "Aciertos",
-  "@mlHits": {
-    "description": "mlHits"
-  },
-  "mlDrawnNumbers": "Números Sorteados",
-  "@mlDrawnNumbers": {
-    "description": "mlDrawnNumbers"
-  },
-  "mlClearHistory": "Limpiar Historial",
-  "@mlClearHistory": {
-    "description": "mlClearHistory"
-  },
-  "mlHistoryCleared": "Historial limpiado correctamente",
-  "@mlHistoryCleared": {
-    "description": "mlHistoryCleared"
   },
   "patternsInsufficientData": "Datos insuficientes",
   "@patternsInsufficientData": {
@@ -968,12 +898,10 @@
   "statsInfoTitle": "Cómo leer el análisis",
   "statsInfoBody": "Los números se calculan a partir de los últimos sorteos elegidos en el selector.\n\n• Calientes: números que más salieron en el período.\n• Fríos: números que menos salieron.\n• Mapa de calor: frecuencia de cada número, del azul (menos) al rojo (más).\n• Tendencia: compara la frecuencia entre períodos.\n\nLa estadística describe el pasado. Cada sorteo es independiente y todas las combinaciones tienen la misma probabilidad.",
   "genInfoTitle": "Cómo funciona el generador",
-  "genInfoBody": "• Cantidad: jugar con más números (hasta 20) aumenta la probabilidad y también el precio de la apuesta.\n• Estrategia: define cómo se eligen los números (calientes, fríos, equilibrio, ML, cobertura o genético).\n• Los fijos siempre entran; los excluidos nunca.\n• El equilibrio inteligente (en Más) mantiene la suma, pares/impares y repeticiones dentro del patrón de los sorteos reales.\n\nNinguna estrategia aumenta la probabilidad real de acierto: solo organizan tus elecciones.",
+  "genInfoBody": "• Cantidad: jugar con más números (hasta 20) aumenta la probabilidad y también el precio de la apuesta.\n• Estrategia: cómo se eligen los números — Inteligente (mezcla), Conservadora (más sorteados), Agresiva (menos sorteados) o Cobertura (diversifica entre tus juegos).\n• Los fijos siempre entran; los excluidos nunca.\n• El equilibrio inteligente (en Más) mantiene la suma, pares/impares y repeticiones dentro del patrón de los sorteos reales.\n\nNinguna estrategia aumenta la probabilidad real de acierto: cada sorteo es independiente. Solo organizan tus elecciones.",
   "gamesDeleteAll": "Eliminar todos los juegos",
   "gamesDeleteAllTitle": "¿Eliminar todos los juegos?",
   "gamesDeleteAllMessage": "Se eliminarán {count} juegos. Esta acción no se puede deshacer.",
-  "mlAvgHits": "Aciertos medios",
-  "mlVsChance": "vs. azar (9/15)",
   "statsLoading": "Cargando sorteos…",
   "statsNoData": "No se pudieron cargar los sorteos. Verifica tu conexión.",
   "gamesResultUnavailable": "Último resultado no disponible para verificar.",
@@ -981,14 +909,10 @@
   "navGames": "JUEGOS",
   "navAnalysis": "ANÁLISIS",
   "navMore": "MÁS",
-  "strategyMlLabel": "ML (IA)",
-  "strategyGeneticLabel": "Genético",
   "strategyConservativeDesc": "Prioriza los números más sorteados (calientes)",
   "strategyBalancedDesc": "Mezcla números calientes y fríos",
   "strategyAggressiveDesc": "Se enfoca en los números menos sorteados (fríos)",
   "strategyCoverageDesc": "Maximiza la diversidad entre juegos",
-  "strategyMlDesc": "Usa machine learning para predecir números",
-  "strategyGeneticDesc": "Evoluciona una población de juegos para maximizar la calidad",
   "homeLastResultEyebrow": "CONCURSO {number} · {date}",
   "homeSeeMore": "Ver más",
   "homeHotColdEyebrow": "ANÁLISIS · ÚLTIMOS 25 SORTEOS",
@@ -1019,11 +943,8 @@
   "gameNumberEyebrow": "JUEGO #{number}",
   "pointsUpper": "{count} PTS",
   "pointsLower": "{count} pts",
-  "homeTileConservative": "Conservador",
-  "homeTileMl": "ML local",
   "homeTileBalancedSub": "Equilibra impares/pares + suma",
   "homeTileConservativeSub": "Números más sorteados",
-  "homeTileMlSub": "Red neuronal entrenada",
   "homeTileCoverageSub": "Diversidad máxima",
   "gamesFilterAll": "Todos",
   "gamesFilterUnchecked": "No verificados",
@@ -1096,12 +1017,6 @@
   "cmpPtsUnit": "pts",
   "cmpNoPrize": "Sin premio",
   "splashTagline": "TU SUERTE, CALCULADA",
-  "mlLoadError": "Error al cargar datos: {error}",
-  "mlBestWorstPrecision": "Mejor/Peor Precisión",
-  "mlMoreEvaluations": "... y {count} evaluaciones más",
-  "mlHitsOf15": "{count}/15 aciertos",
-  "mlTop15Predicted": "Top 15 Previstos",
-  "mlClearHistoryConfirm": "¿Seguro que deseas borrar todo el historial de rendimiento?",
   "patternsTopN": "Top {count} Predicciones",
   "patternsPredictedNumbers": "Números Previstos",
   "patternsReason": "Razón",
@@ -1169,5 +1084,7 @@
   "ticketSave": "{count, plural, =1{Guardar juego} other{Guardar {count} juegos}}",
   "ticketSaved": "{count, plural, =1{1 juego importado} other{{count} juegos importados}}",
   "ticketSavedChecked": "{count, plural, =1{1 juego importado} other{{count} juegos importados}} y verificado(s) en el sorteo {contest}",
-  "ticketNothingNew": "Estos juegos ya están guardados."
+  "ticketNothingNew": "Estos juegos ya están guardados.",
+  "strategyOther": "Otro",
+  "homeTileAggressiveSub": "Números menos sorteados"
 }

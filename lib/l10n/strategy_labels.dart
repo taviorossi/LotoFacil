@@ -14,10 +14,6 @@ extension GenerationStrategyL10n on GenerationStrategy {
         return l.aggressive;
       case GenerationStrategy.coverage:
         return l.coverage;
-      case GenerationStrategy.mlBased:
-        return l.strategyMlLabel;
-      case GenerationStrategy.genetic:
-        return l.strategyGeneticLabel;
     }
   }
 
@@ -31,10 +27,6 @@ extension GenerationStrategyL10n on GenerationStrategy {
         return l.strategyAggressiveDesc;
       case GenerationStrategy.coverage:
         return l.strategyCoverageDesc;
-      case GenerationStrategy.mlBased:
-        return l.strategyMlDesc;
-      case GenerationStrategy.genetic:
-        return l.strategyGeneticDesc;
     }
   }
 }

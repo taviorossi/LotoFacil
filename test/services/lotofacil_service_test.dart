@@ -265,34 +265,17 @@ void main() {
     });
   });
 
-  group('LotofacilService genetic strategy', () {
-    test('produces a valid 15-number game', () {
-      final svc = LotofacilService(random: Random(3));
-      final game = svc.generateGame(15,
-          strategy: GenerationStrategy.genetic, smartBalance: false);
-      expect(game.numbers.length, 15);
-      expect(game.numbers.toSet().length, 15);
-      expect(game.numbers.every((n) => n >= 1 && n <= 25), isTrue);
-    });
-
-    test('honors fixedNumbers under genetic strategy', () {
-      final svc = LotofacilService(random: Random(11));
-      final fixed = {7, 14, 21};
-      final game = svc.generateGame(15,
-          fixedNumbers: fixed,
-          strategy: GenerationStrategy.genetic,
-          smartBalance: false);
-      expect(fixed.every(game.numbers.contains), isTrue);
-    });
-
-    test('honors excludedNumbers under genetic strategy', () {
-      final svc = LotofacilService(random: Random(13));
-      final excluded = {1, 2, 3, 4};
-      final game = svc.generateGame(15,
-          excludedNumbers: excluded,
-          strategy: GenerationStrategy.genetic,
-          smartBalance: false);
-      expect(game.numbers.any(excluded.contains), isFalse);
-    });
+  group('LotofacilService strategies', () {
+    for (final strategy in GenerationStrategy.values) {
+      test('${strategy.name} honors fixed and excluded numbers', () {
+        final svc = LotofacilService(random: Random(strategy.index + 3));
+        final game = svc.generateGame(15,
+            strategy: strategy, fixedNumbers: {7, 14, 21}, excludedNumbers: {1, 2, 3, 4});
+        expect(game.numbers.toSet().length, 15);
+        expect(game.numbers.every((n) => n >= 1 && n <= 25), isTrue);
+        expect({7, 14, 21}.every(game.numbers.contains), isTrue);
+        expect(game.numbers.any({1, 2, 3, 4}.contains), isFalse);
+      });
+    }
   });
 }

@@ -46,9 +46,7 @@ class _GeneratorScreenState extends State<GeneratorScreen> {
     _StrategyOption(GenerationStrategy.balanced, Icons.auto_awesome, _Accent.lime),
     _StrategyOption(GenerationStrategy.conservative, Icons.local_fire_department, _Accent.coral),
     _StrategyOption(GenerationStrategy.aggressive, Icons.ac_unit, _Accent.ice),
-    _StrategyOption(GenerationStrategy.mlBased, Icons.bolt, _Accent.soft),
     _StrategyOption(GenerationStrategy.coverage, Icons.gps_fixed, _Accent.paper),
-    _StrategyOption(GenerationStrategy.genetic, Icons.biotech, _Accent.coral),
   ];
 
   bool _busy = false;

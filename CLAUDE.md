@@ -29,10 +29,10 @@ Prefer the `dart` MCP server tools (`mcp__dart__analyze_files`, `mcp__dart__run_
 
 ### Layering
 
-`main.dart` initializes `NotificationService` and `HapticService` before `runApp`, creates **one `StatisticsService` shared by `StatisticsProvider` and `GameProvider`'s `LotofacilService`** (so strategies use the loaded draws — don't construct a second one; get quality scores via `GameProvider.qualityAnalyzer`), wires five `ChangeNotifierProvider`s under a single `MultiProvider`, then renders `SplashScreen` → `MainNavigationScreen` (bottom-dock shell hosting `tabs/home_tab`, `games_tab`, `statistics_tab`, `more_tab`, plus an offline banner driven by `connectivity_plus`). Switch tabs from anywhere with `MainNavigationScreen.currentTab` / `showTab(context, tab)`. State generally flows **screens → providers → services → models**; a few screens/widgets instantiate pure analyzers directly (e.g. `StrategyComparison`, `CoverageAnalyzer`).
+`main.dart` initializes `NotificationService` and `HapticService` before `runApp`, creates **one `StatisticsService` shared by `StatisticsProvider` and `GameProvider`'s `LotofacilService`** (so strategies use the loaded draws — don't construct a second one; get quality scores via `GameProvider.qualityAnalyzer`), wires five `ChangeNotifierProvider`s under a single `MultiProvider`, then renders `SplashScreen` → `MainNavigationScreen` (bottom-dock shell hosting `tabs/home_tab`, `games_tab`, `statistics_tab`, `more_tab`, plus an offline banner driven by `connectivity_plus`). Switch tabs from anywhere with `MainNavigationScreen.currentTab` / `showTab(context, tab)`. State generally flows **screens → providers → services → models**; a few screens instantiate pure analyzers directly (e.g. `StrategyComparison`).
 
 - **providers/** — `ChangeNotifier`s that own UI state, persist through `shared_preferences`, and delegate to services. `GameProvider` orchestrates generation (`_generateDistinct`: retries until a game differs enough from saved games, scaled by quantity/fixed count; throws `GameGenerationException` with a code the UI localizes), filters, wheels (`WheelGenerator`), prize checking, and saved games; it takes an optional injected `LotofacilService`.
-- **services/** — business logic, constructor-injectable for tests (e.g. `LotofacilService({StatisticsService?, Random?, GeneticAlgorithm?, BalanceCriteria?, GameQualityAnalyzer?})`). Pass a seeded `Random` for deterministic tests.
+- **services/** — business logic, constructor-injectable for tests (e.g. `LotofacilService({StatisticsService?, Random?, BalanceCriteria?, GameQualityAnalyzer?})`). Pass a seeded `Random` for deterministic tests.
 - **models/** — data classes, including `GenerationStrategy` enum and `BalanceCriteria`.
 - **exceptions/** — `ApiException` (with `NetworkException` subtype) and `GameException`.
 - **theme/** — `app_theme.dart`, `app_colors.dart`, `design_tokens.dart`; shared design widgets in `widgets/design/`. Dark mode works through `LotoSurface.of(context)` (`pageBg`, `surface`, `textPrimary`, `textMuted`, `cardBorder`, `softTint`, `surfaceCoral/Ice`), mirroring the design's flipping CSS tokens. Never use `LotoTokens.cream/paper/cream2/ink/inkSoft` for page/card backgrounds or text on them, and always pass an explicit color to `LotoTokens.sans/mono` (their default is fixed ink). Text on lime stays `LotoTokens.ink` in both themes.
@@ -44,17 +44,16 @@ Prefer the `dart` MCP server tools (`mcp__dart__analyze_files`, `mcp__dart__run_
 `LotofacilService.generateGame(quantity, ...)` is the single entry point (`generateMultipleGames` wraps it). Flow:
 
 1. `_validateGenerationFeasibility` throws early if fixed/excluded numbers, low/high toggles, decade toggles (`_decade1` 1–9, `_decade2` 10–19, `_decade3` 20–25) and `maxGap` can't be satisfied together.
-2. `GenerationStrategy.genetic` runs `GeneticAlgorithm`; if it yields nothing valid it falls back to `balanced`.
-3. With `smartBalance: true`, a constraint-propagating fast path builds up to 20 candidates and returns the highest `GameQualityAnalyzer` score among the first 5 balanced ones.
-4. Otherwise it falls back to up to 500 random attempts (1 when `smartBalance` is false).
+2. With `smartBalance: true`, a constraint-propagating fast path builds up to 20 candidates and returns the highest `GameQualityAnalyzer` score among the first 5 balanced ones.
+3. Otherwise it falls back to up to 500 random attempts (1 when `smartBalance` is false).
 
 "Balanced" (`_isBalanced`) is defined by `BalanceCriteria`: odd/even diff, sum range (`calculateSumRange` = `quantity*11 .. quantity*15`), repeats vs. the latest draw, prime count, Fibonacci count, longest consecutive run, plus optional `maxGap`. These thresholds are **empirical p5..p95 windows from ~2000 historical draws**, not heuristics — if you change them, re-derive with `tool/fetch_history.py` + `tool/analyze_thresholds.py` (or `tool/calibrate_balance.dart`) and update the doc comment in `balance_criteria.dart` and the expectations in `test/services/lotofacil_service_test.dart`.
 
-Strategies (`GenerationStrategy`): `conservative` (hot numbers), `balanced`, `aggressive` (cold numbers), `coverage` (diversity vs. `previousGames`), `mlBased`, `genetic`. `MonteCarlo` exists in `services/monte_carlo.dart` but is not currently wired to any strategy.
+Strategies (`GenerationStrategy`, persisted **by index** — append only, never reorder): `conservative` (hot numbers), `balanced` (shown as "Inteligente"), `aggressive` (cold numbers), `coverage` (diversity vs. `previousGames`). They organize picks; none changes the odds. The ML and genetic strategies were removed after a backtest on 400 real draws showed every strategy indistinguishable from pure chance (mean ≈ 9.0 hits of 15) — don't reintroduce "predictive" features or wording (e.g. "IA", "rede neural") without evidence. `MonteCarlo` exists in `services/monte_carlo.dart` but is not wired to any strategy.
 
 ### Statistics
 
-`StatisticsService` is the facade that composes the analyzers and predictors (`MLPredictor`, `PatternPredictor`, `MLPerformanceTracker`, `GapAnalyzer`, `PositionAnalyzer`, `TrendAnalyzer`, `CorrelationAnalyzer`, `PatternAnalyzer`) and caches results through `StatisticsCacheService`. `StatisticsProvider` exposes it to the UI; `LotofacilService` reads `latestResult` and frequencies from it.
+`StatisticsService` is the facade that composes the analyzers and predictors (`PatternPredictor`, `GapAnalyzer`, `PositionAnalyzer`, `TrendAnalyzer`, `CorrelationAnalyzer`, `PatternAnalyzer`) and caches results through `StatisticsCacheService`. `StatisticsProvider` exposes it to the UI; `LotofacilService` reads `latestResult` and frequencies from it.
 
 ### Data & caching
 

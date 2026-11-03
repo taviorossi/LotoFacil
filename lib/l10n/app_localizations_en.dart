@@ -90,9 +90,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get coverage => 'Coverage';
 
   @override
-  String get mlBased => 'AI Based';
-
-  @override
   String generatedGames(int count) {
     return 'Generated Games ($count)';
   }
@@ -130,13 +127,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get detailedStatistics => 'Detailed statistics';
-
-  @override
-  String get howAIThinks => 'How does AI think?';
-
-  @override
-  String get howAIThinksDescription =>
-      'The model analyzes the last 100 draws. Numbers that come out more often recently gain more weight (Temporal Decay). With each new contest processed, it adjusts probabilities to suggest the hottest numbers of the moment.';
 
   @override
   String get understood => 'Got it';
@@ -451,15 +441,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chooseContestToCheck => 'Choose contest to check games';
 
   @override
-  String get mlAnalytics => 'Machine Learning & Analytics';
-
-  @override
-  String get mlPerformance => 'ML Performance';
-
-  @override
-  String get mlPerformanceDescription => 'History and prediction metrics';
-
-  @override
   String get strategyComparison => 'Strategy Comparison';
 
   @override
@@ -741,9 +722,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get correlationAnalysisTitle => 'Correlation Analysis';
 
   @override
-  String get mlPerformanceTitle => 'ML Performance';
-
-  @override
   String get patternPredictionsTitle => 'Pattern Predictions';
 
   @override
@@ -795,52 +773,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get correlationRarelyTogether =>
       'These numbers rarely appear together';
-
-  @override
-  String get mlNoData => 'No performance data';
-
-  @override
-  String get mlNoDataSubtitle =>
-      'History will populate as predictions are evaluated';
-
-  @override
-  String get mlEvaluations => 'Evaluations';
-
-  @override
-  String get mlAvgPrecision => 'Average Precision';
-
-  @override
-  String get mlAvgRecall => 'Average Recall';
-
-  @override
-  String get mlBest => 'Best';
-
-  @override
-  String get mlWorst => 'Worst';
-
-  @override
-  String get mlEvaluationsHistory => 'Evaluations History';
-
-  @override
-  String get mlPrecision => 'Precision';
-
-  @override
-  String get mlRecall => 'Recall';
-
-  @override
-  String get mlDate => 'Date';
-
-  @override
-  String get mlHits => 'Hits';
-
-  @override
-  String get mlDrawnNumbers => 'Drawn Numbers';
-
-  @override
-  String get mlClearHistory => 'Clear History';
-
-  @override
-  String get mlHistoryCleared => 'History cleared successfully';
 
   @override
   String get patternsInsufficientData => 'Insufficient data';
@@ -1160,7 +1092,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get genInfoBody =>
-      '• Quantity: playing more numbers (up to 20) raises your chances and also the ticket price.\n• Strategy: how numbers are picked (hot, cold, balanced, ML, coverage or genetic).\n• Fixed numbers always go in; excluded numbers never do.\n• Smart balance (in More) keeps the sum, odd/even split and repeats within the range of real draws.\n\nNo strategy raises the real odds of winning: they only organize your picks.';
+      '• Quantity: playing more numbers (up to 20) raises your chances and also the ticket price.\n• Strategy: how numbers are picked — Smart (mix), Conservative (most drawn), Aggressive (least drawn) or Coverage (spreads across your games).\n• Fixed numbers always go in; excluded numbers never do.\n• Smart balance (in More) keeps the sum, odd/even split and repeats within the range of real draws.\n\nNo strategy raises the real odds of winning: every draw is independent. They only organize your picks.';
 
   @override
   String get gamesDeleteAll => 'Delete all games';
@@ -1172,12 +1104,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String gamesDeleteAllMessage(int count) {
     return '$count games will be removed. This can\'t be undone.';
   }
-
-  @override
-  String get mlAvgHits => 'Average hits';
-
-  @override
-  String get mlVsChance => 'vs. chance (9/15)';
 
   @override
   String get statsLoading => 'Loading draws…';
@@ -1202,12 +1128,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navMore => 'MORE';
 
   @override
-  String get strategyMlLabel => 'ML (AI)';
-
-  @override
-  String get strategyGeneticLabel => 'Genetic';
-
-  @override
   String get strategyConservativeDesc => 'Favors the most drawn numbers (hot)';
 
   @override
@@ -1219,13 +1139,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get strategyCoverageDesc => 'Maximizes diversity across games';
-
-  @override
-  String get strategyMlDesc => 'Uses machine learning to predict numbers';
-
-  @override
-  String get strategyGeneticDesc =>
-      'Evolves a population of games to maximize quality';
 
   @override
   String homeLastResultEyebrow(int number, String date) {
@@ -1340,19 +1253,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get homeTileConservative => 'Conservative';
-
-  @override
-  String get homeTileMl => 'On-device ML';
-
-  @override
   String get homeTileBalancedSub => 'Balances odd/even + sum';
 
   @override
   String get homeTileConservativeSub => 'Most drawn numbers';
-
-  @override
-  String get homeTileMlSub => 'Trained neural network';
 
   @override
   String get homeTileCoverageSub => 'Maximum diversity';
@@ -1595,31 +1499,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get splashTagline => 'YOUR LUCK, CALCULATED';
-
-  @override
-  String mlLoadError(String error) {
-    return 'Error loading data: $error';
-  }
-
-  @override
-  String get mlBestWorstPrecision => 'Best/Worst Precision';
-
-  @override
-  String mlMoreEvaluations(int count) {
-    return '... and $count more evaluations';
-  }
-
-  @override
-  String mlHitsOf15(int count) {
-    return '$count/15 hits';
-  }
-
-  @override
-  String get mlTop15Predicted => 'Top 15 Predicted';
-
-  @override
-  String get mlClearHistoryConfirm =>
-      'Are you sure you want to clear the entire performance history?';
 
   @override
   String patternsTopN(int count) {
@@ -1898,4 +1777,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ticketNothingNew => 'These games are already saved.';
+
+  @override
+  String get strategyOther => 'Other';
+
+  @override
+  String get homeTileAggressiveSub => 'Least drawn numbers';
 }

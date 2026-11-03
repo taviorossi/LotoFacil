@@ -51,7 +51,6 @@
   "balanced": "Balanced",
   "aggressive": "Aggressive",
   "coverage": "Coverage",
-  "mlBased": "AI Based",
   "generatedGames": "Generated Games ({count})",
   "@generatedGames": {
     "placeholders": {
@@ -84,8 +83,6 @@
   "noContestsAvailable": "No contests available",
   "couldNotLoadContests": "Could not load contests",
   "detailedStatistics": "Detailed statistics",
-  "howAIThinks": "How does AI think?",
-  "howAIThinksDescription": "The model analyzes the last 100 draws. Numbers that come out more often recently gain more weight (Temporal Decay). With each new contest processed, it adjusts probabilities to suggest the hottest numbers of the moment.",
   "understood": "Got it",
   "exportImport": "Export/Import",
   "export": "Export",
@@ -191,9 +188,6 @@
   "settingsAndPreferences": "Settings and preferences",
   "shareAndImportGames": "Share and import games",
   "chooseContestToCheck": "Choose contest to check games",
-  "mlAnalytics": "Machine Learning & Analytics",
-  "mlPerformance": "ML Performance",
-  "mlPerformanceDescription": "History and prediction metrics",
   "strategyComparison": "Strategy Comparison",
   "strategyComparisonDescription": "Performance analysis by strategy",
   "correlationAnalysis": "Correlation Analysis",
@@ -433,10 +427,6 @@
   "@correlationAnalysisTitle": {
     "description": "correlationAnalysisTitle"
   },
-  "mlPerformanceTitle": "ML Performance",
-  "@mlPerformanceTitle": {
-    "description": "mlPerformanceTitle"
-  },
   "patternPredictionsTitle": "Pattern Predictions",
   "@patternPredictionsTitle": {
     "description": "patternPredictionsTitle"
@@ -504,66 +494,6 @@
   "correlationRarelyTogether": "These numbers rarely appear together",
   "@correlationRarelyTogether": {
     "description": "correlationRarelyTogether"
-  },
-  "mlNoData": "No performance data",
-  "@mlNoData": {
-    "description": "mlNoData"
-  },
-  "mlNoDataSubtitle": "History will populate as predictions are evaluated",
-  "@mlNoDataSubtitle": {
-    "description": "mlNoDataSubtitle"
-  },
-  "mlEvaluations": "Evaluations",
-  "@mlEvaluations": {
-    "description": "mlEvaluations"
-  },
-  "mlAvgPrecision": "Average Precision",
-  "@mlAvgPrecision": {
-    "description": "mlAvgPrecision"
-  },
-  "mlAvgRecall": "Average Recall",
-  "@mlAvgRecall": {
-    "description": "mlAvgRecall"
-  },
-  "mlBest": "Best",
-  "@mlBest": {
-    "description": "mlBest"
-  },
-  "mlWorst": "Worst",
-  "@mlWorst": {
-    "description": "mlWorst"
-  },
-  "mlEvaluationsHistory": "Evaluations History",
-  "@mlEvaluationsHistory": {
-    "description": "mlEvaluationsHistory"
-  },
-  "mlPrecision": "Precision",
-  "@mlPrecision": {
-    "description": "mlPrecision"
-  },
-  "mlRecall": "Recall",
-  "@mlRecall": {
-    "description": "mlRecall"
-  },
-  "mlDate": "Date",
-  "@mlDate": {
-    "description": "mlDate"
-  },
-  "mlHits": "Hits",
-  "@mlHits": {
-    "description": "mlHits"
-  },
-  "mlDrawnNumbers": "Drawn Numbers",
-  "@mlDrawnNumbers": {
-    "description": "mlDrawnNumbers"
-  },
-  "mlClearHistory": "Clear History",
-  "@mlClearHistory": {
-    "description": "mlClearHistory"
-  },
-  "mlHistoryCleared": "History cleared successfully",
-  "@mlHistoryCleared": {
-    "description": "mlHistoryCleared"
   },
   "patternsInsufficientData": "Insufficient data",
   "@patternsInsufficientData": {
@@ -968,12 +898,10 @@
   "statsInfoTitle": "Reading the analysis",
   "statsInfoBody": "Numbers are computed from the most recent draws chosen in the selector.\n\n• Hot: numbers drawn most often in the period.\n• Cold: numbers drawn least often.\n• Heat map: how often each number came up, from blue (less) to red (more).\n• Trend: compares frequency across periods.\n\nStatistics describe the past. Every draw is independent and all combinations are equally likely.",
   "genInfoTitle": "How the generator works",
-  "genInfoBody": "• Quantity: playing more numbers (up to 20) raises your chances and also the ticket price.\n• Strategy: how numbers are picked (hot, cold, balanced, ML, coverage or genetic).\n• Fixed numbers always go in; excluded numbers never do.\n• Smart balance (in More) keeps the sum, odd/even split and repeats within the range of real draws.\n\nNo strategy raises the real odds of winning: they only organize your picks.",
+  "genInfoBody": "• Quantity: playing more numbers (up to 20) raises your chances and also the ticket price.\n• Strategy: how numbers are picked — Smart (mix), Conservative (most drawn), Aggressive (least drawn) or Coverage (spreads across your games).\n• Fixed numbers always go in; excluded numbers never do.\n• Smart balance (in More) keeps the sum, odd/even split and repeats within the range of real draws.\n\nNo strategy raises the real odds of winning: every draw is independent. They only organize your picks.",
   "gamesDeleteAll": "Delete all games",
   "gamesDeleteAllTitle": "Delete all games?",
   "gamesDeleteAllMessage": "{count} games will be removed. This can't be undone.",
-  "mlAvgHits": "Average hits",
-  "mlVsChance": "vs. chance (9/15)",
   "statsLoading": "Loading draws…",
   "statsNoData": "Couldn't load the draws. Check your connection.",
   "gamesResultUnavailable": "Latest result unavailable for checking.",
@@ -981,14 +909,10 @@
   "navGames": "GAMES",
   "navAnalysis": "ANALYSIS",
   "navMore": "MORE",
-  "strategyMlLabel": "ML (AI)",
-  "strategyGeneticLabel": "Genetic",
   "strategyConservativeDesc": "Favors the most drawn numbers (hot)",
   "strategyBalancedDesc": "Mixes hot and cold numbers",
   "strategyAggressiveDesc": "Focuses on the least drawn numbers (cold)",
   "strategyCoverageDesc": "Maximizes diversity across games",
-  "strategyMlDesc": "Uses machine learning to predict numbers",
-  "strategyGeneticDesc": "Evolves a population of games to maximize quality",
   "homeLastResultEyebrow": "CONTEST {number} · {date}",
   "homeSeeMore": "See more",
   "homeHotColdEyebrow": "ANALYSIS · LAST 25 DRAWS",
@@ -1019,11 +943,8 @@
   "gameNumberEyebrow": "GAME #{number}",
   "pointsUpper": "{count} PTS",
   "pointsLower": "{count} pts",
-  "homeTileConservative": "Conservative",
-  "homeTileMl": "On-device ML",
   "homeTileBalancedSub": "Balances odd/even + sum",
   "homeTileConservativeSub": "Most drawn numbers",
-  "homeTileMlSub": "Trained neural network",
   "homeTileCoverageSub": "Maximum diversity",
   "gamesFilterAll": "All",
   "gamesFilterUnchecked": "Unchecked",
@@ -1096,12 +1017,6 @@
   "cmpPtsUnit": "pts",
   "cmpNoPrize": "No prize",
   "splashTagline": "YOUR LUCK, CALCULATED",
-  "mlLoadError": "Error loading data: {error}",
-  "mlBestWorstPrecision": "Best/Worst Precision",
-  "mlMoreEvaluations": "... and {count} more evaluations",
-  "mlHitsOf15": "{count}/15 hits",
-  "mlTop15Predicted": "Top 15 Predicted",
-  "mlClearHistoryConfirm": "Are you sure you want to clear the entire performance history?",
   "patternsTopN": "Top {count} Predictions",
   "patternsPredictedNumbers": "Predicted Numbers",
   "patternsReason": "Reason",
@@ -1169,5 +1084,7 @@
   "ticketSave": "{count, plural, =1{Save game} other{Save {count} games}}",
   "ticketSaved": "{count, plural, =1{1 game imported} other{{count} games imported}}",
   "ticketSavedChecked": "{count, plural, =1{1 game imported} other{{count} games imported}} and checked against contest {contest}",
-  "ticketNothingNew": "These games are already saved."
+  "ticketNothingNew": "These games are already saved.",
+  "strategyOther": "Other",
+  "homeTileAggressiveSub": "Least drawn numbers"
 }

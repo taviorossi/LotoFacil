@@ -3,23 +3,17 @@ import '../models/lottery_result.dart';
 import '../models/number_statistics.dart';
 import '../services/statistics_service.dart';
 import '../services/pattern_analyzer.dart';
-import '../services/ml_predictor.dart';
 import '../services/trend_analyzer.dart';
 import '../services/correlation_analyzer.dart';
 import '../services/pattern_predictor.dart';
-import '../services/ml_performance_tracker.dart';
 
 class StatisticsProvider with ChangeNotifier {
   final StatisticsService _service;
-  bool _isSimulating = false;
-  int _simulationStep = 0;
 
   StatisticsProvider({StatisticsService? service})
       : _service = service ?? StatisticsService();
 
   bool get isLoading => _service.isLoading;
-  bool get isSimulating => _isSimulating;
-  int get simulationStep => _simulationStep;
   bool get isUsingApiData => _service.isUsingApiData;
   LotteryResult? get latestResult => _service.latestResult;
 
@@ -41,29 +35,6 @@ class StatisticsProvider with ChangeNotifier {
     // The service marks itself loading synchronously; let screens show it.
     notifyListeners();
     await load;
-    notifyListeners();
-  }
-
-  /// Executa uma simulação visual do aprendizado do ML
-  Future<void> runMLSimulation() async {
-    if (_isSimulating || historicalResults.isEmpty) return;
-
-    _isSimulating = true;
-    _simulationStep = 0;
-    _service.mlPredictor.reset();
-    notifyListeners();
-
-    final trainingData = historicalResults.reversed.toList();
-    
-    for (int i = 0; i < trainingData.length; i++) {
-      _simulationStep = i + 1;
-      _service.mlPredictor.updateWithResult(trainingData[i]);
-      notifyListeners();
-      
-      await Future.delayed(const Duration(milliseconds: 50));
-    }
-
-    _isSimulating = false;
     notifyListeners();
   }
 
@@ -98,9 +69,6 @@ class StatisticsProvider with ChangeNotifier {
     return _service.getPatterns();
   }
 
-  /// Retorna o predictor ML
-  MLPredictor get mlPredictor => _service.mlPredictor;
-
   /// Retorna o analisador de tendências
   TrendAnalyzer get trendAnalyzer => _service.trendAnalyzer;
 
@@ -109,7 +77,4 @@ class StatisticsProvider with ChangeNotifier {
 
   /// Retorna o preditor de padrões
   PatternPredictor get patternPredictor => _service.patternPredictor;
-
-  /// Retorna o tracker de performance do ML
-  MLPerformanceTracker get performanceTracker => _service.performanceTracker;
 }

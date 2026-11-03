@@ -250,12 +250,6 @@ abstract class AppLocalizations {
   /// **'Cobertura'**
   String get coverage;
 
-  /// Estratégia baseada em IA
-  ///
-  /// In pt, this message translates to:
-  /// **'Baseada em IA'**
-  String get mlBased;
-
   /// Título da lista de jogos gerados
   ///
   /// In pt, this message translates to:
@@ -321,18 +315,6 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Estatísticas detalhadas'**
   String get detailedStatistics;
-
-  /// Título do diálogo sobre IA
-  ///
-  /// In pt, this message translates to:
-  /// **'Como a IA pensa?'**
-  String get howAIThinks;
-
-  /// Descrição de como a IA funciona
-  ///
-  /// In pt, this message translates to:
-  /// **'O modelo analisa os últimos 100 sorteios. Números que saem mais vezes recentemente ganham mais peso (Decaimento Temporal). A cada novo concurso processado, ela ajusta as probabilidades para sugerir os números mais quentes do momento.'**
-  String get howAIThinksDescription;
 
   /// Botão entendi
   ///
@@ -916,24 +898,6 @@ abstract class AppLocalizations {
   /// **'Escolher concurso para conferir jogos'**
   String get chooseContestToCheck;
 
-  /// Título da seção ML & Analytics
-  ///
-  /// In pt, this message translates to:
-  /// **'Machine Learning & Analytics'**
-  String get mlAnalytics;
-
-  /// Título de performance do ML
-  ///
-  /// In pt, this message translates to:
-  /// **'Performance do ML'**
-  String get mlPerformance;
-
-  /// Descrição de performance do ML
-  ///
-  /// In pt, this message translates to:
-  /// **'Histórico e métricas de previsões'**
-  String get mlPerformanceDescription;
-
   /// Título de comparação de estratégias
   ///
   /// In pt, this message translates to:
@@ -1462,12 +1426,6 @@ abstract class AppLocalizations {
   /// **'Análise de Correlação'**
   String get correlationAnalysisTitle;
 
-  /// mlPerformanceTitle
-  ///
-  /// In pt, this message translates to:
-  /// **'Performance do ML'**
-  String get mlPerformanceTitle;
-
   /// patternPredictionsTitle
   ///
   /// In pt, this message translates to:
@@ -1569,96 +1527,6 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Estes números raramente aparecem juntos'**
   String get correlationRarelyTogether;
-
-  /// mlNoData
-  ///
-  /// In pt, this message translates to:
-  /// **'Nenhum dado de performance'**
-  String get mlNoData;
-
-  /// mlNoDataSubtitle
-  ///
-  /// In pt, this message translates to:
-  /// **'O histórico será preenchido conforme\nas previsões forem avaliadas'**
-  String get mlNoDataSubtitle;
-
-  /// mlEvaluations
-  ///
-  /// In pt, this message translates to:
-  /// **'Avaliações'**
-  String get mlEvaluations;
-
-  /// mlAvgPrecision
-  ///
-  /// In pt, this message translates to:
-  /// **'Precisão Média'**
-  String get mlAvgPrecision;
-
-  /// mlAvgRecall
-  ///
-  /// In pt, this message translates to:
-  /// **'Recall Média'**
-  String get mlAvgRecall;
-
-  /// mlBest
-  ///
-  /// In pt, this message translates to:
-  /// **'Melhor'**
-  String get mlBest;
-
-  /// mlWorst
-  ///
-  /// In pt, this message translates to:
-  /// **'Pior'**
-  String get mlWorst;
-
-  /// mlEvaluationsHistory
-  ///
-  /// In pt, this message translates to:
-  /// **'Histórico de Avaliações'**
-  String get mlEvaluationsHistory;
-
-  /// mlPrecision
-  ///
-  /// In pt, this message translates to:
-  /// **'Precisão'**
-  String get mlPrecision;
-
-  /// mlRecall
-  ///
-  /// In pt, this message translates to:
-  /// **'Recall'**
-  String get mlRecall;
-
-  /// mlDate
-  ///
-  /// In pt, this message translates to:
-  /// **'Data'**
-  String get mlDate;
-
-  /// mlHits
-  ///
-  /// In pt, this message translates to:
-  /// **'Acertos'**
-  String get mlHits;
-
-  /// mlDrawnNumbers
-  ///
-  /// In pt, this message translates to:
-  /// **'Números Sorteados'**
-  String get mlDrawnNumbers;
-
-  /// mlClearHistory
-  ///
-  /// In pt, this message translates to:
-  /// **'Limpar Histórico'**
-  String get mlClearHistory;
-
-  /// mlHistoryCleared
-  ///
-  /// In pt, this message translates to:
-  /// **'Histórico limpo com sucesso'**
-  String get mlHistoryCleared;
 
   /// patternsInsufficientData
   ///
@@ -2203,7 +2071,7 @@ abstract class AppLocalizations {
   /// genInfoBody
   ///
   /// In pt, this message translates to:
-  /// **'• Quantidade: jogar com mais números (até 20) aumenta a chance e também o preço da aposta.\n• Estratégia: define como as dezenas são escolhidas (quentes, frias, equilíbrio, ML, cobertura ou genético).\n• Fixos entram sempre no jogo; excluídos nunca entram.\n• O equilíbrio inteligente (em Mais) mantém soma, pares/ímpares e repetições dentro do padrão dos sorteios reais.\n\nNenhuma estratégia aumenta a probabilidade real de acerto: elas apenas organizam suas escolhas.'**
+  /// **'• Quantidade: jogar com mais números (até 20) aumenta a chance e também o preço da aposta.\n• Estratégia: define como as dezenas são escolhidas — Inteligente (mistura), Conservadora (mais sorteadas), Agressiva (menos sorteadas) ou Cobertura (diversifica entre seus jogos).\n• Fixos entram sempre no jogo; excluídos nunca entram.\n• O equilíbrio inteligente (em Mais) mantém soma, pares/ímpares e repetições dentro do padrão dos sorteios reais.\n\nNenhuma estratégia aumenta a probabilidade real de acerto: cada sorteio é independente. Elas apenas organizam suas escolhas.'**
   String get genInfoBody;
 
   /// gamesDeleteAll
@@ -2223,18 +2091,6 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'{count} jogos serão removidos. Esta ação não pode ser desfeita.'**
   String gamesDeleteAllMessage(int count);
-
-  /// mlAvgHits
-  ///
-  /// In pt, this message translates to:
-  /// **'Acertos médios'**
-  String get mlAvgHits;
-
-  /// mlVsChance
-  ///
-  /// In pt, this message translates to:
-  /// **'vs. acaso (9/15)'**
-  String get mlVsChance;
 
   /// statsLoading
   ///
@@ -2278,18 +2134,6 @@ abstract class AppLocalizations {
   /// **'MAIS'**
   String get navMore;
 
-  /// strategyMlLabel
-  ///
-  /// In pt, this message translates to:
-  /// **'ML (IA)'**
-  String get strategyMlLabel;
-
-  /// strategyGeneticLabel
-  ///
-  /// In pt, this message translates to:
-  /// **'Genético'**
-  String get strategyGeneticLabel;
-
   /// strategyConservativeDesc
   ///
   /// In pt, this message translates to:
@@ -2313,18 +2157,6 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Maximiza diversidade entre jogos'**
   String get strategyCoverageDesc;
-
-  /// strategyMlDesc
-  ///
-  /// In pt, this message translates to:
-  /// **'Usa Machine Learning para prever números'**
-  String get strategyMlDesc;
-
-  /// strategyGeneticDesc
-  ///
-  /// In pt, this message translates to:
-  /// **'Evolui uma população de jogos para maximizar qualidade'**
-  String get strategyGeneticDesc;
 
   /// homeLastResultEyebrow
   ///
@@ -2506,18 +2338,6 @@ abstract class AppLocalizations {
   /// **'{count} pts'**
   String pointsLower(int count);
 
-  /// homeTileConservative
-  ///
-  /// In pt, this message translates to:
-  /// **'Conservador'**
-  String get homeTileConservative;
-
-  /// homeTileMl
-  ///
-  /// In pt, this message translates to:
-  /// **'ML Local'**
-  String get homeTileMl;
-
   /// homeTileBalancedSub
   ///
   /// In pt, this message translates to:
@@ -2529,12 +2349,6 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Números mais sorteados'**
   String get homeTileConservativeSub;
-
-  /// homeTileMlSub
-  ///
-  /// In pt, this message translates to:
-  /// **'Rede neural treinada'**
-  String get homeTileMlSub;
 
   /// homeTileCoverageSub
   ///
@@ -2968,42 +2782,6 @@ abstract class AppLocalizations {
   /// **'SUA SORTE, CALCULADA'**
   String get splashTagline;
 
-  /// mlLoadError
-  ///
-  /// In pt, this message translates to:
-  /// **'Erro ao carregar dados: {error}'**
-  String mlLoadError(String error);
-
-  /// mlBestWorstPrecision
-  ///
-  /// In pt, this message translates to:
-  /// **'Melhor/Pior Precisão'**
-  String get mlBestWorstPrecision;
-
-  /// mlMoreEvaluations
-  ///
-  /// In pt, this message translates to:
-  /// **'... e mais {count} avaliações'**
-  String mlMoreEvaluations(int count);
-
-  /// mlHitsOf15
-  ///
-  /// In pt, this message translates to:
-  /// **'{count}/15 acertos'**
-  String mlHitsOf15(int count);
-
-  /// mlTop15Predicted
-  ///
-  /// In pt, this message translates to:
-  /// **'Top 15 Previstos'**
-  String get mlTop15Predicted;
-
-  /// mlClearHistoryConfirm
-  ///
-  /// In pt, this message translates to:
-  /// **'Tem certeza que deseja limpar todo o histórico de performance?'**
-  String get mlClearHistoryConfirm;
-
   /// patternsTopN
   ///
   /// In pt, this message translates to:
@@ -3411,6 +3189,18 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Esses jogos já estão salvos.'**
   String get ticketNothingNew;
+
+  /// strategyOther
+  ///
+  /// In pt, this message translates to:
+  /// **'Outro'**
+  String get strategyOther;
+
+  /// homeTileAggressiveSub
+  ///
+  /// In pt, this message translates to:
+  /// **'Números menos sorteados'**
+  String get homeTileAggressiveSub;
 }
 
 class _AppLocalizationsDelegate

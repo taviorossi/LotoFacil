@@ -109,7 +109,7 @@ class GameDetailScreen extends StatelessWidget {
                             Eyebrow(l10n.gameNumberEyebrow(id), size: 10),
                             const SizedBox(height: 2),
                             Text(
-                              game.generationStrategy?.label(l10n) ?? l10n.intelligent,
+                              game.generationStrategy?.label(l10n) ?? l10n.strategyOther,
                               style: LotoTokens.sans(size: 17, weight: FontWeight.w700, letterSpacing: -0.34, color: s.textPrimary),
                             ),
                           ],

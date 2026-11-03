@@ -6,17 +6,19 @@ import 'lottery_api_service.dart';
 import 'gap_analyzer.dart';
 import 'position_analyzer.dart';
 import 'pattern_analyzer.dart';
-import 'ml_predictor.dart';
 import 'trend_analyzer.dart';
 import 'correlation_analyzer.dart';
 import 'pattern_predictor.dart';
-import 'ml_performance_tracker.dart';
 import 'statistics_cache_service.dart';
 import 'notification_service.dart';
 
 /// Serviço para gerenciar estatísticas dos números mais sorteados da Lotofácil
 class StatisticsService {
+  // Key name kept from when it also drove ML evaluation; it now only decides
+  // when to announce a new result.
   static const String _lastSeenContestKey = 'ml_last_seen_contest';
+  static const String _legacyMlPredictionsKey = 'ml_pending_predictions';
+  static const String _legacyMlHistoryKey = 'ml_performance_history';
 
   final LotteryApiService? _apiService;
 
@@ -55,11 +57,9 @@ class StatisticsService {
   final GapAnalyzer _gapAnalyzer = GapAnalyzer();
   final PositionAnalyzer _positionAnalyzer = PositionAnalyzer();
   final PatternAnalyzer _patternAnalyzer = PatternAnalyzer();
-  final MLPredictor _mlPredictor = MLPredictor();
   final TrendAnalyzer _trendAnalyzer = TrendAnalyzer();
   final CorrelationAnalyzer _correlationAnalyzer = CorrelationAnalyzer();
   final PatternPredictor _patternPredictor = PatternPredictor();
-  final MLPerformanceTracker _performanceTracker = MLPerformanceTracker();
   final StatisticsCacheService _cacheService = StatisticsCacheService();
 
   StatisticsService({LotteryApiService? apiService})
@@ -148,49 +148,9 @@ class StatisticsService {
         debugPrint('StatisticsService: Último resultado - Concurso ${_latestResult?.number}, Números: ${_latestResult?.drawnNumbers.length}');
         debugPrint('StatisticsService: Total de resultados históricos: ${_historicalResults.length}');
         
-        // Detecta se há um novo resultado para avaliar performance
-        final newLatestNumber = results.isNotEmpty ? results.first.number : null;
-        
-        // Se detectou um novo concurso, avalia a previsão anterior contra o novo resultado.
-        // Uses the prediction persisted by an earlier run, so it must not depend
-        // on the in-memory model being trained yet (it never is on a cold start).
-        if (previousLatestNumber != null &&
-            newLatestNumber != null &&
-            newLatestNumber > previousLatestNumber) {
-          try {
-            // Avalia a última previsão contra o NOVO resultado
-            final newResult = results.first;
-            await _performanceTracker.evaluateLastPrediction(newResult);
-            debugPrint('StatisticsService: Performance avaliada para concurso $newLatestNumber');
-          } catch (e) {
-            debugPrint('StatisticsService: Erro ao avaliar performance: $e');
-          }
-        }
-        
-        // Treina o ML predictor apenas se temos dados suficientes
-        if (results.length >= 10) {
-          try {
-            _mlPredictor.train(results);
-            debugPrint('StatisticsService: ML predictor treinado com ${results.length} resultados');
-            final confidence = _mlPredictor.getConfidence();
-            debugPrint('StatisticsService: Confiança do ML: ${(confidence * 100).toStringAsFixed(2)}%');
-            
-            // Registra a previsão atual para avaliação futura
-            if (_mlPredictor.isTrained) {
-              try {
-                await _performanceTracker.recordPrediction(_mlPredictor);
-                debugPrint('StatisticsService: Previsão registrada para avaliação futura');
-              } catch (e) {
-                debugPrint('StatisticsService: Erro ao registrar previsão: $e');
-              }
-            }
-          } catch (e, stackTrace) {
-            debugPrint('StatisticsService: Erro ao treinar ML predictor: $e');
-            debugPrint('Stack trace: $stackTrace');
-          }
-        } else {
-          debugPrint('StatisticsService: Poucos resultados (${results.length}), ML não será treinado');
-        }
+        // Older versions stored ML predictions here; drop them once.
+        await prefs.remove(_legacyMlPredictionsKey);
+        await prefs.remove(_legacyMlHistoryKey);
       } else {
         debugPrint('StatisticsService: Nenhum resultado recebido da API');
         // Se não conseguiu carregar resultados, mantém os dados anteriores ou usa defaults
@@ -337,9 +297,6 @@ class StatisticsService {
     return _patternAnalyzer.analyzeAllPatterns(_historicalResults);
   }
 
-  /// Retorna o predictor ML
-  MLPredictor get mlPredictor => _mlPredictor;
-
   /// Retorna o analisador de tendências
   TrendAnalyzer get trendAnalyzer => _trendAnalyzer;
 
@@ -348,7 +305,4 @@ class StatisticsService {
 
   /// Retorna o preditor de padrões
   PatternPredictor get patternPredictor => _patternPredictor;
-
-  /// Retorna o tracker de performance do ML
-  MLPerformanceTracker get performanceTracker => _performanceTracker;
 }

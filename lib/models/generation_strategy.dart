@@ -1,22 +1,21 @@
-/// Estratégias de geração de jogos da Lotofácil
+/// Estratégias de geração de jogos da Lotofácil.
+///
+/// Saved games and preferences store the strategy by **index**: only append
+/// new values at the end and never reorder. Indices 4 (ML) and 5 (genetic)
+/// were removed — they matched pure chance in backtests on real draws — and
+/// games saved with them now load with no strategy.
 enum GenerationStrategy {
   /// Conservadora: Prioriza números quentes (mais sorteados)
   conservative,
-  
-  /// Balanceada: Mistura números quentes e frios (padrão atual)
+
+  /// Inteligente: Mistura números quentes e frios (padrão)
   balanced,
-  
+
   /// Agressiva: Foca em números frios (contrarian)
   aggressive,
-  
+
   /// Cobertura: Maximiza diversidade de números entre múltiplos jogos
   coverage,
-  
-  /// ML: Usa Machine Learning para prever números mais prováveis
-  mlBased,
-
-  /// Genético: Evolui uma população de jogos via algoritmo genético
-  genetic,
 }
 
 extension GenerationStrategyExtension on GenerationStrategy {
@@ -25,15 +24,11 @@ extension GenerationStrategyExtension on GenerationStrategy {
       case GenerationStrategy.conservative:
         return 'Conservadora';
       case GenerationStrategy.balanced:
-        return 'Balanceada';
+        return 'Inteligente';
       case GenerationStrategy.aggressive:
         return 'Agressiva';
       case GenerationStrategy.coverage:
         return 'Cobertura';
-      case GenerationStrategy.mlBased:
-        return 'ML (IA)';
-      case GenerationStrategy.genetic:
-        return 'Genético';
     }
   }
 
@@ -47,10 +42,6 @@ extension GenerationStrategyExtension on GenerationStrategy {
         return 'Foca em números menos sorteados (frios)';
       case GenerationStrategy.coverage:
         return 'Maximiza diversidade entre jogos';
-      case GenerationStrategy.mlBased:
-        return 'Usa Machine Learning para prever números';
-      case GenerationStrategy.genetic:
-        return 'Evolui uma população de jogos para maximizar qualidade';
     }
   }
 }

@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../l10n/app_localizations.dart';
+import '../../l10n/strategy_labels.dart';
 import '../../models/game.dart';
 import '../../models/generation_strategy.dart';
 import '../../models/lottery_result.dart';
@@ -722,10 +723,11 @@ class _StrategyGrid extends StatelessWidget {
 
   // Tile colors per tokens.css: --lime stays bright; the surface tints flip in dark.
   static List<(GenerationStrategy, String, String, IconData, Color Function(LotoSurface))> _tiles(AppLocalizations l10n) => [
-        (GenerationStrategy.balanced, l10n.intelligent, l10n.homeTileBalancedSub, Icons.auto_awesome, (_) => LotoTokens.lime),
-        (GenerationStrategy.conservative, l10n.homeTileConservative, l10n.homeTileConservativeSub, Icons.local_fire_department, (s) => s.surfaceCoral),
-        (GenerationStrategy.mlBased, l10n.homeTileMl, l10n.homeTileMlSub, Icons.bolt_outlined, (s) => s.surfaceIce),
-        (GenerationStrategy.coverage, l10n.coverage, l10n.homeTileCoverageSub, Icons.gps_fixed, (s) => s.softTint),
+        // The four generator strategies, named as in the generator.
+        (GenerationStrategy.balanced, GenerationStrategy.balanced.label(l10n), l10n.homeTileBalancedSub, Icons.auto_awesome, (_) => LotoTokens.lime),
+        (GenerationStrategy.conservative, GenerationStrategy.conservative.label(l10n), l10n.homeTileConservativeSub, Icons.local_fire_department, (s) => s.surfaceCoral),
+        (GenerationStrategy.aggressive, GenerationStrategy.aggressive.label(l10n), l10n.homeTileAggressiveSub, Icons.ac_unit, (s) => s.surfaceIce),
+        (GenerationStrategy.coverage, GenerationStrategy.coverage.label(l10n), l10n.homeTileCoverageSub, Icons.gps_fixed, (s) => s.softTint),
       ];
 
   @override

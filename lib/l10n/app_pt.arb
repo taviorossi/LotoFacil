@@ -110,10 +110,6 @@
   "@coverage": {
     "description": "Estratégia de cobertura"
   },
-  "mlBased": "Baseada em IA",
-  "@mlBased": {
-    "description": "Estratégia baseada em IA"
-  },
   "generatedGames": "Jogos Gerados ({count})",
   "@generatedGames": {
     "description": "Título da lista de jogos gerados",
@@ -172,14 +168,6 @@
   "detailedStatistics": "Estatísticas detalhadas",
   "@detailedStatistics": {
     "description": "Tooltip para estatísticas detalhadas"
-  },
-  "howAIThinks": "Como a IA pensa?",
-  "@howAIThinks": {
-    "description": "Título do diálogo sobre IA"
-  },
-  "howAIThinksDescription": "O modelo analisa os últimos 100 sorteios. Números que saem mais vezes recentemente ganham mais peso (Decaimento Temporal). A cada novo concurso processado, ela ajusta as probabilidades para sugerir os números mais quentes do momento.",
-  "@howAIThinksDescription": {
-    "description": "Descrição de como a IA funciona"
   },
   "understood": "Entendi",
   "@understood": {
@@ -611,18 +599,6 @@
   "@chooseContestToCheck": {
     "description": "Descrição de selecionar concurso"
   },
-  "mlAnalytics": "Machine Learning & Analytics",
-  "@mlAnalytics": {
-    "description": "Título da seção ML & Analytics"
-  },
-  "mlPerformance": "Performance do ML",
-  "@mlPerformance": {
-    "description": "Título de performance do ML"
-  },
-  "mlPerformanceDescription": "Histórico e métricas de previsões",
-  "@mlPerformanceDescription": {
-    "description": "Descrição de performance do ML"
-  },
   "strategyComparison": "Comparação de Estratégias",
   "@strategyComparison": {
     "description": "Título de comparação de estratégias"
@@ -940,10 +916,6 @@
   "@correlationAnalysisTitle": {
     "description": "correlationAnalysisTitle"
   },
-  "mlPerformanceTitle": "Performance do ML",
-  "@mlPerformanceTitle": {
-    "description": "mlPerformanceTitle"
-  },
   "patternPredictionsTitle": "Predições de Padrões",
   "@patternPredictionsTitle": {
     "description": "patternPredictionsTitle"
@@ -1011,66 +983,6 @@
   "correlationRarelyTogether": "Estes números raramente aparecem juntos",
   "@correlationRarelyTogether": {
     "description": "correlationRarelyTogether"
-  },
-  "mlNoData": "Nenhum dado de performance",
-  "@mlNoData": {
-    "description": "mlNoData"
-  },
-  "mlNoDataSubtitle": "O histórico será preenchido conforme\nas previsões forem avaliadas",
-  "@mlNoDataSubtitle": {
-    "description": "mlNoDataSubtitle"
-  },
-  "mlEvaluations": "Avaliações",
-  "@mlEvaluations": {
-    "description": "mlEvaluations"
-  },
-  "mlAvgPrecision": "Precisão Média",
-  "@mlAvgPrecision": {
-    "description": "mlAvgPrecision"
-  },
-  "mlAvgRecall": "Recall Média",
-  "@mlAvgRecall": {
-    "description": "mlAvgRecall"
-  },
-  "mlBest": "Melhor",
-  "@mlBest": {
-    "description": "mlBest"
-  },
-  "mlWorst": "Pior",
-  "@mlWorst": {
-    "description": "mlWorst"
-  },
-  "mlEvaluationsHistory": "Histórico de Avaliações",
-  "@mlEvaluationsHistory": {
-    "description": "mlEvaluationsHistory"
-  },
-  "mlPrecision": "Precisão",
-  "@mlPrecision": {
-    "description": "mlPrecision"
-  },
-  "mlRecall": "Recall",
-  "@mlRecall": {
-    "description": "mlRecall"
-  },
-  "mlDate": "Data",
-  "@mlDate": {
-    "description": "mlDate"
-  },
-  "mlHits": "Acertos",
-  "@mlHits": {
-    "description": "mlHits"
-  },
-  "mlDrawnNumbers": "Números Sorteados",
-  "@mlDrawnNumbers": {
-    "description": "mlDrawnNumbers"
-  },
-  "mlClearHistory": "Limpar Histórico",
-  "@mlClearHistory": {
-    "description": "mlClearHistory"
-  },
-  "mlHistoryCleared": "Histórico limpo com sucesso",
-  "@mlHistoryCleared": {
-    "description": "mlHistoryCleared"
   },
   "patternsInsufficientData": "Dados insuficientes",
   "@patternsInsufficientData": {
@@ -1516,7 +1428,7 @@
   "@genInfoTitle": {
     "description": "genInfoTitle"
   },
-  "genInfoBody": "• Quantidade: jogar com mais números (até 20) aumenta a chance e também o preço da aposta.\n• Estratégia: define como as dezenas são escolhidas (quentes, frias, equilíbrio, ML, cobertura ou genético).\n• Fixos entram sempre no jogo; excluídos nunca entram.\n• O equilíbrio inteligente (em Mais) mantém soma, pares/ímpares e repetições dentro do padrão dos sorteios reais.\n\nNenhuma estratégia aumenta a probabilidade real de acerto: elas apenas organizam suas escolhas.",
+  "genInfoBody": "• Quantidade: jogar com mais números (até 20) aumenta a chance e também o preço da aposta.\n• Estratégia: define como as dezenas são escolhidas — Inteligente (mistura), Conservadora (mais sorteadas), Agressiva (menos sorteadas) ou Cobertura (diversifica entre seus jogos).\n• Fixos entram sempre no jogo; excluídos nunca entram.\n• O equilíbrio inteligente (em Mais) mantém soma, pares/ímpares e repetições dentro do padrão dos sorteios reais.\n\nNenhuma estratégia aumenta a probabilidade real de acerto: cada sorteio é independente. Elas apenas organizam suas escolhas.",
   "@genInfoBody": {
     "description": "genInfoBody"
   },
@@ -1536,14 +1448,6 @@
         "type": "int"
       }
     }
-  },
-  "mlAvgHits": "Acertos médios",
-  "@mlAvgHits": {
-    "description": "mlAvgHits"
-  },
-  "mlVsChance": "vs. acaso (9/15)",
-  "@mlVsChance": {
-    "description": "mlVsChance"
   },
   "statsLoading": "Carregando sorteios…",
   "@statsLoading": {
@@ -1573,14 +1477,6 @@
   "@navMore": {
     "description": "navMore"
   },
-  "strategyMlLabel": "ML (IA)",
-  "@strategyMlLabel": {
-    "description": "strategyMlLabel"
-  },
-  "strategyGeneticLabel": "Genético",
-  "@strategyGeneticLabel": {
-    "description": "strategyGeneticLabel"
-  },
   "strategyConservativeDesc": "Prioriza números mais sorteados (quentes)",
   "@strategyConservativeDesc": {
     "description": "strategyConservativeDesc"
@@ -1596,14 +1492,6 @@
   "strategyCoverageDesc": "Maximiza diversidade entre jogos",
   "@strategyCoverageDesc": {
     "description": "strategyCoverageDesc"
-  },
-  "strategyMlDesc": "Usa Machine Learning para prever números",
-  "@strategyMlDesc": {
-    "description": "strategyMlDesc"
-  },
-  "strategyGeneticDesc": "Evolui uma população de jogos para maximizar qualidade",
-  "@strategyGeneticDesc": {
-    "description": "strategyGeneticDesc"
   },
   "homeLastResultEyebrow": "CONCURSO {number} · {date}",
   "@homeLastResultEyebrow": {
@@ -1771,14 +1659,6 @@
       }
     }
   },
-  "homeTileConservative": "Conservador",
-  "@homeTileConservative": {
-    "description": "homeTileConservative"
-  },
-  "homeTileMl": "ML Local",
-  "@homeTileMl": {
-    "description": "homeTileMl"
-  },
   "homeTileBalancedSub": "Equilibra ímpares/pares + soma",
   "@homeTileBalancedSub": {
     "description": "homeTileBalancedSub"
@@ -1786,10 +1666,6 @@
   "homeTileConservativeSub": "Números mais sorteados",
   "@homeTileConservativeSub": {
     "description": "homeTileConservativeSub"
-  },
-  "homeTileMlSub": "Rede neural treinada",
-  "@homeTileMlSub": {
-    "description": "homeTileMlSub"
   },
   "homeTileCoverageSub": "Diversidade máxima",
   "@homeTileCoverageSub": {
@@ -2164,45 +2040,6 @@
   "splashTagline": "SUA SORTE, CALCULADA",
   "@splashTagline": {
     "description": "splashTagline"
-  },
-  "mlLoadError": "Erro ao carregar dados: {error}",
-  "@mlLoadError": {
-    "description": "mlLoadError",
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "mlBestWorstPrecision": "Melhor/Pior Precisão",
-  "@mlBestWorstPrecision": {
-    "description": "mlBestWorstPrecision"
-  },
-  "mlMoreEvaluations": "... e mais {count} avaliações",
-  "@mlMoreEvaluations": {
-    "description": "mlMoreEvaluations",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "mlHitsOf15": "{count}/15 acertos",
-  "@mlHitsOf15": {
-    "description": "mlHitsOf15",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "mlTop15Predicted": "Top 15 Previstos",
-  "@mlTop15Predicted": {
-    "description": "mlTop15Predicted"
-  },
-  "mlClearHistoryConfirm": "Tem certeza que deseja limpar todo o histórico de performance?",
-  "@mlClearHistoryConfirm": {
-    "description": "mlClearHistoryConfirm"
   },
   "patternsTopN": "Top {count} Predições",
   "@patternsTopN": {
@@ -2602,5 +2439,13 @@
   "ticketNothingNew": "Esses jogos já estão salvos.",
   "@ticketNothingNew": {
     "description": "ticketNothingNew"
+  },
+  "strategyOther": "Outro",
+  "@strategyOther": {
+    "description": "strategyOther"
+  },
+  "homeTileAggressiveSub": "Números menos sorteados",
+  "@homeTileAggressiveSub": {
+    "description": "homeTileAggressiveSub"
   }
 }

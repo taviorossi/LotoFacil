@@ -1,5 +1,4 @@
 import '../models/lottery_result.dart';
-import 'ml_predictor.dart';
 import 'pattern_analyzer.dart';
 
 /// Indicador de tendência
@@ -28,14 +27,10 @@ class NumberTrend {
 
 /// Serviço para análise de tendências em tempo real
 class TrendAnalyzer {
-  final MLPredictor _mlPredictor;
   final PatternAnalyzer _patternAnalyzer;
 
-  TrendAnalyzer({
-    MLPredictor? mlPredictor,
-    PatternAnalyzer? patternAnalyzer,
-  })  : _mlPredictor = mlPredictor ?? MLPredictor(),
-        _patternAnalyzer = patternAnalyzer ?? PatternAnalyzer();
+  TrendAnalyzer({PatternAnalyzer? patternAnalyzer})
+      : _patternAnalyzer = patternAnalyzer ?? PatternAnalyzer();
 
   /// Analisa tendências dos números
   List<NumberTrend> analyzeTrends(List<LotteryResult> results, {int recentWindow = 10}) {
@@ -169,13 +164,6 @@ class TrendAnalyzer {
     if (results.length < 10) return 0.0;
     
     // Mais resultados = maior confiança
-    final baseConfidence = (results.length / 100.0).clamp(0.0, 1.0);
-    
-    // Se o ML predictor está treinado, aumenta confiança
-    if (_mlPredictor.isTrained) {
-      return (baseConfidence + _mlPredictor.getConfidence()) / 2.0;
-    }
-    
-    return baseConfidence;
+    return (results.length / 100.0).clamp(0.0, 1.0);
   }
 }

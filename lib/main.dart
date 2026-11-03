@@ -21,7 +21,7 @@ void main() async {
   await HapticService.hydrate();
 
   // One statistics instance shared by the Statistics UI and the generator, so
-  // strategies (hot/cold, ML, repeats-from-last-draw) use the loaded data.
+  // strategies (hot/cold, repeats-from-last-draw) use the loaded data.
   final statistics = StatisticsService();
 
   runApp(

@@ -445,7 +445,7 @@ class _GameRow extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Eyebrow(l10n.gamesRowEyebrow(index.toString().padLeft(3, '0'), game.generationStrategy?.label(l10n) ?? l10n.intelligent), size: 9),
+                      Eyebrow(l10n.gamesRowEyebrow(index.toString().padLeft(3, '0'), game.generationStrategy?.label(l10n) ?? l10n.strategyOther), size: 9),
                       const SizedBox(height: 2),
                       Row(
                         children: [

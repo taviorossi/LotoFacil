@@ -4,13 +4,11 @@ import '../models/game.dart';
 import '../models/generation_strategy.dart';
 import '../services/pattern_analyzer.dart';
 import 'game_quality_analyzer.dart';
-import 'genetic_algorithm.dart';
 import 'statistics_service.dart';
 
 class LotofacilService {
   final StatisticsService _statisticsService;
   final Random _random;
-  late final GeneticAlgorithm _geneticAlgorithm;
   final BalanceCriteria _balanceCriteria;
   late final GameQualityAnalyzer _qualityAnalyzer;
 
@@ -42,7 +40,6 @@ class LotofacilService {
   LotofacilService({
     StatisticsService? statisticsService,
     Random? random,
-    GeneticAlgorithm? geneticAlgorithm,
     BalanceCriteria? balanceCriteria,
     GameQualityAnalyzer? qualityAnalyzer,
   })  : _statisticsService = statisticsService ?? StatisticsService(),
@@ -50,8 +47,6 @@ class LotofacilService {
         _balanceCriteria = balanceCriteria ?? const BalanceCriteria() {
     _qualityAnalyzer = qualityAnalyzer ??
         GameQualityAnalyzer(statisticsService: _statisticsService);
-    _geneticAlgorithm = geneticAlgorithm ??
-        GeneticAlgorithm(random: random, qualityAnalyzer: _qualityAnalyzer);
   }
 
   /// Sum range for a balanced game. Derived from a 1973-contest historical
@@ -99,26 +94,6 @@ class LotofacilService {
     final coverageUsage = strategy == GenerationStrategy.coverage
         ? _buildCoverageUsage(previousGames)
         : null;
-
-    if (strategy == GenerationStrategy.genetic) {
-      final evolved = _generateGeneticGame(
-        quantity,
-        fixedNumbers ?? {},
-        excludedNumbers ?? {},
-        allowLowNumbers: allowLowNumbers,
-        allowHighNumbers: allowHighNumbers,
-        allowDecade1: allowDecade1,
-        allowDecade2: allowDecade2,
-        allowDecade3: allowDecade3,
-        maxGap: maxGap,
-        preferredPatterns: preferredPatterns,
-        smartBalance: smartBalance,
-      );
-      if (evolved != null) return evolved;
-      // Fall through to balanced generation if evolution produced no game
-      // that still satisfies the filters.
-      strategy = GenerationStrategy.balanced;
-    }
 
     // Constraint-satisfaction fast path: try several attempts that propagate
     // the balance criteria during selection, then return the *highest-quality*
@@ -212,75 +187,6 @@ class LotofacilService {
     return usage;
   }
 
-  /// Seeds an initial population with balanced candidates (so user filters
-  /// are honored), evolves it, then picks the best result that still
-  /// satisfies the original filters. Returns null if evolution couldn't
-  /// produce a valid game — caller falls back to balanced generation.
-  Game? _generateGeneticGame(
-    int quantity,
-    Set<int> fixed,
-    Set<int> excluded, {
-    bool? allowLowNumbers,
-    bool? allowHighNumbers,
-    bool? allowDecade1,
-    bool? allowDecade2,
-    bool? allowDecade3,
-    int? maxGap,
-    List<Pattern>? preferredPatterns,
-    bool smartBalance = true,
-  }) {
-    const populationSize = 20;
-    final initial = <Game>[];
-    for (var i = 0; i < populationSize; i++) {
-      initial.add(_generateSingleCandidate(
-        quantity,
-        fixed,
-        excluded,
-        strategy: GenerationStrategy.balanced,
-        allowLowNumbers: allowLowNumbers,
-        allowHighNumbers: allowHighNumbers,
-        allowDecade1: allowDecade1,
-        allowDecade2: allowDecade2,
-        allowDecade3: allowDecade3,
-        maxGap: maxGap,
-        preferredPatterns: preferredPatterns,
-      ));
-    }
-
-    final evolved = _geneticAlgorithm.evolve(
-      initialPopulation: initial,
-      targetSize: populationSize,
-    );
-
-    bool respectsFilters(Game g) {
-      if (g.numbers.length != quantity) return false;
-      if (!fixed.every(g.numbers.contains)) return false;
-      if (g.numbers.any(excluded.contains)) return false;
-      if (allowLowNumbers == false && g.numbers.any(_lowNumbers.contains)) {
-        return false;
-      }
-      if (allowHighNumbers == false && g.numbers.any(_highNumbers.contains)) {
-        return false;
-      }
-      if (allowDecade1 == false && g.numbers.any(_decade1.contains)) return false;
-      if (allowDecade2 == false && g.numbers.any(_decade2.contains)) return false;
-      if (allowDecade3 == false && g.numbers.any(_decade3.contains)) return false;
-      if (maxGap != null && !_validateMaxGap(g, maxGap)) return false;
-      return true;
-    }
-
-    final valid = evolved.where(respectsFilters).toList();
-    if (valid.isEmpty) return null;
-
-    if (smartBalance) {
-      for (final g in valid) {
-        if (_isBalanced(g, quantity, maxGap: maxGap)) return g;
-      }
-      // Evolution found something that satisfies filters but not balance.
-      return valid.first.copyWith(meetsBalanceCriteria: false);
-    }
-    return valid.first;
-  }
 
   bool _isBalanced(Game game, int quantity, {int? maxGap}) {
     final c = _balanceCriteria;
@@ -809,18 +715,6 @@ class LotofacilService {
         final usage = coverageUsage[number] ?? 0;
         return 1.0 / (1.0 + usage * 0.5);
 
-      case GenerationStrategy.mlBased:
-        final mlProbs = _statisticsService.mlPredictor.getAllProbabilities();
-        if (mlProbs.isNotEmpty && mlProbs.containsKey(number)) {
-          final mlProb = mlProbs[number] ?? 0.0;
-          return mlProb * 25.0;
-        }
-        return 1.0;
-
-      case GenerationStrategy.genetic:
-        // Genetic is handled in _generateGeneticGame before the per-number
-        // weighting loop is reached. Treat as balanced if it ever lands here.
-        return 1.0;
     }
   }
 

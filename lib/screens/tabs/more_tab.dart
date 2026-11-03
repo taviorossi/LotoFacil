@@ -17,7 +17,6 @@ import '../contest_selector_screen.dart';
 import '../correlation_analysis_screen.dart';
 import '../export_import_screen.dart';
 import '../ticket_import_screen.dart';
-import '../ml_performance_screen.dart';
 import '../pattern_predictions_screen.dart';
 import '../settings_screen.dart';
 import '../strategy_comparison_screen.dart';
@@ -177,12 +176,6 @@ class MoreTab extends StatelessWidget {
             _SettingsGroup(
               title: l.moreAnalysisSection,
               rows: [
-                _SettingsRow(
-                  icon: Icons.bolt_outlined,
-                  label: l.mlPerformance,
-                  trailing: const _ChevronTrail(),
-                  onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const MLPerformanceScreen())),
-                ),
                 _SettingsRow(
                   icon: Icons.compare_arrows,
                   label: l.strategyComparison,
