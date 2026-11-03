@@ -366,6 +366,9 @@ class GameDetailScreen extends StatelessWidget {
     messenger.showSnackBar(
       SnackBar(
         content: Text(l10n.deleteGameRemoved),
+        // A snackbar with an action stays until dismissed unless told not to.
+        duration: const Duration(seconds: 5),
+        persist: false,
         action: SnackBarAction(
           label: l10n.deleteGameUndoLabel,
           onPressed: () => provider.addGames([removed]),
