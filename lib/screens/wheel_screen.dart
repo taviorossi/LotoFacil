@@ -9,6 +9,7 @@ import '../services/wheel_generator.dart';
 import '../theme/design_tokens.dart';
 import '../widgets/design/loto_widgets.dart';
 import 'main_navigation_screen.dart';
+import '../widgets/design/loto_snack_bar.dart';
 
 /// Guaranteed wheel ("desdobramento"): pick 16–20 numbers and a guarantee;
 /// shows the games needed, their cost, the exact condition of the guarantee
@@ -80,7 +81,7 @@ class _WheelScreenState extends State<WheelScreen> {
     final l10n = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
     final added = context.read<GameProvider>().saveWheel(wheel);
-    messenger.showSnackBar(SnackBar(
+    messenger.showSnackBar(LotoSnackBar(
       content: Text(added == 0 ? l10n.ticketNothingNew : l10n.ticketSaved(added)),
     ));
     MainNavigationScreen.showTab(context, MainNavigationScreen.gamesTab);

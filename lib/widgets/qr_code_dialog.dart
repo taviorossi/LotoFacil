@@ -9,6 +9,7 @@ import 'package:path_provider/path_provider.dart';
 import '../models/game.dart';
 import '../services/haptic_service.dart';
 import 'qr_code_widget.dart';
+import 'design/loto_snack_bar.dart';
 
 /// Dialog para visualizar e compartilhar QR code de um jogo
 class QrCodeDialog extends StatefulWidget {
@@ -51,7 +52,7 @@ class _QrCodeDialogState extends State<QrCodeDialog> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l10n.qrShareError('$e'))),
+          LotoSnackBar(content: Text(l10n.qrShareError('$e'))),
         );
       }
     }

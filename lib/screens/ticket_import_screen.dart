@@ -11,6 +11,7 @@ import '../services/ticket_scan_service.dart';
 import '../theme/design_tokens.dart';
 import '../widgets/design/loto_widgets.dart';
 import 'main_navigation_screen.dart';
+import '../widgets/design/loto_snack_bar.dart';
 
 enum _Stage { intro, reading, review }
 
@@ -90,7 +91,7 @@ class _TicketImportScreenState extends State<TicketImportScreen> {
       [for (final b in _bets) Game(numbers: b.toList()..sort())],
       result: result,
     );
-    messenger.showSnackBar(SnackBar(
+    messenger.showSnackBar(LotoSnackBar(
       content: Text(added == 0
           ? l10n.ticketNothingNew
           : result != null

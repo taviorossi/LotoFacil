@@ -16,6 +16,7 @@ import '../game_detail_screen.dart';
 import '../generator_screen.dart';
 import '../pool_screen.dart';
 import '../ticket_import_screen.dart';
+import '../../widgets/design/loto_snack_bar.dart';
 
 enum _Filter { all, unchecked, checked, wins }
 
@@ -241,7 +242,7 @@ class _GamesTabState extends State<GamesTab> {
                   HapticService.mediumImpact();
                   games.checkGames(last);
                   ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text(l10n.gamesCheckedCount(staleCount))),
+                    LotoSnackBar(content: Text(l10n.gamesCheckedCount(staleCount))),
                   );
                 },
               ),
@@ -301,7 +302,7 @@ class _GamesTabState extends State<GamesTab> {
                   if (checked == null) return;
                   ScaffoldMessenger.of(context)
                     ..hideCurrentSnackBar()
-                    ..showSnackBar(SnackBar(
+                    ..showSnackBar(LotoSnackBar(
                       content: Text(l10n.gamesCheckedOne(position + 1, checked.matchesCount!, last.number)),
                     ));
                 },

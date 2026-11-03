@@ -8,6 +8,7 @@ import '../services/export_service.dart';
 import '../services/haptic_service.dart';
 import '../widgets/qr_code_dialog.dart';
 import '../widgets/qr_code_widget.dart';
+import '../widgets/design/loto_snack_bar.dart';
 
 /// Localized labels for CSV/PDF exports.
 ExportLabels exportLabels(AppLocalizations l10n) => ExportLabels(
@@ -217,13 +218,13 @@ class _ExportImportScreenState extends State<ExportImportScreen> {
             text: l10n.exportShareText);
         if (!context.mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l10n.exportSuccess)),
+          LotoSnackBar(content: Text(l10n.exportSuccess)),
         );
       }
     } catch (e) {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l10n.exportErrorPrefix(e.toString()))),
+          LotoSnackBar(content: Text(l10n.exportErrorPrefix(e.toString()))),
         );
       }
     } finally {
@@ -253,13 +254,13 @@ class _ExportImportScreenState extends State<ExportImportScreen> {
             text: '${l10n.exportShareText} (CSV)');
         if (!context.mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l10n.csvExportedSuccess)),
+          LotoSnackBar(content: Text(l10n.csvExportedSuccess)),
         );
       }
     } catch (e) {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l10n.exportErrorPrefix(e.toString()))),
+          LotoSnackBar(content: Text(l10n.exportErrorPrefix(e.toString()))),
         );
       }
     } finally {
@@ -289,13 +290,13 @@ class _ExportImportScreenState extends State<ExportImportScreen> {
             text: '${l10n.exportShareText} (PDF)');
         if (!context.mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l10n.pdfExportedSuccess)),
+          LotoSnackBar(content: Text(l10n.pdfExportedSuccess)),
         );
       }
     } catch (e) {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l10n.exportPdfErrorPrefix(e.toString()))),
+          LotoSnackBar(content: Text(l10n.exportPdfErrorPrefix(e.toString()))),
         );
       }
     } finally {
@@ -316,7 +317,7 @@ class _ExportImportScreenState extends State<ExportImportScreen> {
     } catch (e) {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l10n.shareErrorPrefix(e.toString()))),
+          LotoSnackBar(content: Text(l10n.shareErrorPrefix(e.toString()))),
         );
       }
     }
@@ -419,7 +420,7 @@ class _ExportImportScreenState extends State<ExportImportScreen> {
       if (games.isEmpty) {
         if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
+            LotoSnackBar(
                 content: Text(l10n.noValidGamesInFile)),
           );
         }
@@ -449,7 +450,7 @@ class _ExportImportScreenState extends State<ExportImportScreen> {
           final added = gameProvider.addGames(games);
           if (!context.mounted) return;
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
+            LotoSnackBar(
               content: Text(added == 0
                   ? l10n.importNothingNew
                   : added < games.length
@@ -462,7 +463,7 @@ class _ExportImportScreenState extends State<ExportImportScreen> {
     } catch (e) {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l10n.importErrorPrefix(e.toString()))),
+          LotoSnackBar(content: Text(l10n.importErrorPrefix(e.toString()))),
         );
       }
     } finally {

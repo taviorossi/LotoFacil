@@ -6,6 +6,7 @@ import '../models/lottery_result.dart';
 import '../services/haptic_service.dart';
 import '../widgets/error_display.dart';
 import '../l10n/app_localizations.dart';
+import '../widgets/design/loto_snack_bar.dart';
 
 class ContestSelectorScreen extends StatefulWidget {
   const ContestSelectorScreen({super.key});
@@ -117,7 +118,7 @@ class _ContestSelectorScreenState extends State<ContestSelectorScreen> {
 
     Navigator.pop(context);
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
+      LotoSnackBar(
         content: Text(l10n.checkWithContest(contest.number)),
       ),
     );

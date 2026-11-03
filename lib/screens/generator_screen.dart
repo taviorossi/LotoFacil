@@ -16,6 +16,7 @@ import '../widgets/design/loto_widgets.dart';
 import '../widgets/design/strategy_style.dart';
 import 'reveal_screen.dart';
 import 'wheel_screen.dart';
+import '../widgets/design/loto_snack_bar.dart';
 
 class GeneratorScreen extends StatefulWidget {
   const GeneratorScreen({super.key});
@@ -71,7 +72,7 @@ class _GeneratorScreenState extends State<GeneratorScreen> {
   void _showMessage(BuildContext context, String message) {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(message), duration: const Duration(seconds: 4)));
+      ..showSnackBar(LotoSnackBar(content: Text(message), duration: const Duration(seconds: 4)));
   }
 
   void _generate(BuildContext context, {int count = 1}) {

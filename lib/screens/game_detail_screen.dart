@@ -20,6 +20,7 @@ import '../services/export_service.dart';
 import '../widgets/qr_code_dialog.dart';
 import 'export_import_screen.dart';
 import 'game_comparison_screen.dart';
+import '../widgets/design/loto_snack_bar.dart';
 
 class GameDetailScreen extends StatelessWidget {
   final Game game;
@@ -63,7 +64,7 @@ class GameDetailScreen extends StatelessWidget {
       );
       await Share.shareXFiles([XFile(file.path)]);
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text(l10n.exportPdfErrorPrefix(e.toString()))));
+      messenger.showSnackBar(LotoSnackBar(content: Text(l10n.exportPdfErrorPrefix(e.toString()))));
     }
   }
 
@@ -86,7 +87,7 @@ class GameDetailScreen extends StatelessWidget {
     if (!played || limit == null) return;
     final staked = Spending.stakedThisMonth(games.generatedGames, DateTime.now());
     if (staked > limit) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      ScaffoldMessenger.of(context).showSnackBar(LotoSnackBar(
         content: Text(l10n.spendingOverLimit(formatBrl(limit), formatBrl(staked))),
         duration: const Duration(seconds: 6),
       ));
@@ -364,7 +365,7 @@ class GameDetailScreen extends StatelessWidget {
     provider.removeGame(gameIndex);
     Navigator.of(context).pop();
     messenger.showSnackBar(
-      SnackBar(
+      LotoSnackBar(
         content: Text(l10n.deleteGameRemoved),
         // A snackbar with an action stays until dismissed unless told not to.
         duration: const Duration(seconds: 5),

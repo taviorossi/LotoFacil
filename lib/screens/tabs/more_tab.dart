@@ -19,6 +19,7 @@ import '../ticket_import_screen.dart';
 import '../settings_screen.dart';
 import '../spending_screen.dart';
 import '../strategy_comparison_screen.dart';
+import '../../widgets/design/loto_snack_bar.dart';
 
 class MoreTab extends StatelessWidget {
   const MoreTab({super.key});
@@ -260,11 +261,11 @@ class MoreTab extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
     final stats = context.read<StatisticsProvider>();
-    messenger.showSnackBar(SnackBar(content: Text(l.statsLoading)));
+    messenger.showSnackBar(LotoSnackBar(content: Text(l.statsLoading)));
     await stats.refresh();
     messenger
       ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(
+      ..showSnackBar(LotoSnackBar(
         content: Text(stats.hasData
             ? l.moreSyncDone(stats.latestResult?.number ?? 0)
             : l.statsNoData),

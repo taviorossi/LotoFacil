@@ -4,6 +4,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import '../providers/notification_provider.dart';
 import '../services/haptic_service.dart';
 import '../l10n/app_localizations.dart';
+import '../widgets/design/loto_snack_bar.dart';
 
 /// Runs a notification toggle and, when Android denied the permission it
 /// needs, tells the user where to allow it.
@@ -11,7 +12,7 @@ Future<void> applyNotificationToggle(BuildContext context, Future<bool> toggle) 
   final messenger = ScaffoldMessenger.of(context);
   final message = AppLocalizations.of(context).notificationsPermissionDenied;
   if (!await toggle) {
-    messenger.showSnackBar(SnackBar(content: Text(message)));
+    messenger.showSnackBar(LotoSnackBar(content: Text(message)));
   }
 }
 
