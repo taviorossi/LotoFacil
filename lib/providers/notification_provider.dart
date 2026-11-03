@@ -16,8 +16,6 @@ class NotificationProvider with ChangeNotifier {
   /// (Android 13+ permission), so switches never show "on" while blocked.
   bool get enabled => _enabled && _systemAllowed;
 
-  /// False when Android blocks this app's notifications.
-  bool get systemAllowed => _systemAllowed;
   bool get reminderEnabled => _reminderEnabled;
   bool get newResultEnabled => _newResultEnabled;
   bool get prizeEnabled => _prizeEnabled;

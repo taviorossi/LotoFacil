@@ -1,48 +1,18 @@
 import 'bet_odds.dart';
 import 'lottery_result.dart';
 
-class PrizeInfo {
-  final int points;
-  final double? estimatedPrize;
-  final int winners;
-  final String description;
-
-  PrizeInfo({
-    required this.points,
-    this.estimatedPrize,
-    this.winners = 0,
-    required this.description,
-  });
-
-  /// Typical recent Lotofácil prizes per tier (BRL). Used as offline fallback
-  /// when the contest hasn't been parsed or no tier data is available.
+/// Prizes of a Lotofácil ticket, from a contest's prize tiers.
+abstract final class PrizeInfo {
+  /// Fallback per-bet prizes (BRL) when the contest's tiers aren't loaded.
+  /// 11–13 points are fixed amounts set by CAIXA with the bet price (see
+  /// [BetOdds.betPrice]); 14–15 vary per contest, so these are rough.
   static const Map<int, double> _typicalPrize = {
     15: 1500000,
     14: 1500,
-    13: 25,
-    12: 10,
-    11: 5,
+    13: 35,
+    12: 14,
+    11: 7,
   };
-
-  static List<PrizeInfo> getPrizeLevels() {
-    return [
-      for (final p in [15, 14, 13, 12, 11])
-        PrizeInfo(
-          points: p,
-          estimatedPrize: _typicalPrize[p],
-          description: '$p pontos',
-        ),
-    ];
-  }
-
-  static PrizeInfo? getPrizeForPoints(int points) {
-    if (points < 11 || points > 15) return null;
-    return PrizeInfo(
-      points: points,
-      estimatedPrize: _typicalPrize[points],
-      description: '$points pontos',
-    );
-  }
 
   /// Prize per winning bet for [points] hits: the contest's real tier when
   /// [result] has one, otherwise the typical value.
@@ -69,17 +39,5 @@ class PrizeInfo {
     var total = 0.0;
     bets.forEach((points, count) => total += count * (tierPrize(result, points) ?? 0));
     return total;
-  }
-
-  /// Prefer the real per-contest tier when supplied; fall back to typical.
-  static PrizeInfo? fromResult(LotteryResult? result, int points) {
-    if (points < 11 || points > 15) return null;
-    final tier = result?.tierForMatches(points);
-    return PrizeInfo(
-      points: points,
-      estimatedPrize: tier?.prize ?? _typicalPrize[points],
-      winners: tier?.winners ?? 0,
-      description: '$points pontos',
-    );
   }
 }

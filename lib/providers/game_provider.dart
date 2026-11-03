@@ -38,8 +38,7 @@ class GameProvider with ChangeNotifier {
   bool? _allowDecade1;
   bool? _allowDecade2;
   bool? _allowDecade3;
-  
-  int? _maxGap;
+
 
   bool _lastGenerationWasBestEffort = false;
 
@@ -52,7 +51,8 @@ class GameProvider with ChangeNotifier {
   static const String _allowDecade1Key = 'allow_decade1';
   static const String _allowDecade2Key = 'allow_decade2';
   static const String _allowDecade3Key = 'allow_decade3';
-  static const String _maxGapKey = 'max_gap';
+  /// Filter older versions stored; nothing sets it any more.
+  static const String _legacyMaxGapKey = 'max_gap';
   static const String _quantityKey = 'game_quantity';
 
   GameProvider({LotofacilService? service})
@@ -75,7 +75,6 @@ class GameProvider with ChangeNotifier {
   bool? get allowDecade1 => _allowDecade1;
   bool? get allowDecade2 => _allowDecade2;
   bool? get allowDecade3 => _allowDecade3;
-  int? get maxGap => _maxGap;
 
   /// True when the most recent call to generateGame / generateMultipleGames
   /// produced at least one game that did not satisfy smart-balance criteria
@@ -122,65 +121,6 @@ class GameProvider with ChangeNotifier {
     notifyListeners();
   }
   
-  int calculateAvailableNumbers() {
-    final rangeExcluded = <int>{};
-    if (_allowLowNumbers == false) {
-      rangeExcluded.addAll({1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12});
-    }
-    if (_allowHighNumbers == false) {
-      rangeExcluded.addAll({13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25});
-    }
-    if (_allowDecade1 == false) {
-      rangeExcluded.addAll({1, 2, 3, 4, 5, 6, 7, 8, 9});
-    }
-    if (_allowDecade2 == false) {
-      rangeExcluded.addAll({10, 11, 12, 13, 14, 15, 16, 17, 18, 19});
-    }
-    if (_allowDecade3 == false) {
-      rangeExcluded.addAll({20, 21, 22, 23, 24, 25});
-    }
-    
-    final allExcluded = _excludedNumbers.union(rangeExcluded);
-    return 25 - allExcluded.length;
-  }
-  
-  Map<String, dynamic> getExclusionDetails() {
-    final rangeExcluded = <int>{};
-    final activeFilters = <String>[];
-    
-    if (_allowLowNumbers == false) {
-      rangeExcluded.addAll({1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12});
-      activeFilters.add('Números Baixos (1-12)');
-    }
-    if (_allowHighNumbers == false) {
-      rangeExcluded.addAll({13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25});
-      activeFilters.add('Números Altos (13-25)');
-    }
-    if (_allowDecade1 == false) {
-      rangeExcluded.addAll({1, 2, 3, 4, 5, 6, 7, 8, 9});
-      activeFilters.add('Década 1 (1-9)');
-    }
-    if (_allowDecade2 == false) {
-      rangeExcluded.addAll({10, 11, 12, 13, 14, 15, 16, 17, 18, 19});
-      activeFilters.add('Década 2 (10-19)');
-    }
-    if (_allowDecade3 == false) {
-      rangeExcluded.addAll({20, 21, 22, 23, 24, 25});
-      activeFilters.add('Década 3 (20-25)');
-    }
-    
-    final allExcluded = _excludedNumbers.union(rangeExcluded);
-    final available = 25 - allExcluded.length;
-    
-    return {
-      'available': available,
-      'excludedByFilters': rangeExcluded.length,
-      'excludedManually': _excludedNumbers.length,
-      'totalExcluded': allExcluded.length,
-      'activeFilters': activeFilters,
-    };
-  }
-
   void setAllowDecade1(bool? value) {
     _allowDecade1 = value;
     _saveFilters();
@@ -195,12 +135,6 @@ class GameProvider with ChangeNotifier {
 
   void setAllowDecade3(bool? value) {
     _allowDecade3 = value;
-    _saveFilters();
-    notifyListeners();
-  }
-
-  void setMaxGap(int? value) {
-    _maxGap = value;
     _saveFilters();
     notifyListeners();
   }
@@ -245,7 +179,6 @@ class GameProvider with ChangeNotifier {
       _allowDecade1 = null;
       _allowDecade2 = null;
       _allowDecade3 = null;
-      _maxGap = null;
       _saveFilters();
       notifyListeners();
   }
@@ -303,7 +236,6 @@ class GameProvider with ChangeNotifier {
         allowDecade1: _allowDecade1,
         allowDecade2: _allowDecade2,
         allowDecade3: _allowDecade3,
-        maxGap: _maxGap,
         previousGames: [..._generatedGames, ...batch],
       );
       if (_isTooSimilar(game, _generatedGames) || _isTooSimilar(game, batch)) {
@@ -362,15 +294,6 @@ class GameProvider with ChangeNotifier {
     if (prizeGames.isNotEmpty && previousPrizeGames.isEmpty) {
       NotificationService().notifyPrize(prizeGames, result);
     }
-    
-    _saveGames();
-    notifyListeners();
-  }
-
-  void checkGame(int index, LotteryResult result) {
-    if (index < 0 || index >= _generatedGames.length) return;
-
-    _generatedGames[index] = _checkedAgainst(_generatedGames[index], result);
     
     _saveGames();
     notifyListeners();
@@ -510,9 +433,7 @@ class GameProvider with ChangeNotifier {
         _allowDecade3 = prefs.getBool(_allowDecade3Key);
       }
       
-      if (prefs.containsKey(_maxGapKey)) {
-        _maxGap = prefs.getInt(_maxGapKey);
-      }
+      await prefs.remove(_legacyMaxGapKey);
 
       // Older versions didn't persist the quantity, so the fixed set can be
       // larger than the restored game size; grow the game to fit it.
@@ -554,8 +475,6 @@ class GameProvider with ChangeNotifier {
       debugPrint('Erro ao salvar jogos: $e');
     }
   }
-
-  Future<void> saveGames() => _saveGames();
 
   /// Adds valid games that aren't already saved; returns how many were added.
   int addGames(List<Game> games) {
@@ -619,11 +538,6 @@ class GameProvider with ChangeNotifier {
           await prefs.setBool(_allowDecade3Key, _allowDecade3!);
         } else {
           await prefs.remove(_allowDecade3Key);
-        }
-        if (_maxGap != null) {
-          await prefs.setInt(_maxGapKey, _maxGap!);
-        } else {
-          await prefs.remove(_maxGapKey);
         }
       } catch (e) {
         debugPrint('Erro ao salvar filtros: $e');

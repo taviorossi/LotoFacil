@@ -1,5 +1,4 @@
 import '../models/lottery_result.dart';
-import 'pattern_analyzer.dart';
 
 /// Indicador de tendência
 enum TrendDirection {
@@ -27,12 +26,8 @@ class NumberTrend {
 
 /// Serviço para análise de tendências em tempo real
 class TrendAnalyzer {
-  final PatternAnalyzer _patternAnalyzer;
-
-  TrendAnalyzer({PatternAnalyzer? patternAnalyzer})
-      : _patternAnalyzer = patternAnalyzer ?? PatternAnalyzer();
-
-  /// Analisa tendências dos números
+  /// Compares each number's frequency in the last [recentWindow] draws with
+  /// the [recentWindow] draws before them.
   List<NumberTrend> analyzeTrends(List<LotteryResult> results, {int recentWindow = 10}) {
     if (results.length < recentWindow) return [];
 
@@ -41,8 +36,8 @@ class TrendAnalyzer {
     final historicalResults = results.skip(recentWindow).take(recentWindow).toList();
 
     // Calcula frequências
-    final recentFrequencies = _calculateFrequencies(recentResults);
-    final historicalFrequencies = _calculateFrequencies(historicalResults);
+    final recentFrequencies = drawFrequencies(recentResults);
+    final historicalFrequencies = drawFrequencies(historicalResults);
 
     for (int i = 1; i <= 25; i++) {
       final recentFreq = recentFrequencies[i] ?? 0;
@@ -77,93 +72,5 @@ class TrendAnalyzer {
     }
 
     return trends;
-  }
-
-  /// Calcula frequências de números
-  Map<int, int> _calculateFrequencies(List<LotteryResult> results) {
-    final frequencies = <int, int>{};
-    
-    for (int i = 1; i <= 25; i++) {
-      frequencies[i] = 0;
-    }
-
-    for (final result in results) {
-      for (final number in result.drawnNumbers) {
-        if (number >= 1 && number <= 25) {
-          frequencies[number] = (frequencies[number] ?? 0) + 1;
-        }
-      }
-    }
-
-    return frequencies;
-  }
-
-  /// Detecta padrões emergentes
-  List<String> detectEmergingPatterns(List<LotteryResult> results) {
-    final alerts = <String>[];
-
-    // Analisa padrões recentes
-    final recentResults = results.take(5).toList();
-    final patterns = _patternAnalyzer.analyzeAllPatterns(recentResults);
-
-    // Verifica sequências emergentes
-    final sequences = patterns[PatternType.sequence] ?? [];
-    if (sequences.isNotEmpty) {
-      final topSequence = sequences.first;
-      if (topSequence.frequency >= 2) {
-        alerts.add(
-            'Sequência emergente detectada: ${topSequence.numbers.join(", ")} (${topSequence.frequency}x)');
-      }
-    }
-
-    // Verifica clusters emergentes
-    final clusters = patterns[PatternType.cluster] ?? [];
-    if (clusters.isNotEmpty) {
-      final topCluster = clusters.first;
-      if (topCluster.frequency >= 2) {
-        alerts.add(
-            'Cluster emergente detectado: ${topCluster.numbers.join(", ")} (${topCluster.frequency}x)');
-      }
-    }
-
-    // Verifica números em alta
-    final trends = analyzeTrends(results);
-    final risingNumbers = trends
-        .where((t) => t.direction == TrendDirection.rising && t.changeRate > 0.3)
-        .take(3)
-        .map((t) => t.number)
-        .toList();
-    
-    if (risingNumbers.isNotEmpty) {
-      alerts.add('Números em alta: ${risingNumbers.join(", ")}');
-    }
-
-    return alerts;
-  }
-
-  /// Retorna números com tendência de alta
-  List<int> getRisingNumbers(List<LotteryResult> results) {
-    final trends = analyzeTrends(results);
-    return trends
-        .where((t) => t.direction == TrendDirection.rising)
-        .map((t) => t.number)
-        .toList();
-  }
-
-  /// Retorna números com tendência de baixa
-  List<int> getFallingNumbers(List<LotteryResult> results) {
-    final trends = analyzeTrends(results);
-    return trends
-        .where((t) => t.direction == TrendDirection.falling)
-        .map((t) => t.number)
-        .toList();
-  }
-
-  /// Calcula score de confiança da análise de tendências
-  double getConfidence(List<LotteryResult> results) {
-    if (results.length < 10) return 0.0;
-    
-    // Mais resultados = maior confiança
-    return (results.length / 100.0).clamp(0.0, 1.0);
   }
 }

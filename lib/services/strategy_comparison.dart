@@ -96,123 +96,16 @@ class StrategyComparison {
     );
   }
 
-  /// Retorna a melhor estratégia baseada em critério específico
-  GenerationStrategy? getBestStrategy(
-    List<Game> games, {
-    String criterion = 'winRate',
-  }) {
-    final performances = analyzeStrategies(games);
-    
-    if (performances.isEmpty) return null;
-
-    StrategyPerformance? best;
-    GenerationStrategy? bestStrategy;
-
-    for (final entry in performances.entries) {
-      final perf = entry.value;
-      
-      if (best == null) {
-        best = perf;
-        bestStrategy = entry.key;
-        continue;
-      }
-
-      bool isBetter = false;
-      switch (criterion) {
-        case 'winRate':
-          isBetter = perf.winRate > best.winRate;
-          break;
-        case 'averagePoints':
-          isBetter = perf.averagePoints > best.averagePoints;
-          break;
-        case 'totalWins':
-          isBetter = perf.winningGames > best.winningGames;
-          break;
-        default:
-          isBetter = perf.winRate > best.winRate;
-      }
-
-      if (isBetter) {
-        best = perf;
-        bestStrategy = entry.key;
-      }
-    }
-
-    return bestStrategy;
-  }
-
-  /// Compara duas estratégias específicas
-  Map<String, dynamic> compareStrategies(
-    List<Game> games,
-    GenerationStrategy strategy1,
-    GenerationStrategy strategy2,
+  /// Strategies with checked games, ranked by hits above chance (fair
+  /// across 15–20 number games), then win rate. Takes the result of
+  /// [analyzeStrategies] so callers analyze the games once.
+  List<MapEntry<GenerationStrategy, StrategyPerformance>> rank(
+    Map<GenerationStrategy, StrategyPerformance> performances,
   ) {
-    final performances = analyzeStrategies(games);
-    final perf1 = performances[strategy1];
-    final perf2 = performances[strategy2];
-
-    if (perf1 == null || perf2 == null) {
-      return {
-        'error': 'Uma ou ambas as estratégias não têm dados suficientes',
-      };
-    }
-
-    return {
-      'strategy1': {
-        'name': strategy1.displayName,
-        'winRate': perf1.winRate,
-        'averagePoints': perf1.averagePoints,
-        'winningGames': perf1.winningGames,
-        'totalGames': perf1.totalGames,
-      },
-      'strategy2': {
-        'name': strategy2.displayName,
-        'winRate': perf2.winRate,
-        'averagePoints': perf2.averagePoints,
-        'winningGames': perf2.winningGames,
-        'totalGames': perf2.totalGames,
-      },
-      'winner': perf1.winRate > perf2.winRate ? strategy1.displayName : strategy2.displayName,
-      'difference': {
-        'winRate': (perf1.winRate - perf2.winRate).abs(),
-        'averagePoints': (perf1.averagePoints - perf2.averagePoints).abs(),
-      },
-    };
-  }
-
-  /// Retorna ranking de estratégias. Only strategies with checked games are
-  /// ranked (nothing to compare otherwise). The default order is hits above
-  /// chance, which doesn't favour strategies used with bigger games.
-  List<MapEntry<GenerationStrategy, StrategyPerformance>> getStrategyRanking(
-    List<Game> games, {
-    String sortBy = 'edge',
-  }) {
-    final performances = analyzeStrategies(games);
-    final entries = performances.entries
-        .where((e) => e.value.checkedGames > 0)
-        .toList();
-
-    entries.sort((a, b) {
-      final perfA = a.value;
-      final perfB = b.value;
-
-      switch (sortBy) {
-        case 'winRate':
-          return perfB.winRate.compareTo(perfA.winRate);
-        case 'averagePoints':
-          return perfB.averagePoints.compareTo(perfA.averagePoints);
-        case 'totalWins':
-          return perfB.winningGames.compareTo(perfA.winningGames);
-        case 'totalGames':
-          return perfB.totalGames.compareTo(perfA.totalGames);
-        case 'edge':
-          final byEdge = perfB.averageEdge.compareTo(perfA.averageEdge);
-          return byEdge != 0 ? byEdge : perfB.winRate.compareTo(perfA.winRate);
-        default:
-          return perfB.winRate.compareTo(perfA.winRate);
-      }
-    });
-
-    return entries;
+    return performances.entries.where((e) => e.value.checkedGames > 0).toList()
+      ..sort((a, b) {
+        final byEdge = b.value.averageEdge.compareTo(a.value.averageEdge);
+        return byEdge != 0 ? byEdge : b.value.winRate.compareTo(a.value.winRate);
+      });
   }
 }

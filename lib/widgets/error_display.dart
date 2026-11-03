@@ -16,48 +16,6 @@ class ErrorDisplay extends StatelessWidget {
     this.retryLabel,
   });
 
-  /// Factory para erro de conexão
-  factory ErrorDisplay.connectionError({
-    required BuildContext context,
-    VoidCallback? onRetry,
-  }) {
-    final l10n = AppLocalizations.of(context);
-    return ErrorDisplay(
-      message: l10n.noConnection,
-      icon: Icons.wifi_off,
-      onRetry: onRetry,
-      retryLabel: l10n.tryAgain,
-    );
-  }
-
-  /// Factory para erro de timeout
-  factory ErrorDisplay.timeoutError({
-    required BuildContext context,
-    VoidCallback? onRetry,
-  }) {
-    final l10n = AppLocalizations.of(context);
-    return ErrorDisplay(
-      message: l10n.connectionTimeout,
-      icon: Icons.timer_off,
-      onRetry: onRetry,
-      retryLabel: l10n.tryAgain,
-    );
-  }
-
-  /// Factory para erro genérico de carregamento
-  factory ErrorDisplay.loadingError({
-    required BuildContext context,
-    VoidCallback? onRetry,
-  }) {
-    final l10n = AppLocalizations.of(context);
-    return ErrorDisplay(
-      message: l10n.errorLoadingData,
-      icon: Icons.error_outline,
-      onRetry: onRetry,
-      retryLabel: l10n.tryAgain,
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);

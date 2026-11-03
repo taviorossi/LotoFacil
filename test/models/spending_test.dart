@@ -16,7 +16,7 @@ void main() {
     final months = Spending.byMonth(games, (_) => null);
     expect(months.map((m) => m.month), [DateTime(2026, 11), DateTime(2026, 10)]);
     expect(months.first.staked, 17 * BetOdds.betPrice);
-    expect(months.first.won, 25); // typical 13-point prize
+    expect(months.first.won, 35); // typical 13-point prize
     expect(months.first.games, 2);
     expect(months.last.balance, -BetOdds.betPrice);
     expect(Spending.stakedThisMonth(games, DateTime(2026, 11, 20)), 17 * BetOdds.betPrice);

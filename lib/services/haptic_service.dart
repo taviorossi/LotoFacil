@@ -40,18 +40,8 @@ class HapticService {
     await HapticFeedback.mediumImpact();
   }
 
-  static Future<void> heavyImpact() async {
-    if (!_enabled) return;
-    await HapticFeedback.heavyImpact();
-  }
-
   static Future<void> selectionClick() async {
     if (!_enabled) return;
     await HapticFeedback.selectionClick();
-  }
-
-  static Future<void> vibrate() async {
-    if (!_enabled) return;
-    await HapticFeedback.vibrate();
   }
 }

@@ -1,8 +1,8 @@
 import '../models/generation_strategy.dart';
 import 'app_localizations.dart';
 
-/// Localized labels for [GenerationStrategy]. UI code should use these
-/// instead of the pt-only `displayName` / `description` getters.
+/// Localized labels for [GenerationStrategy].
+
 extension GenerationStrategyL10n on GenerationStrategy {
   String label(AppLocalizations l) {
     switch (this) {

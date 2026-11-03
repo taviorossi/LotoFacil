@@ -73,9 +73,6 @@ class LotteryResult {
     return null;
   }
 
-  /// Convenience: the top tier (15 acertos) winners/prize when present.
-  PrizeTier? get topTier => tierForMatches(15);
-
   factory LotteryResult.fromJson(Map<String, dynamic> json) {
     final numbers = _parseNumbers(json);
     final contestNumber = _parseInt(json, ['numero', 'numeroConcurso', 'concurso']) ?? 0;
@@ -190,4 +187,16 @@ class LotteryResult {
     }
     return null;
   }
+}
+
+/// How many times each number 1–25 was drawn in [draws] (every number is
+/// present, 0 when never drawn).
+Map<int, int> drawFrequencies(Iterable<LotteryResult> draws) {
+  final counts = {for (var n = 1; n <= 25; n++) n: 0};
+  for (final draw in draws) {
+    for (final n in draw.drawnNumbers) {
+      if (n >= 1 && n <= 25) counts[n] = counts[n]! + 1;
+    }
+  }
+  return counts;
 }

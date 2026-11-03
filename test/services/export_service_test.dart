@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lotofacil/models/game.dart';
+import 'package:lotofacil/services/compression_service.dart';
 import 'package:lotofacil/services/export_service.dart';
 
 void main() {
@@ -18,7 +19,8 @@ void main() {
     });
 
     test('round-trips a compressed JSON export (older versions)', () async {
-      final json = await service.exportGamesAsJson(games, compress: true);
+      // Older versions exported gzip+base64 JSON.
+      final json = CompressionService().compressString(await service.exportGamesAsJson(games));
       final imported = await service.importGames(json);
       expect(imported.length, 2);
     });

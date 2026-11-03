@@ -339,7 +339,6 @@ class MoreTab extends StatelessWidget {
     if (g.allowDecade1 == false) c++;
     if (g.allowDecade2 == false) c++;
     if (g.allowDecade3 == false) c++;
-    if (g.maxGap != null) c++;
     return c;
   }
 
@@ -446,16 +445,6 @@ class MoreTab extends StatelessWidget {
                     value: g.allowDecade3 == false,
                     onChanged: (v) => g.setAllowDecade3(v ? false : null),
                   ),
-                  if (g.maxGap != null)
-                    ListTile(
-                      contentPadding: EdgeInsets.zero,
-                      title: Text(l.filterMaxGap(g.maxGap!),
-                          style: LotoTokens.sans(size: 14, weight: FontWeight.w600, color: LotoSurface.of(context).textPrimary)),
-                      trailing: IconButton(
-                        icon: const Icon(Icons.close, size: 18),
-                        onPressed: () => g.setMaxGap(null),
-                      ),
-                    ),
                   const SizedBox(height: 12),
                   OutlinedButton.icon(
                     onPressed: () {

@@ -11,7 +11,3 @@ class ApiException implements Exception {
 class NetworkException extends ApiException {
   NetworkException([String? message]) : super(message ?? 'Erro de conexão. Verifique sua internet.');
 }
-
-class TimeoutException extends ApiException {
-  TimeoutException([String? message]) : super(message ?? 'Tempo de conexão esgotado.');
-}

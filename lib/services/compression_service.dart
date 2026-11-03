@@ -57,26 +57,4 @@ class CompressionService {
       rethrow;
     }
   }
-  
-  /// Comprime dados JSON
-  String compressJson(Map<String, dynamic> jsonData) {
-    try {
-      final jsonString = json.encode(jsonData);
-      return compressString(jsonString);
-    } catch (e) {
-      debugPrint('Erro ao comprimir JSON: $e');
-      rethrow;
-    }
-  }
-  
-  /// Descomprime dados JSON
-  Map<String, dynamic> decompressJson(String compressedData) {
-    try {
-      final jsonString = decompressString(compressedData);
-      return json.decode(jsonString) as Map<String, dynamic>;
-    } catch (e) {
-      debugPrint('Erro ao descomprimir JSON: $e');
-      rethrow;
-    }
-  }
 }

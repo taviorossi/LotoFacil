@@ -2,7 +2,6 @@ import 'dart:math';
 import '../models/balance_criteria.dart';
 import '../models/game.dart';
 import '../models/generation_strategy.dart';
-import '../services/pattern_analyzer.dart';
 import 'game_quality_analyzer.dart';
 import 'statistics_service.dart';
 
@@ -14,28 +13,11 @@ class LotofacilService {
 
   GameQualityAnalyzer get qualityAnalyzer => _qualityAnalyzer;
 
-  static const Set<int> _primes = {2, 3, 5, 7, 11, 13, 17, 19, 23};
-  static const Set<int> _fibonacci = {1, 2, 3, 5, 8, 13, 21};
-
-  static const Set<int> _lowNumbers = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12};
-  static const Set<int> _highNumbers = {
-    13,
-    14,
-    15,
-    16,
-    17,
-    18,
-    19,
-    20,
-    21,
-    22,
-    23,
-    24,
-    25
-  };
-  static const Set<int> _decade1 = {1, 2, 3, 4, 5, 6, 7, 8, 9};
-  static const Set<int> _decade2 = {10, 11, 12, 13, 14, 15, 16, 17, 18, 19};
-  static const Set<int> _decade3 = {20, 21, 22, 23, 24, 25};
+  static final Set<int> _lowNumbers = {for (var n = 1; n <= 12; n++) n};
+  static final Set<int> _highNumbers = {for (var n = 13; n <= 25; n++) n};
+  static final Set<int> _decade1 = {for (var n = 1; n <= 9; n++) n};
+  static final Set<int> _decade2 = {for (var n = 10; n <= 19; n++) n};
+  static final Set<int> _decade3 = {for (var n = 20; n <= 25; n++) n};
 
   LotofacilService({
     StatisticsService? statisticsService,
@@ -57,9 +39,28 @@ class LotofacilService {
     if (quantity < 15 || quantity > 20) {
       throw ArgumentError('A quantidade deve estar entre 15 e 20');
     }
-    final min = quantity * 11;
-    final max = quantity * 15;
-    return (min, max);
+    return (quantity * 11, quantity * 15);
+  }
+
+  /// Numbers 1–25 a game may use: all but [excluded] and any range turned
+  /// off (`false`; null means no restriction).
+  static Set<int> _allowedNumbers(
+    Set<int> excluded, {
+    bool? allowLowNumbers,
+    bool? allowHighNumbers,
+    bool? allowDecade1,
+    bool? allowDecade2,
+    bool? allowDecade3,
+  }) {
+    final blocked = {
+      ...excluded,
+      if (allowLowNumbers == false) ..._lowNumbers,
+      if (allowHighNumbers == false) ..._highNumbers,
+      if (allowDecade1 == false) ..._decade1,
+      if (allowDecade2 == false) ..._decade2,
+      if (allowDecade3 == false) ..._decade3,
+    };
+    return {for (var n = 1; n <= 25; n++) if (!blocked.contains(n)) n};
   }
 
   Game generateGame(int quantity,
@@ -72,24 +73,22 @@ class LotofacilService {
       bool? allowDecade1,
       bool? allowDecade2,
       bool? allowDecade3,
-      int? maxGap,
-      List<Pattern>? preferredPatterns,
       List<Game>? previousGames}) {
     if (quantity < 15 || quantity > 20) {
       throw ArgumentError('A quantidade deve estar entre 15 e 20');
     }
 
-    _validateGenerationFeasibility(
-      quantity,
-      fixedNumbers ?? {},
-      excludedNumbers ?? {},
+    final fixed = fixedNumbers ?? <int>{};
+    final excluded = excludedNumbers ?? <int>{};
+    final allowed = _allowedNumbers(
+      excluded,
       allowLowNumbers: allowLowNumbers,
       allowHighNumbers: allowHighNumbers,
       allowDecade1: allowDecade1,
       allowDecade2: allowDecade2,
       allowDecade3: allowDecade3,
-      maxGap: maxGap,
     );
+    _validateFeasibility(quantity, fixed, excluded, allowed);
 
     final coverageUsage = strategy == GenerationStrategy.coverage
         ? _buildCoverageUsage(previousGames)
@@ -109,20 +108,12 @@ class LotofacilService {
       for (var i = 0; i < maxAttempts; i++) {
         final candidate = _buildConstrainedCandidate(
           quantity,
-          fixedNumbers ?? {},
-          excludedNumbers ?? {},
+          fixed,
+          allowed,
           strategy: strategy,
-          allowLowNumbers: allowLowNumbers,
-          allowHighNumbers: allowHighNumbers,
-          allowDecade1: allowDecade1,
-          allowDecade2: allowDecade2,
-          allowDecade3: allowDecade3,
-          preferredPatterns: preferredPatterns,
-          maxGap: maxGap,
           coverageUsage: coverageUsage,
         );
-        if (candidate == null) continue;
-        if (!_isBalanced(candidate, quantity, maxGap: maxGap)) continue;
+        if (candidate == null || !_isBalanced(candidate, quantity)) continue;
         validSeen++;
         final score = _qualityAnalyzer.calculateQualityScore(candidate);
         if (score > bestScore) {
@@ -134,44 +125,14 @@ class LotofacilService {
       if (bestQuality != null) return bestQuality;
     }
 
-    int maxAttempts = smartBalance ? 500 : 1;
-    Game? bestGame;
-
-    for (int i = 0; i < maxAttempts; i++) {
-      final game = _generateSingleCandidate(
-          quantity, fixedNumbers ?? {}, excludedNumbers ?? {},
-          strategy: strategy,
-          allowLowNumbers: allowLowNumbers,
-          allowHighNumbers: allowHighNumbers,
-          allowDecade1: allowDecade1,
-          allowDecade2: allowDecade2,
-          allowDecade3: allowDecade3,
-          preferredPatterns: preferredPatterns,
-          maxGap: maxGap,
-          coverageUsage: coverageUsage);
-
-      if (!smartBalance) {
-        if (maxGap != null && !_validateMaxGap(game, maxGap)) {
-          continue;
-        }
-        return game;
-      }
-
-      if (_isBalanced(game, quantity, maxGap: maxGap)) {
-        return game;
-      }
-      bestGame = game;
+    final maxAttempts = smartBalance ? 500 : 1;
+    late Game lastGame;
+    for (var i = 0; i < maxAttempts; i++) {
+      lastGame = _generateSingleCandidate(quantity, fixed, allowed,
+          strategy: strategy, coverageUsage: coverageUsage);
+      if (!smartBalance || _isBalanced(lastGame, quantity)) return lastGame;
     }
-
-    if (maxGap != null &&
-        bestGame != null &&
-        !_validateMaxGap(bestGame, maxGap)) {
-      throw ArgumentError(
-          'Não foi possível gerar um jogo com gap máximo de $maxGap. '
-          'Ajuste os filtros ou aumente o gap máximo.');
-    }
-
-    return bestGame!.copyWith(meetsBalanceCriteria: false);
+    return lastGame.copyWith(meetsBalanceCriteria: false);
   }
 
   /// Builds a usage histogram for the coverage strategy: how often each
@@ -187,60 +148,36 @@ class LotofacilService {
     return usage;
   }
 
-
-  bool _isBalanced(Game game, int quantity, {int? maxGap}) {
+  bool _isBalanced(Game game, int quantity) {
     final c = _balanceCriteria;
-    int oddCount = game.numbers.where((n) => n.isOdd).length;
-    int evenCount = game.numbers.length - oddCount;
-    int diff = (oddCount - evenCount).abs();
-
-    if (diff > c.maxOddEvenDiff) return false;
+    final oddCount = game.numbers.where((n) => n.isOdd).length;
+    final evenCount = game.numbers.length - oddCount;
+    if ((oddCount - evenCount).abs() > c.maxOddEvenDiff) return false;
 
     final (minSum, maxSum) = calculateSumRange(quantity);
-    int sum = game.numbers.reduce((a, b) => a + b);
+    final sum = game.numbers.reduce((a, b) => a + b);
     if (sum < minSum || sum > maxSum) return false;
 
     final latest = _statisticsService.latestResult;
     if (latest != null) {
-      final repeating =
-          game.numbers.where((n) => latest.drawnNumbers.contains(n)).length;
-      if (repeating < c.minRepeatingFromLatest ||
-          repeating > c.maxRepeatingFromLatest) {
+      final repeating = game.numbers.where(latest.drawnNumbers.contains).length;
+      if (repeating < c.minRepeatingFromLatest || repeating > c.maxRepeatingFromLatest) {
         return false;
       }
     }
 
-    final primeCount = game.numbers.where((n) => _primes.contains(n)).length;
-    if (primeCount < c.minPrimeCount || primeCount > c.maxPrimeCount) {
-      return false;
-    }
+    final primeCount = game.numbers.where(BalanceCriteria.primes.contains).length;
+    if (primeCount < c.minPrimeCount || primeCount > c.maxPrimeCount) return false;
 
-    final fibCount = game.numbers.where((n) => _fibonacci.contains(n)).length;
-    if (fibCount < c.minFibonacciCount || fibCount > c.maxFibonacciCount) {
-      return false;
-    }
+    final fibCount = game.numbers.where(BalanceCriteria.fibonacci.contains).length;
+    if (fibCount < c.minFibonacciCount || fibCount > c.maxFibonacciCount) return false;
 
-    if (_hasLongSequence(game.numbers, c.maxConsecutiveRun)) return false;
-
-    if (maxGap != null && !_validateMaxGap(game, maxGap)) {
-      return false;
-    }
-
-    return true;
-  }
-
-  bool _validateMaxGap(Game game, int maxGap) {
-    final sorted = List<int>.from(game.numbers)..sort();
-    for (int i = 0; i < sorted.length - 1; i++) {
-      final gap = sorted[i + 1] - sorted[i];
-      if (gap > maxGap) return false;
-    }
-    return true;
+    return !_hasLongSequence(game.numbers, c.maxConsecutiveRun);
   }
 
   bool _hasLongSequence(List<int> numbers, int limit) {
-    int currentSeq = 1;
-    for (int i = 0; i < numbers.length - 1; i++) {
+    var currentSeq = 1;
+    for (var i = 0; i < numbers.length - 1; i++) {
       if (numbers[i] + 1 == numbers[i + 1]) {
         currentSeq++;
         if (currentSeq > limit) return true;
@@ -251,62 +188,40 @@ class LotofacilService {
     return false;
   }
 
-  void _validateGenerationFeasibility(
-    int quantity,
-    Set<int> fixed,
-    Set<int> excluded, {
-    bool? allowLowNumbers,
-    bool? allowHighNumbers,
-    bool? allowDecade1,
-    bool? allowDecade2,
-    bool? allowDecade3,
-    int? maxGap,
-  }) {
-    final rangeExcluded = <int>{};
-    if (allowLowNumbers == false) {
-      rangeExcluded.addAll(_lowNumbers);
+  /// Throws [ArgumentError] (message for logs; the UI shows a localized
+  /// "filters too restrictive") when no game can satisfy the filters.
+  void _validateFeasibility(int quantity, Set<int> fixed, Set<int> excluded, Set<int> allowed) {
+    if (fixed.intersection(excluded).isNotEmpty) {
+      throw ArgumentError('Números fixos e excluídos não podem ser os mesmos');
     }
-    if (allowHighNumbers == false) {
-      rangeExcluded.addAll(_highNumbers);
+    if (fixed.length > quantity) {
+      throw ArgumentError('Quantidade de números fixos excede o tamanho do jogo');
     }
-    if (allowDecade1 == false) {
-      rangeExcluded.addAll(_decade1);
-    }
-    if (allowDecade2 == false) {
-      rangeExcluded.addAll(_decade2);
-    }
-    if (allowDecade3 == false) {
-      rangeExcluded.addAll(_decade3);
-    }
-
-    final allExcluded = excluded.union(rangeExcluded);
-    final availableCount = 25 - allExcluded.length;
-    final remainingNeeded = quantity - fixed.length;
-
-    if (availableCount < quantity) {
+    if (allowed.length < quantity) {
       throw ArgumentError('Não há números suficientes disponíveis. '
-          'Disponíveis: $availableCount | Necessários: $quantity. '
-          'Reduza números excluídos ou ajuste os filtros.');
+          'Disponíveis: ${allowed.length} | Necessários: $quantity.');
     }
-
-    if (remainingNeeded > 0 &&
-        availableCount - fixed.length < remainingNeeded) {
+    final remainingNeeded = quantity - fixed.length;
+    if (remainingNeeded > 0 && allowed.length - fixed.length < remainingNeeded) {
       throw ArgumentError('Não há números suficientes além dos fixos. '
-          'Disponíveis: ${availableCount - fixed.length}, Necessários: $remainingNeeded. '
-          'Reduza números fixos ou excluídos.');
+          'Disponíveis: ${allowed.length - fixed.length}, Necessários: $remainingNeeded.');
     }
+  }
 
-    if (maxGap != null && fixed.isNotEmpty) {
-      final sortedFixed = List<int>.from(fixed)..sort();
-      for (int i = 0; i < sortedFixed.length - 1; i++) {
-        final gap = sortedFixed[i + 1] - sortedFixed[i];
-        if (gap > maxGap) {
-          throw ArgumentError(
-              'Os números fixos excedem o gap máximo de $maxGap. '
-              'Ajuste os números fixos ou aumente o gap máximo.');
-        }
-      }
-    }
+  /// Selection weight of [number]: its share of the frequencies, scaled by
+  /// the strategy's bias.
+  double _weight(
+    int number,
+    GenerationStrategy strategy,
+    Map<int, int> frequencyMap,
+    double totalFrequency,
+    Map<int, int>? coverageUsage,
+  ) {
+    final frequency = frequencyMap[number] ?? 1;
+    final base = totalFrequency > 0 ? (frequency / totalFrequency) * 100 + 1 : 1.0;
+    return base *
+        _getStrategyMultiplier(strategy, number, frequencyMap, totalFrequency,
+            coverageUsage: coverageUsage);
   }
 
   /// Builds a candidate one number at a time and rejects any pick that
@@ -314,95 +229,37 @@ class LotofacilService {
   /// slots. Returns null when no valid pick exists at some step — the
   /// caller can retry (different RNG path) or fall back to brute force.
   ///
-  /// This is the constraint-satisfaction replacement for the old
-  /// "spray random picks and hope" strategy. It does not enforce the
-  /// consecutive-run cap until the end (picks arrive out of order), but
-  /// every other criterion is propagated as a feasibility bound.
+  /// It does not enforce the consecutive-run cap until the end (picks
+  /// arrive out of order), but every other criterion is propagated as a
+  /// feasibility bound.
   Game? _buildConstrainedCandidate(
     int quantity,
     Set<int> fixed,
-    Set<int> excluded, {
+    Set<int> allowed, {
     GenerationStrategy strategy = GenerationStrategy.balanced,
-    bool? allowLowNumbers,
-    bool? allowHighNumbers,
-    bool? allowDecade1,
-    bool? allowDecade2,
-    bool? allowDecade3,
-    List<Pattern>? preferredPatterns,
-    int? maxGap,
     Map<int, int>? coverageUsage,
   }) {
-    if (fixed.intersection(excluded).isNotEmpty) return null;
-    if (fixed.length > quantity) return null;
-
-    final rangeExcluded = <int>{};
-    if (allowLowNumbers == false) {
-      rangeExcluded.addAll(_lowNumbers);
-    }
-    if (allowHighNumbers == false) {
-      rangeExcluded.addAll(_highNumbers);
-    }
-    if (allowDecade1 == false) {
-      rangeExcluded.addAll(_decade1);
-    }
-    if (allowDecade2 == false) {
-      rangeExcluded.addAll(_decade2);
-    }
-    if (allowDecade3 == false) {
-      rangeExcluded.addAll(_decade3);
-    }
-    final allExcluded = excluded.union(rangeExcluded);
-
     final selected = Set<int>.from(fixed);
-    if (preferredPatterns != null && preferredPatterns.isNotEmpty) {
-      final pattern = preferredPatterns[_random.nextInt(preferredPatterns.length)];
-      for (final n in pattern.numbers) {
-        if (selected.length >= quantity) break;
-        if (!allExcluded.contains(n) && !selected.contains(n)) {
-          selected.add(n);
-        }
-      }
-    }
-
-    final available = List<int>.generate(25, (i) => i + 1)
-        .where((n) => !selected.contains(n) && !allExcluded.contains(n))
-        .toList();
+    final available = [for (final n in allowed) if (!selected.contains(n)) n];
 
     final frequencyMap = _statisticsService.getAllStatistics();
-    final totalFrequency =
-        available.fold(0.0, (s, n) => s + (frequencyMap[n] ?? 0));
+    final totalFrequency = available.fold(0.0, (s, n) => s + (frequencyMap[n] ?? 0));
 
     while (selected.length < quantity) {
       if (available.isEmpty) return null;
 
-      // Order candidates by weight (desc) so strategy bias still influences
-      // which feasible number wins. We try in weighted order and take the
-      // first one that keeps the partial game feasible.
-      final ranked = List<int>.from(available);
-      final weights = <int, double>{};
-      for (final n in ranked) {
-        final freq = frequencyMap[n] ?? 1;
-        double base = totalFrequency > 0
-            ? (freq / totalFrequency) * 100 + 1
-            : 1.0;
-        double mult = _getStrategyMultiplier(
-            strategy, n, frequencyMap, totalFrequency,
-            coverageUsage: coverageUsage);
-        weights[n] = base * mult;
-      }
-
-      // Weighted-random pick over the entire remaining pool, but verify
-      // feasibility; if infeasible, drop and re-pick from what's left.
-      final pool = List<int>.from(ranked);
-      final poolWeights = pool.map((n) => weights[n]!).toList();
+      // Weighted-random pick over the remaining pool, verifying
+      // feasibility; if infeasible, drop it and re-pick from what's left.
+      final pool = List<int>.from(available);
+      final poolWeights = [
+        for (final n in pool) _weight(n, strategy, frequencyMap, totalFrequency, coverageUsage),
+      ];
       int? chosen;
       while (pool.isNotEmpty) {
         final pick = _weightedRandomSelect(pool, poolWeights);
-        // Tentatively place 'pick', test feasibility for the remaining set.
         final tentative = Set<int>.from(selected)..add(pick);
         final remaining = available.where((n) => n != pick).toList();
-        if (_remainingIsFeasible(
-            tentative, remaining, quantity, maxGap)) {
+        if (_remainingIsFeasible(tentative, remaining, quantity)) {
           chosen = pick;
           break;
         }
@@ -417,21 +274,14 @@ class LotofacilService {
     }
 
     final numbers = selected.toList()..sort();
-    if (_hasLongSequence(numbers, _balanceCriteria.maxConsecutiveRun)) {
-      return null;
-    }
+    if (_hasLongSequence(numbers, _balanceCriteria.maxConsecutiveRun)) return null;
     return Game(numbers: numbers);
   }
 
   /// Feasibility check for a partial pick. Returns false iff at least one
   /// criterion window cannot be satisfied given the slots remaining and the
   /// pool of numbers still available.
-  bool _remainingIsFeasible(
-    Set<int> selected,
-    List<int> remaining,
-    int quantity,
-    int? maxGap,
-  ) {
+  bool _remainingIsFeasible(Set<int> selected, List<int> remaining, int quantity) {
     final c = _balanceCriteria;
     final slotsLeft = quantity - selected.length;
     if (slotsLeft < 0) return false;
@@ -440,8 +290,8 @@ class LotofacilService {
 
     // Sum window: range of additional sum we can still achieve.
     final sortedRem = List<int>.from(remaining)..sort();
-    int minAdd = 0;
-    int maxAdd = 0;
+    var minAdd = 0;
+    var maxAdd = 0;
     for (var i = 0; i < slotsLeft; i++) {
       minAdd += sortedRem[i];
       maxAdd += sortedRem[sortedRem.length - 1 - i];
@@ -451,14 +301,12 @@ class LotofacilService {
     if (currentSum + maxAdd < minSum) return false;
     if (currentSum + minAdd > maxSum) return false;
 
-    // Odd/even reachability.
+    // Odd/even reachability: |2*odd - quantity| must be <= maxOddEvenDiff.
     final oddCurrent = selected.where((n) => n.isOdd).length;
     final remOdd = remaining.where((n) => n.isOdd).length;
     final remEven = remaining.length - remOdd;
-    final minOddFinal =
-        oddCurrent + (slotsLeft - remEven).clamp(0, slotsLeft);
+    final minOddFinal = oddCurrent + (slotsLeft - remEven).clamp(0, slotsLeft);
     final maxOddFinal = oddCurrent + remOdd.clamp(0, slotsLeft);
-    // |2*odd - quantity| must be <= maxOddEvenDiff
     final oddLow = ((quantity - c.maxOddEvenDiff) / 2).ceil();
     final oddHigh = ((quantity + c.maxOddEvenDiff) / 2).floor();
     if (maxOddFinal < oddLow || minOddFinal > oddHigh) return false;
@@ -472,223 +320,42 @@ class LotofacilService {
       return !(maxFinal < minWant || minFinal > maxWant);
     }
 
-    if (!windowReachable(_primes, c.minPrimeCount, c.maxPrimeCount)) {
-      return false;
-    }
-    if (!windowReachable(
-        _fibonacci, c.minFibonacciCount, c.maxFibonacciCount)) {
+    if (!windowReachable(BalanceCriteria.primes, c.minPrimeCount, c.maxPrimeCount)) return false;
+    if (!windowReachable(BalanceCriteria.fibonacci, c.minFibonacciCount, c.maxFibonacciCount)) {
       return false;
     }
 
     final latest = _statisticsService.latestResult;
-    if (latest != null) {
-      final draw = latest.drawnNumbers.toSet();
-      if (!windowReachable(
-          draw, c.minRepeatingFromLatest, c.maxRepeatingFromLatest)) {
-        return false;
-      }
+    if (latest != null &&
+        !windowReachable(latest.drawnNumbers.toSet(), c.minRepeatingFromLatest, c.maxRepeatingFromLatest)) {
+      return false;
     }
-
-    if (maxGap != null) {
-      final sortedSel = (List<int>.from(selected))..sort();
-      for (var i = 0; i < sortedSel.length - 1; i++) {
-        if (sortedSel[i + 1] - sortedSel[i] > maxGap) return false;
-      }
-    }
-
     return true;
   }
 
+  /// Weighted random fill of the game after the fixed numbers, without
+  /// balance checks (the caller decides whether to keep it).
   Game _generateSingleCandidate(
     int quantity,
     Set<int> fixed,
-    Set<int> excluded, {
+    Set<int> allowed, {
     GenerationStrategy strategy = GenerationStrategy.balanced,
-    bool? allowLowNumbers,
-    bool? allowHighNumbers,
-    bool? allowDecade1,
-    bool? allowDecade2,
-    bool? allowDecade3,
-    List<Pattern>? preferredPatterns,
-    int? maxGap,
     Map<int, int>? coverageUsage,
   }) {
-    if (fixed.intersection(excluded).isNotEmpty) {
-      throw ArgumentError('Números fixos e excluídos não podem ser os mesmos');
-    }
-
-    if (fixed.length > quantity) {
-      throw ArgumentError(
-          'Quantidade de números fixos excede o tamanho do jogo');
-    }
-
-    final rangeExcluded = <int>{};
-    if (allowLowNumbers == false) {
-      rangeExcluded.addAll(_lowNumbers);
-    }
-    if (allowHighNumbers == false) {
-      rangeExcluded.addAll(_highNumbers);
-    }
-    if (allowDecade1 == false) {
-      rangeExcluded.addAll(_decade1);
-    }
-    if (allowDecade2 == false) {
-      rangeExcluded.addAll(_decade2);
-    }
-    if (allowDecade3 == false) {
-      rangeExcluded.addAll(_decade3);
-    }
-
-    final allExcluded = excluded.union(rangeExcluded);
-    final availableCount = 25 - allExcluded.length;
-    final remainingNeeded = quantity - fixed.length;
-
-    if (availableCount < quantity) {
-      throw ArgumentError('Não há números suficientes disponíveis. '
-          'Disponíveis: $availableCount, Necessários: $quantity. '
-          'Reduza números excluídos ou ajuste os filtros.');
-    }
-
-    if (remainingNeeded > 0) {
-      final availableAfterFixed = availableCount - fixed.length;
-      if (availableAfterFixed < remainingNeeded) {
-        throw ArgumentError('Não há números suficientes além dos fixos. '
-            'Disponíveis: $availableAfterFixed, Necessários: $remainingNeeded. '
-            'Reduza números fixos ou excluídos.');
-      }
-    }
-
-    final selectedNumbers = Set<int>.from(fixed);
+    final selected = Set<int>.from(fixed);
+    final available = [for (final n in allowed) if (!selected.contains(n)) n];
     final frequencyMap = _statisticsService.getAllStatistics();
+    final totalFrequency = available.fold(0.0, (s, n) => s + (frequencyMap[n] ?? 0));
 
-    if (preferredPatterns != null && preferredPatterns.isNotEmpty) {
-      final pattern =
-          preferredPatterns[_random.nextInt(preferredPatterns.length)];
-      final patternNumbers = pattern.numbers.toSet();
-
-      for (final num in patternNumbers) {
-        if (!allExcluded.contains(num) &&
-            selectedNumbers.length < quantity &&
-            !selectedNumbers.contains(num)) {
-          selectedNumbers.add(num);
-        }
-      }
+    while (selected.length < quantity && available.isNotEmpty) {
+      final weights = [
+        for (final n in available) _weight(n, strategy, frequencyMap, totalFrequency, coverageUsage),
+      ];
+      final pick = _weightedRandomSelect(available, weights);
+      selected.add(pick);
+      available.remove(pick);
     }
-
-    final availableNumbers = List.generate(25, (index) => index + 1)
-        .where((n) => !selectedNumbers.contains(n) && !allExcluded.contains(n))
-        .toList();
-
-    if (selectedNumbers.length == quantity) {
-      final numbersList = selectedNumbers.toList();
-      numbersList.sort();
-      return Game(numbers: numbersList);
-    }
-
-    final totalFrequency =
-        availableNumbers.fold(0.0, (sum, n) => sum + (frequencyMap[n] ?? 0));
-
-    while (selectedNumbers.length < quantity) {
-      if (availableNumbers.isEmpty) break;
-
-      List<int> validNumbers = availableNumbers;
-      if (maxGap != null && selectedNumbers.isNotEmpty) {
-        final sortedSelected = List<int>.from(selectedNumbers)..sort();
-        final preferredNumbers = <int>[];
-
-        for (final number in availableNumbers) {
-          int insertIndex = 0;
-          for (int i = 0; i < sortedSelected.length; i++) {
-            if (number > sortedSelected[i]) {
-              insertIndex = i + 1;
-            } else {
-              break;
-            }
-          }
-
-          bool fitsGap = true;
-          if (insertIndex > 0) {
-            final gapBefore = number - sortedSelected[insertIndex - 1];
-            if (gapBefore > maxGap) {
-              fitsGap = false;
-            }
-          }
-
-          if (insertIndex < sortedSelected.length) {
-            final gapAfter = sortedSelected[insertIndex] - number;
-            if (gapAfter > maxGap) {
-              fitsGap = false;
-            }
-          }
-
-          if (fitsGap) {
-            preferredNumbers.add(number);
-          }
-        }
-
-        validNumbers =
-            preferredNumbers.isNotEmpty ? preferredNumbers : availableNumbers;
-      }
-
-      if (validNumbers.isEmpty) {
-        if (availableNumbers.isEmpty) {
-          throw ArgumentError(
-              'Não há números disponíveis para completar o jogo. '
-              'Reduza números fixos ou excluídos.');
-        }
-        validNumbers = availableNumbers;
-      }
-
-      final weights = validNumbers.map((number) {
-        final frequency = frequencyMap[number] ?? 1;
-        double baseWeight =
-            totalFrequency > 0 ? (frequency / totalFrequency) * 100 + 1 : 1.0;
-
-        double multiplier = _getStrategyMultiplier(
-            strategy, number, frequencyMap, totalFrequency,
-            coverageUsage: coverageUsage);
-
-        if (maxGap != null && selectedNumbers.isNotEmpty) {
-          final sortedSelected = List<int>.from(selectedNumbers)..sort();
-          double gapMultiplier = 1.0;
-          int insertIndex = 0;
-          for (int i = 0; i < sortedSelected.length; i++) {
-            if (number > sortedSelected[i]) {
-              insertIndex = i + 1;
-            } else {
-              break;
-            }
-          }
-
-          if (insertIndex > 0) {
-            final gapBefore = number - sortedSelected[insertIndex - 1];
-            gapMultiplier = 1.0 + (maxGap - gapBefore) / maxGap * 0.5;
-          }
-
-          if (insertIndex < sortedSelected.length) {
-            final gapAfter = sortedSelected[insertIndex] - number;
-            gapMultiplier =
-                (gapMultiplier + 1.0 + (maxGap - gapAfter) / maxGap * 0.5) / 2;
-          }
-
-          multiplier *= gapMultiplier;
-        }
-
-        return baseWeight * multiplier;
-      }).toList();
-
-      final selectedNumber = _weightedRandomSelect(validNumbers, weights);
-      selectedNumbers.add(selectedNumber);
-      final indexToRemove = availableNumbers.indexOf(selectedNumber);
-      if (indexToRemove != -1) {
-        availableNumbers.removeAt(indexToRemove);
-      }
-    }
-
-    final numbersList = selectedNumbers.toList();
-    numbersList.sort();
-
-    return Game(numbers: numbersList);
+    return Game(numbers: selected.toList()..sort());
   }
 
   double _getStrategyMultiplier(GenerationStrategy strategy, int number,
@@ -714,7 +381,6 @@ class LotofacilService {
         if (coverageUsage == null) return 1.0;
         final usage = coverageUsage[number] ?? 0;
         return 1.0 / (1.0 + usage * 0.5);
-
     }
   }
 
@@ -722,19 +388,13 @@ class LotofacilService {
     if (numbers.isEmpty) {
       throw StateError('Nenhum número disponível para seleção');
     }
-
     final totalWeight = weights.fold(0.0, (sum, weight) => sum + weight);
-
-    double randomValue = _random.nextDouble() * totalWeight;
-
-    double cumulativeWeight = 0.0;
-    for (int i = 0; i < numbers.length; i++) {
+    final randomValue = _random.nextDouble() * totalWeight;
+    var cumulativeWeight = 0.0;
+    for (var i = 0; i < numbers.length; i++) {
       cumulativeWeight += weights[i];
-      if (randomValue <= cumulativeWeight) {
-        return numbers[i];
-      }
+      if (randomValue <= cumulativeWeight) return numbers[i];
     }
-
     return numbers.last;
   }
 
@@ -748,18 +408,12 @@ class LotofacilService {
       bool? allowDecade1,
       bool? allowDecade2,
       bool? allowDecade3,
-      int? maxGap,
-      List<Pattern>? preferredPatterns,
       List<Game>? previousGames}) {
-    if (quantity < 15 || quantity > 20) {
-      throw ArgumentError('A quantidade deve estar entre 15 e 20');
-    }
-
     final games = <Game>[];
     // For Coverage, feed each new game's usage histogram back in so the next
     // pick is biased away from numbers already chosen in this batch.
     final accumulated = <Game>[...?previousGames];
-    for (int i = 0; i < numberOfGames; i++) {
+    for (var i = 0; i < numberOfGames; i++) {
       final game = generateGame(
         quantity,
         fixedNumbers: fixedNumbers,
@@ -771,14 +425,11 @@ class LotofacilService {
         allowDecade1: allowDecade1,
         allowDecade2: allowDecade2,
         allowDecade3: allowDecade3,
-        maxGap: maxGap,
-        preferredPatterns: preferredPatterns,
         previousGames: accumulated,
       );
       games.add(game);
       accumulated.add(game);
     }
-
     return games;
   }
 }

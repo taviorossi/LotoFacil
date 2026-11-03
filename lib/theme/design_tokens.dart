@@ -8,7 +8,6 @@ class LotoTokens {
   static const cream2 = Color(0xFFFFEBC4);
   static const paper = Color(0xFFFFFFFF);
   static const ink = Color(0xFF0D1A10);
-  static const ink2 = Color(0xFF1A2D1F);
   static const inkSoft = Color(0xFF4D5C50);
   static const hairline = Color(0x1A0D1A10); // rgba(13,26,16,0.10)
 
@@ -16,7 +15,6 @@ class LotoTokens {
   static const forest = Color(0xFF0A3F26);
   static const moss = Color(0xFF0E5132);
   static const green = Color(0xFF00A859);
-  static const leaf = Color(0xFFB9E8A7);
 
   // Pops
   static const lime = Color(0xFFD9FF3D);
@@ -24,20 +22,15 @@ class LotoTokens {
   static const goldDeep = Color(0xFFC99A1B);
   static const coral = Color(0xFFFF6B4A);
   static const ice = Color(0xFF5FB4FF);
-  static const plum = Color(0xFF4A2E6B);
 
   // Tints for cards
   static const coralTint = Color(0xFFFFE5DC);
   static const iceTint = Color(0xFFDCEEFF);
 
   // States
-  static const win = green;
-  static const warn = gold;
   static const error = Color(0xFFE04545);
 
   // Radii
-  static const rXs = 8.0;
-  static const rSm = 12.0;
   static const rMd = 20.0;
   static const rLg = 28.0;
   static const rPill = 999.0;
@@ -247,20 +240,4 @@ class LotoSurface extends ThemeExtension<LotoSurface> {
       surfaceLime: Color.lerp(surfaceLime, other.surfaceLime, t)!,
     );
   }
-}
-
-/// Stripes / dots / halftone painter helpers.
-class LotoPatterns {
-  static BoxDecoration limeStripes({Color stripe = LotoTokens.lime, Color bg = LotoTokens.ink}) =>
-      BoxDecoration(
-        color: bg,
-        backgroundBlendMode: BlendMode.src,
-        gradient: LinearGradient(
-          begin: const Alignment(-1, -1),
-          end: const Alignment(1, 1),
-          tileMode: TileMode.repeated,
-          colors: [stripe, stripe, bg, bg],
-          stops: const [0, 0.5, 0.5, 1],
-        ),
-      );
 }

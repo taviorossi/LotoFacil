@@ -12,25 +12,15 @@ import 'compression_service.dart';
 class ExportService {
   final CompressionService _compressionService = CompressionService();
   
-  /// Plain JSON by default: the file is named `.json`, and [importGames]
-  /// still accepts the compressed (gzip+base64) form older versions wrote.
-  Future<String> exportGamesAsJson(List<Game> games, {bool compress = false}) async {
-    final jsonData = {
+  /// Plain JSON; [importGames] still accepts the compressed (gzip+base64)
+  /// form older versions wrote.
+  Future<String> exportGamesAsJson(List<Game> games) async {
+    return json.encode({
       'version': '1.0',
       'exportDate': DateTime.now().toIso8601String(),
       'games': games.map((g) => g.toJson()).toList(),
       'totalGames': games.length,
-      'compressed': compress,
-    };
-    
-    final jsonString = json.encode(jsonData);
-    
-    if (compress) {
-      // Retorna dados comprimidos em base64
-      return _compressionService.compressString(jsonString);
-    }
-    
-    return jsonString;
+    });
   }
 
   Future<String> exportGamesAsCsv(
@@ -367,7 +357,7 @@ class ExportService {
                       ),
                     ],
                   );
-                }).toList(),
+                }),
               ],
             ),
           ];

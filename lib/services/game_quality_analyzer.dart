@@ -1,3 +1,4 @@
+import '../models/balance_criteria.dart';
 import '../models/game.dart';
 import 'statistics_service.dart';
 import 'lotofacil_service.dart';
@@ -22,8 +23,6 @@ class QualityBreakdown {
 class GameQualityAnalyzer {
   final StatisticsService _statisticsService;
 
-  static const Set<int> _primes = {2, 3, 5, 7, 11, 13, 17, 19, 23};
-  static const Set<int> _fibonacci = {1, 2, 3, 5, 8, 13, 21};
 
   GameQualityAnalyzer({StatisticsService? statisticsService})
       : _statisticsService = statisticsService ?? StatisticsService();
@@ -110,7 +109,7 @@ class GameQualityAnalyzer {
     double score = 0.0;
 
     // 1. Primes (0-0.3)
-    final primeCount = game.numbers.where((n) => _primes.contains(n)).length;
+    final primeCount = game.numbers.where(BalanceCriteria.primes.contains).length;
     // Ideal: 4-7 primos
     if (primeCount >= 4 && primeCount <= 7) {
       score += 0.3;
@@ -121,7 +120,7 @@ class GameQualityAnalyzer {
     }
 
     // 2. Fibonacci (0-0.3)
-    final fibCount = game.numbers.where((n) => _fibonacci.contains(n)).length;
+    final fibCount = game.numbers.where(BalanceCriteria.fibonacci.contains).length;
     // Ideal: 3-6 fibonacci
     if (fibCount >= 3 && fibCount <= 6) {
       score += 0.3;

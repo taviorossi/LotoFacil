@@ -3,64 +3,35 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../models/number_statistics.dart';
 import '../models/lottery_result.dart';
 import 'lottery_api_service.dart';
-import 'gap_analyzer.dart';
-import 'position_analyzer.dart';
-import 'pattern_analyzer.dart';
 import 'trend_analyzer.dart';
-import 'statistics_cache_service.dart';
 import 'notification_service.dart';
 
-/// Serviço para gerenciar estatísticas dos números mais sorteados da Lotofácil
+/// Recent draws and the number frequencies derived from them, shared by the
+/// statistics UI and the generator.
 class StatisticsService {
   // Key name kept from when it also drove ML evaluation; it now only decides
   // when to announce a new result.
   static const String _lastSeenContestKey = 'ml_last_seen_contest';
-  static const String _legacyMlPredictionsKey = 'ml_pending_predictions';
-  static const String _legacyMlHistoryKey = 'ml_performance_history';
 
-  final LotteryApiService? _apiService;
+  /// Data older versions stored and no longer use; removed on load.
+  static const List<String> _legacyKeys = ['ml_pending_predictions', 'ml_performance_history'];
+  static const String _legacyStatsCachePrefix = 'stats_cache_';
 
-  static final Map<int, int> _defaultFrequencyMap = {
-    1: 1450,
-    2: 1380,
-    3: 1420,
-    4: 1430,
-    5: 1350,
-    6: 1300,
-    7: 1320,
-    8: 1280,
-    9: 1360,
-    10: 1480,
-    11: 1470,
-    12: 1400,
-    13: 1460,
-    14: 1440,
-    15: 1370,
-    16: 1290,
-    17: 1310,
-    18: 1390,
-    19: 1410,
-    20: 1500,
-    21: 1425,
-    22: 1385,
-    23: 1275,
-    24: 1450,
-    25: 1490,
-  };
+  final LotteryApiService _apiService;
 
-  Map<int, int> _frequencyMap = Map.from(_defaultFrequencyMap);
+  /// Until real draws load, every number weighs the same, so hot/cold
+  /// strategies behave like "Inteligente" instead of using invented data.
+  static final Map<int, int> _uniformFrequencies = {for (var n = 1; n <= 25; n++) n: 1};
+
+  Map<int, int> _frequencyMap = _uniformFrequencies;
   bool _isLoadingFromApi = false;
   LotteryResult? _latestResult;
   List<LotteryResult> _historicalResults = [];
-  final GapAnalyzer _gapAnalyzer = GapAnalyzer();
-  final PositionAnalyzer _positionAnalyzer = PositionAnalyzer();
-  final PatternAnalyzer _patternAnalyzer = PatternAnalyzer();
   final TrendAnalyzer _trendAnalyzer = TrendAnalyzer();
-  final StatisticsCacheService _cacheService = StatisticsCacheService();
 
   StatisticsService({LotteryApiService? apiService})
       : _apiService = apiService ?? LotteryApiService();
-  
+
   /// Retorna o último resultado carregado, se houver
   LotteryResult? get latestResult => _latestResult;
 
@@ -86,7 +57,7 @@ class StatisticsService {
     final latest = _latestResult?.number;
     if (latest != null && contestNumber > latest) return null;
     try {
-      final result = await _apiService?.getResultByNumber(contestNumber);
+      final result = await _apiService.getResultByNumber(contestNumber);
       if (result != null) _fetchedResults[contestNumber] = result;
       return result;
     } catch (e) {
@@ -95,207 +66,67 @@ class StatisticsService {
     }
   }
 
-  /// Carrega estatísticas da API e calcula frequências reais
-  /// [forceRefresh] skips the cached latest result (pull-to-refresh, sync).
+  /// Loads the recent draws and recomputes the frequencies. Keeps the
+  /// previous data when nothing could be loaded. [forceRefresh] skips the
+  /// cached latest result (pull-to-refresh, sync).
   Future<void> loadStatisticsFromApi({int maxResults = 100, bool forceRefresh = false}) async {
-    if (_apiService == null) {
-      debugPrint('StatisticsService: API service é null');
-      return;
-    }
-    
-    if (_isLoadingFromApi) {
-      debugPrint('StatisticsService: Já está carregando, ignorando nova requisição');
-      return;
-    }
-
+    if (_isLoadingFromApi) return;
     _isLoadingFromApi = true;
-    debugPrint('StatisticsService: Iniciando carregamento de estatísticas...');
-    
+
     try {
-      final results = await _apiService!.getRecentResults(
+      final results = await _apiService.getRecentResults(
         limit: maxResults,
         forceRefresh: forceRefresh,
       );
-      debugPrint('StatisticsService: Recebeu ${results.length} resultados da API');
-      
-      if (results.isNotEmpty) {
-        final prefs = await SharedPreferences.getInstance();
-        // Falls back to the persisted contest number so evaluation still runs
-        // on the first refresh after a cold start.
-        final previousLatestNumber =
-            _latestResult?.number ?? prefs.getInt(_lastSeenContestKey);
-        _latestResult = results.first;
-        _historicalResults = results;
-        await prefs.setInt(_lastSeenContestKey, _latestResult!.number);
-        
-        // Notifica sobre novo resultado se for diferente do anterior
-        if (previousLatestNumber == null || _latestResult!.number > previousLatestNumber) {
-          NotificationService().notifyNewResult(_latestResult!);
-        }
-        
-        // Tenta obter do cache primeiro
-        final cachedFrequencyMap = await _cacheService.getCachedFrequencyMap(results);
-        if (cachedFrequencyMap != null) {
-          _frequencyMap = cachedFrequencyMap;
-          debugPrint('StatisticsService: Usando frequências do cache');
-        } else {
-          _frequencyMap = _calculateFrequenciesFromResults(results);
-          // Salva no cache
-          await _cacheService.cacheFrequencyMap(_frequencyMap, results);
-          debugPrint('StatisticsService: Frequências calculadas e salvas no cache');
-        }
-        
-        debugPrint('StatisticsService: Último resultado - Concurso ${_latestResult?.number}, Números: ${_latestResult?.drawnNumbers.length}');
-        debugPrint('StatisticsService: Total de resultados históricos: ${_historicalResults.length}');
-        
-        // Older versions stored ML predictions here; drop them once.
-        await prefs.remove(_legacyMlPredictionsKey);
-        await prefs.remove(_legacyMlHistoryKey);
-      } else {
-        debugPrint('StatisticsService: Nenhum resultado recebido da API');
-        // Se não conseguiu carregar resultados, mantém os dados anteriores ou usa defaults
-        if (_historicalResults.isEmpty) {
-          debugPrint('StatisticsService: Usando dados padrão (sem resultados anteriores)');
-          _frequencyMap = Map.from(_defaultFrequencyMap);
-        } else {
-          debugPrint('StatisticsService: Mantendo ${_historicalResults.length} resultados anteriores');
-        }
+      if (results.isEmpty) {
+        debugPrint('StatisticsService: nenhum resultado carregado');
+        return;
       }
+
+      final prefs = await SharedPreferences.getInstance();
+      final previousLatestNumber = _latestResult?.number ?? prefs.getInt(_lastSeenContestKey);
+      _latestResult = results.first;
+      _historicalResults = results;
+      _frequencyMap = drawFrequencies(results);
+      await prefs.setInt(_lastSeenContestKey, _latestResult!.number);
+
+      if (previousLatestNumber == null || _latestResult!.number > previousLatestNumber) {
+        NotificationService().notifyNewResult(_latestResult!);
+      }
+
+      await _removeLegacyData(prefs);
     } catch (e, stackTrace) {
-      debugPrint('StatisticsService: Erro ao carregar estatísticas: $e');
-      debugPrint('Stack trace: $stackTrace');
-      // Em caso de erro, mantém os dados anteriores se existirem
-      // Caso contrário, usa os defaults
-      if (_historicalResults.isEmpty) {
-        debugPrint('StatisticsService: Usando dados padrão devido a erro');
-        _frequencyMap = Map.from(_defaultFrequencyMap);
-      } else {
-        debugPrint('StatisticsService: Mantendo ${_historicalResults.length} resultados anteriores após erro');
-      }
+      debugPrint('StatisticsService: Erro ao carregar estatísticas: $e\n$stackTrace');
     } finally {
       _isLoadingFromApi = false;
-      debugPrint('StatisticsService: Carregamento finalizado');
     }
   }
 
-  /// Calcula frequências dos números baseado em uma lista de resultados
-  Map<int, int> _calculateFrequenciesFromResults(
-      List<LotteryResult> results) {
-    final frequencyMap = <int, int>{};
-
-    for (int i = 1; i <= 25; i++) {
-      frequencyMap[i] = 0;
-    }
-
-    for (final result in results) {
-      for (final number in result.drawnNumbers) {
-        if (number >= 1 && number <= 25) {
-          frequencyMap[number] = (frequencyMap[number] ?? 0) + 1;
-        }
+  Future<void> _removeLegacyData(SharedPreferences prefs) async {
+    for (final key in prefs.getKeys().toList()) {
+      if (_legacyKeys.contains(key) || key.startsWith(_legacyStatsCachePrefix)) {
+        await prefs.remove(key);
       }
     }
-
-    if (results.isEmpty) {
-      return Map.from(_defaultFrequencyMap);
-    }
-
-    return frequencyMap;
   }
 
   /// Retorna se está carregando dados da API
   bool get isLoading => _isLoadingFromApi;
 
-  /// Retorna se está usando dados da API ou dados estáticos
-  bool get isUsingApiData => _frequencyMap != _defaultFrequencyMap;
-
-  /// Retorna a lista de estatísticas ordenadas por frequência (maior para menor)
+  /// Numbers ordered from most to least drawn.
   List<NumberStatistics> getStatisticsSortedByFrequency() {
     final stats = _frequencyMap.entries
-        .map((entry) => NumberStatistics(
-              number: entry.key,
-              frequency: entry.value,
-            ))
-        .toList();
-
-    stats.sort((a, b) => b.frequency.compareTo(a.frequency));
+        .map((entry) => NumberStatistics(number: entry.key, frequency: entry.value))
+        .toList()
+      ..sort((a, b) => b.frequency.compareTo(a.frequency));
     return stats;
   }
 
-  /// Retorna os N números mais sorteados
-  List<int> getTopNumbers(int quantity) {
-    final sorted = getStatisticsSortedByFrequency();
-    return sorted.take(quantity).map((stat) => stat.number).toList();
-  }
-
-  /// Retorna a frequência de um número específico
-  int getFrequency(int number) {
-    return _frequencyMap[number] ?? 0;
-  }
-
-  /// Retorna todas as estatísticas como mapa
-  Map<int, int> getAllStatistics() {
-    return Map.unmodifiable(_frequencyMap);
-  }
-
-  /// Retorna análise de gaps dos resultados históricos
-  Map<int, int> getGapFrequency() {
-    if (_historicalResults.isEmpty) return {};
-    
-    // Tenta obter do cache (síncrono para manter compatibilidade)
-    // Em uma implementação futura, isso pode ser assíncrono
-    return _gapAnalyzer.analyzeGapFrequencyFromResults(_historicalResults);
-  }
-  
-  /// Retorna análise de gaps dos resultados históricos (versão assíncrona com cache)
-  Future<Map<int, int>> getGapFrequencyAsync() async {
-    if (_historicalResults.isEmpty) return {};
-    
-    final cached = await _cacheService.getCachedGapFrequency(_historicalResults);
-    if (cached != null) {
-      return cached;
-    }
-    
-    final result = _gapAnalyzer.analyzeGapFrequencyFromResults(_historicalResults);
-    await _cacheService.cacheGapFrequency(result, _historicalResults);
-    return result;
-  }
-
-  /// Retorna análise de posições dos resultados históricos
-  Map<int, Map<int, int>> getPositionFrequency() {
-    if (_historicalResults.isEmpty) return {};
-    return _positionAnalyzer
-        .analyzePositionFrequencyFromResults(_historicalResults);
-  }
-  
-  /// Retorna análise de posições dos resultados históricos (versão assíncrona com cache)
-  Future<Map<int, Map<int, int>>> getPositionFrequencyAsync() async {
-    if (_historicalResults.isEmpty) return {};
-    
-    final cached = await _cacheService.getCachedPositionFrequency(_historicalResults);
-    if (cached != null) {
-      return cached;
-    }
-    
-    final result = _positionAnalyzer.analyzePositionFrequencyFromResults(_historicalResults);
-    await _cacheService.cachePositionFrequency(result, _historicalResults);
-    return result;
-  }
+  /// Frequency of every number 1–25 over the loaded draws.
+  Map<int, int> getAllStatistics() => Map.unmodifiable(_frequencyMap);
 
   /// Retorna os resultados históricos carregados
   List<LotteryResult> get historicalResults => List.unmodifiable(_historicalResults);
-
-  /// Retorna análise de padrões dos resultados históricos
-  Map<PatternType, List<Pattern>> getPatterns() {
-    if (_historicalResults.isEmpty) {
-      // Retorna mapa vazio com todas as chaves para que o UI saiba que não há dados
-      return {
-        PatternType.sequence: [],
-        PatternType.cluster: [],
-        PatternType.pair: [],
-      };
-    }
-    return _patternAnalyzer.analyzeAllPatterns(_historicalResults);
-  }
 
   /// Retorna o analisador de tendências
   TrendAnalyzer get trendAnalyzer => _trendAnalyzer;

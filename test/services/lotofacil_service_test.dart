@@ -65,13 +65,6 @@ void main() {
       );
     });
 
-    test('throws when fixed numbers violate maxGap', () {
-      final svc = newService();
-      expect(
-        () => svc.generateGame(15, fixedNumbers: {1, 25}, maxGap: 3),
-        throwsArgumentError,
-      );
-    });
 
     test('generated games default to meetsBalanceCriteria=true', () {
       final svc = newService();

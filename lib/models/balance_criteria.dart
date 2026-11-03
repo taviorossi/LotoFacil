@@ -61,21 +61,9 @@ class BalanceCriteria {
     this.maxConsecutiveRun = 8,
   });
 
-  /// A permissive variant useful when filters are tight and the strict
-  /// defaults can't be satisfied. Widens every count window by 1 on each
-  /// side and bumps the consecutive-run cap by 1.
-  BalanceCriteria relaxed() {
-    return BalanceCriteria(
-      maxOddEvenDiff: maxOddEvenDiff + 1,
-      minRepeatingFromLatest:
-          minRepeatingFromLatest > 0 ? minRepeatingFromLatest - 1 : 0,
-      maxRepeatingFromLatest: maxRepeatingFromLatest + 1,
-      minPrimeCount: minPrimeCount > 0 ? minPrimeCount - 1 : 0,
-      maxPrimeCount: maxPrimeCount + 1,
-      minFibonacciCount:
-          minFibonacciCount > 0 ? minFibonacciCount - 1 : 0,
-      maxFibonacciCount: maxFibonacciCount + 1,
-      maxConsecutiveRun: maxConsecutiveRun + 1,
-    );
-  }
+  /// Primes in 1–25, counted by [minPrimeCount]/[maxPrimeCount].
+  static const Set<int> primes = {2, 3, 5, 7, 11, 13, 17, 19, 23};
+
+  /// Fibonacci numbers in 1–25, counted by the Fibonacci window.
+  static const Set<int> fibonacci = {1, 2, 3, 5, 8, 13, 21};
 }

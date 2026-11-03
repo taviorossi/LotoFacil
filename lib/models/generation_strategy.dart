@@ -8,7 +8,7 @@ enum GenerationStrategy {
   /// Conservadora: Prioriza números quentes (mais sorteados)
   conservative,
 
-  /// Inteligente: Mistura números quentes e frios (padrão)
+  /// Inteligente (padrão): pesos proporcionais à frequência, sem viés extra
   balanced,
 
   /// Agressiva: Foca em números frios (contrarian)
@@ -16,32 +16,4 @@ enum GenerationStrategy {
 
   /// Cobertura: Maximiza diversidade de números entre múltiplos jogos
   coverage,
-}
-
-extension GenerationStrategyExtension on GenerationStrategy {
-  String get displayName {
-    switch (this) {
-      case GenerationStrategy.conservative:
-        return 'Conservadora';
-      case GenerationStrategy.balanced:
-        return 'Inteligente';
-      case GenerationStrategy.aggressive:
-        return 'Agressiva';
-      case GenerationStrategy.coverage:
-        return 'Cobertura';
-    }
-  }
-
-  String get description {
-    switch (this) {
-      case GenerationStrategy.conservative:
-        return 'Prioriza números mais sorteados (quentes)';
-      case GenerationStrategy.balanced:
-        return 'Mistura números quentes e frios';
-      case GenerationStrategy.aggressive:
-        return 'Foca em números menos sorteados (frios)';
-      case GenerationStrategy.coverage:
-        return 'Maximiza diversidade entre jogos';
-    }
-  }
 }

@@ -2,7 +2,6 @@ import 'package:flutter/foundation.dart';
 import '../models/lottery_result.dart';
 import '../models/number_statistics.dart';
 import '../services/statistics_service.dart';
-import '../services/pattern_analyzer.dart';
 import '../services/trend_analyzer.dart';
 
 class StatisticsProvider with ChangeNotifier {
@@ -12,7 +11,6 @@ class StatisticsProvider with ChangeNotifier {
       : _service = service ?? StatisticsService();
 
   bool get isLoading => _service.isLoading;
-  bool get isUsingApiData => _service.isUsingApiData;
   LotteryResult? get latestResult => _service.latestResult;
 
   /// Like [resultForContest], but fetches contests outside the loaded window.
@@ -46,32 +44,8 @@ class StatisticsProvider with ChangeNotifier {
     return _service.getStatisticsSortedByFrequency();
   }
 
-  Map<int, int> getAllStatistics() {
-    return _service.getAllStatistics();
-  }
-
-  List<NumberStatistics> getColdNumbers() {
-    final stats = getStatisticsSortedByFrequency();
-    return stats.reversed.toList();
-  }
-
-  /// Retorna análise de gaps dos resultados históricos
-  Map<int, int> getGapFrequency() {
-    return _service.getGapFrequency();
-  }
-
-  /// Retorna análise de posições dos resultados históricos
-  Map<int, Map<int, int>> getPositionFrequency() {
-    return _service.getPositionFrequency();
-  }
-
   /// Retorna os resultados históricos
   List<LotteryResult> get historicalResults => _service.historicalResults;
-
-  /// Retorna análise de padrões
-  Map<PatternType, List<Pattern>> getPatterns() {
-    return _service.getPatterns();
-  }
 
   /// Retorna o analisador de tendências
   TrendAnalyzer get trendAnalyzer => _service.trendAnalyzer;

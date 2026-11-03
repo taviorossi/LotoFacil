@@ -22,7 +22,7 @@ class StrategyComparisonScreen extends StatelessWidget {
           final games = gameProvider.generatedGames;
           final comparison = StrategyComparison();
           final performances = comparison.analyzeStrategies(games);
-          final ranking = comparison.getStrategyRanking(games);
+          final ranking = comparison.rank(performances);
 
           if (performances.isEmpty) {
             return Center(

@@ -3,9 +3,6 @@
 enum GameGenerationError {
   /// Every candidate was a duplicate of, or too close to, an existing game.
   tooSimilar,
-
-  /// The selected filters leave no valid combination.
-  filtersTooRestrictive,
 }
 
 class GameGenerationException implements Exception {

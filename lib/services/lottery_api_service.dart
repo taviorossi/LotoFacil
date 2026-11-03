@@ -1,4 +1,4 @@
-import 'dart:async' as async;
+import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
@@ -66,7 +66,7 @@ class LotteryApiService {
         } else if (response.statusCode >= 400) {
           throw ApiException('Erro ao buscar dados', response.statusCode);
         }
-      } on async.TimeoutException {
+      } on TimeoutException {
         if (attempt == retries - 1) {
           if (stale != null) return stale;
           throw NetworkException('Tempo de conexão esgotado. Verifique sua internet.');
@@ -111,7 +111,7 @@ class LotteryApiService {
             return null;
           }
         }
-      } on async.TimeoutException {
+      } on TimeoutException {
         if (attempt == retries - 1) break;
         await Future.delayed(Duration(seconds: (attempt + 1) * 2));
       } catch (_) {
