@@ -3147,6 +3147,114 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Cada um: {amount}'**
   String poolSharePerPerson(String amount);
+
+  /// spendingEyebrow
+  ///
+  /// In pt, this message translates to:
+  /// **'CONTROLE DE GASTOS'**
+  String get spendingEyebrow;
+
+  /// spendingTitle
+  ///
+  /// In pt, this message translates to:
+  /// **'Controle de gastos'**
+  String get spendingTitle;
+
+  /// spendingStakedThisMonth
+  ///
+  /// In pt, this message translates to:
+  /// **'apostados este mês'**
+  String get spendingStakedThisMonth;
+
+  /// spendingSetLimit
+  ///
+  /// In pt, this message translates to:
+  /// **'Definir limite mensal'**
+  String get spendingSetLimit;
+
+  /// spendingEditLimit
+  ///
+  /// In pt, this message translates to:
+  /// **'Alterar limite mensal'**
+  String get spendingEditLimit;
+
+  /// spendingLimitTitle
+  ///
+  /// In pt, this message translates to:
+  /// **'Limite mensal'**
+  String get spendingLimitTitle;
+
+  /// spendingLimitHint
+  ///
+  /// In pt, this message translates to:
+  /// **'Ex.: 100'**
+  String get spendingLimitHint;
+
+  /// spendingLimitRemove
+  ///
+  /// In pt, this message translates to:
+  /// **'Remover'**
+  String get spendingLimitRemove;
+
+  /// spendingLeft
+  ///
+  /// In pt, this message translates to:
+  /// **'Restam {left} do limite de {limit}'**
+  String spendingLeft(String left, String limit);
+
+  /// spendingOverLimitShort
+  ///
+  /// In pt, this message translates to:
+  /// **'{over} acima do seu limite'**
+  String spendingOverLimitShort(String over);
+
+  /// spendingOverLimit
+  ///
+  /// In pt, this message translates to:
+  /// **'Você passou do seu limite mensal de {limit}: {staked} apostados este mês.'**
+  String spendingOverLimit(String limit, String staked);
+
+  /// spendingHistoryEyebrow
+  ///
+  /// In pt, this message translates to:
+  /// **'POR MÊS'**
+  String get spendingHistoryEyebrow;
+
+  /// spendingMonthLine
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{1 jogo} other{{count} jogos}} · apostado {staked} · ganho {won}'**
+  String spendingMonthLine(int count, String staked, String won);
+
+  /// spendingEmpty
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum jogo marcado como jogado ainda. Ative \"Joguei este jogo\" nos jogos que você apostou — os lidos de recibo entram automaticamente.'**
+  String get spendingEmpty;
+
+  /// spendingResponsible
+  ///
+  /// In pt, this message translates to:
+  /// **'Loteria é entretenimento, não investimento: no longo prazo, o valor apostado é maior que o ganho. Jogue só o que pode perder.'**
+  String get spendingResponsible;
+
+  /// detailPlayed
+  ///
+  /// In pt, this message translates to:
+  /// **'Joguei este jogo'**
+  String get detailPlayed;
+
+  /// detailPlayedHint
+  ///
+  /// In pt, this message translates to:
+  /// **'Conta no controle de gastos · {cost}'**
+  String detailPlayedHint(String cost);
+
+  /// save
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvar'**
+  String get save;
 }
 
 class _AppLocalizationsDelegate

@@ -5,6 +5,7 @@ import 'providers/game_provider.dart';
 import 'providers/statistics_provider.dart';
 import 'providers/locale_provider.dart';
 import 'providers/notification_provider.dart';
+import 'providers/spending_provider.dart';
 import 'providers/theme_provider.dart';
 import 'services/haptic_service.dart';
 import 'services/lotofacil_service.dart';
@@ -36,6 +37,7 @@ void main() async {
           ),
         ),
         ChangeNotifierProvider(create: (_) => NotificationProvider()..loadSettings()),
+        ChangeNotifierProvider(create: (_) => SpendingProvider()),
       ],
       child: const MyApp(),
     ),

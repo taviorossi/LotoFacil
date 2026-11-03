@@ -18,6 +18,10 @@ class Game {
   final int? matchesCount;
   final int? checkedContestNumber;
 
+  /// When the user marked the game as actually bet on (or when it was read
+  /// from a receipt). Null for games only generated. Drives spending control.
+  final DateTime? playedAt;
+
   /// True when the game passed all smart-balance checks. False indicates a
   /// best-effort fallback returned after exhausting balanced attempts. Not
   /// persisted — only meaningful for freshly generated games.
@@ -30,6 +34,7 @@ class Game {
     this.matches,
     this.matchesCount,
     this.checkedContestNumber,
+    this.playedAt,
     this.meetsBalanceCriteria = true,
   }) : createdAt = createdAt ?? DateTime.now();
 
@@ -61,6 +66,7 @@ class Game {
     Object? matches = _sentinel,
     Object? matchesCount = _sentinel,
     Object? checkedContestNumber = _sentinel,
+    Object? playedAt = _sentinel,
     bool? meetsBalanceCriteria,
   }) {
     return Game(
@@ -70,6 +76,7 @@ class Game {
       matches: matches == _sentinel ? this.matches : matches as List<int>?,
       matchesCount: matchesCount == _sentinel ? this.matchesCount : matchesCount as int?,
       checkedContestNumber: checkedContestNumber == _sentinel ? this.checkedContestNumber : checkedContestNumber as int?,
+      playedAt: playedAt == _sentinel ? this.playedAt : playedAt as DateTime?,
       meetsBalanceCriteria: meetsBalanceCriteria ?? this.meetsBalanceCriteria,
     );
   }
@@ -98,6 +105,7 @@ class Game {
       if (matches != null) 'matches': matches,
       if (matchesCount != null) 'matchesCount': matchesCount,
       if (checkedContestNumber != null) 'checkedContestNumber': checkedContestNumber,
+      if (playedAt != null) 'playedAt': playedAt!.toIso8601String(),
     };
   }
 
@@ -114,6 +122,7 @@ class Game {
       matches: json['matches'] != null ? List<int>.from(json['matches']) : null,
       matchesCount: json['matchesCount'],
       checkedContestNumber: json['checkedContestNumber'],
+      playedAt: DateTime.tryParse(json['playedAt']?.toString() ?? ''),
     );
   }
 }

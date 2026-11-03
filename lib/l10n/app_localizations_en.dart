@@ -1791,4 +1791,76 @@ class AppLocalizationsEn extends AppLocalizations {
   String poolSharePerPerson(String amount) {
     return 'Each: $amount';
   }
+
+  @override
+  String get spendingEyebrow => 'SPENDING CONTROL';
+
+  @override
+  String get spendingTitle => 'Spending control';
+
+  @override
+  String get spendingStakedThisMonth => 'bet this month';
+
+  @override
+  String get spendingSetLimit => 'Set a monthly limit';
+
+  @override
+  String get spendingEditLimit => 'Change monthly limit';
+
+  @override
+  String get spendingLimitTitle => 'Monthly limit';
+
+  @override
+  String get spendingLimitHint => 'E.g. 100';
+
+  @override
+  String get spendingLimitRemove => 'Remove';
+
+  @override
+  String spendingLeft(String left, String limit) {
+    return '$left left of your $limit limit';
+  }
+
+  @override
+  String spendingOverLimitShort(String over) {
+    return '$over over your limit';
+  }
+
+  @override
+  String spendingOverLimit(String limit, String staked) {
+    return 'You\'re over your $limit monthly limit: $staked bet this month.';
+  }
+
+  @override
+  String get spendingHistoryEyebrow => 'BY MONTH';
+
+  @override
+  String spendingMonthLine(int count, String staked, String won) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count games',
+      one: '1 game',
+    );
+    return '$_temp0 · bet $staked · won $won';
+  }
+
+  @override
+  String get spendingEmpty =>
+      'No games marked as played yet. Turn on \"I played this game\" on the games you bet on — scanned receipts are added automatically.';
+
+  @override
+  String get spendingResponsible =>
+      'Lotteries are entertainment, not investment: over time you\'ll bet more than you win. Only play what you can afford to lose.';
+
+  @override
+  String get detailPlayed => 'I played this game';
+
+  @override
+  String detailPlayedHint(String cost) {
+    return 'Counts toward spending control · $cost';
+  }
+
+  @override
+  String get save => 'Save';
 }

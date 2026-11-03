@@ -1799,4 +1799,76 @@ class AppLocalizationsEs extends AppLocalizations {
   String poolSharePerPerson(String amount) {
     return 'Cada uno: $amount';
   }
+
+  @override
+  String get spendingEyebrow => 'CONTROL DE GASTOS';
+
+  @override
+  String get spendingTitle => 'Control de gastos';
+
+  @override
+  String get spendingStakedThisMonth => 'apostados este mes';
+
+  @override
+  String get spendingSetLimit => 'Definir límite mensual';
+
+  @override
+  String get spendingEditLimit => 'Cambiar límite mensual';
+
+  @override
+  String get spendingLimitTitle => 'Límite mensual';
+
+  @override
+  String get spendingLimitHint => 'Ej.: 100';
+
+  @override
+  String get spendingLimitRemove => 'Quitar';
+
+  @override
+  String spendingLeft(String left, String limit) {
+    return 'Quedan $left del límite de $limit';
+  }
+
+  @override
+  String spendingOverLimitShort(String over) {
+    return '$over por encima de tu límite';
+  }
+
+  @override
+  String spendingOverLimit(String limit, String staked) {
+    return 'Superaste tu límite mensual de $limit: $staked apostados este mes.';
+  }
+
+  @override
+  String get spendingHistoryEyebrow => 'POR MES';
+
+  @override
+  String spendingMonthLine(int count, String staked, String won) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count juegos',
+      one: '1 juego',
+    );
+    return '$_temp0 · apostado $staked · ganado $won';
+  }
+
+  @override
+  String get spendingEmpty =>
+      'Aún no hay juegos marcados como jugados. Activa \"Jugué este juego\" en los juegos que apostaste: los leídos de recibos se suman automáticamente.';
+
+  @override
+  String get spendingResponsible =>
+      'La lotería es entretenimiento, no inversión: a largo plazo se apuesta más de lo que se gana. Juega solo lo que puedas perder.';
+
+  @override
+  String get detailPlayed => 'Jugué este juego';
+
+  @override
+  String detailPlayedHint(String cost) {
+    return 'Cuenta en el control de gastos · $cost';
+  }
+
+  @override
+  String get save => 'Guardar';
 }

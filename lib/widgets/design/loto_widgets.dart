@@ -1172,3 +1172,25 @@ class LotoTopBar extends StatelessWidget {
     );
   }
 }
+
+/// The design's `.card`: theme surface, 1.5px border, 20px radius.
+class LotoCard extends StatelessWidget {
+  final Widget child;
+  final EdgeInsetsGeometry padding;
+  const LotoCard({super.key, required this.child, this.padding = const EdgeInsets.all(16)});
+
+  @override
+  Widget build(BuildContext context) {
+    final s = LotoSurface.of(context);
+    return Container(
+      width: double.infinity,
+      padding: padding,
+      decoration: BoxDecoration(
+        color: s.surface,
+        borderRadius: BorderRadius.circular(LotoTokens.rMd),
+        border: Border.all(color: s.cardBorder, width: 1.5),
+      ),
+      child: child,
+    );
+  }
+}

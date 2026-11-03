@@ -17,6 +17,7 @@ import '../contest_selector_screen.dart';
 import '../export_import_screen.dart';
 import '../ticket_import_screen.dart';
 import '../settings_screen.dart';
+import '../spending_screen.dart';
 import '../strategy_comparison_screen.dart';
 
 class MoreTab extends StatelessWidget {
@@ -167,6 +168,12 @@ class MoreTab extends StatelessWidget {
                       games.toggleSmartBalance(v);
                     },
                   ),
+                ),
+                _SettingsRow(
+                  icon: Icons.account_balance_wallet_outlined,
+                  label: l.spendingTitle,
+                  trailing: const _ChevronTrail(),
+                  onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const SpendingScreen())),
                 ),
               ],
             ),

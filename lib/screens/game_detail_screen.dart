@@ -5,8 +5,11 @@ import '../l10n/app_localizations.dart';
 import '../l10n/strategy_labels.dart';
 import '../models/game.dart';
 import '../models/lottery_result.dart';
+import '../models/bet_odds.dart';
 import '../models/prize_info.dart';
+import '../models/spending.dart';
 import '../providers/game_provider.dart';
+import '../providers/spending_provider.dart';
 import '../providers/statistics_provider.dart';
 import '../services/game_quality_analyzer.dart';
 import '../services/haptic_service.dart';
@@ -61,6 +64,32 @@ class GameDetailScreen extends StatelessWidget {
       await Share.shareXFiles([XFile(file.path)]);
     } catch (e) {
       messenger.showSnackBar(SnackBar(content: Text(l10n.exportPdfErrorPrefix(e.toString()))));
+    }
+  }
+
+  /// The saved game at [gameIndex] (this screen's [game] is a snapshot and
+  /// goes stale after changes such as marking it played).
+  Game _current(BuildContext context) {
+    final games = context.watch<GameProvider>().generatedGames;
+    if (gameIndex >= 0 && gameIndex < games.length && games[gameIndex].formattedNumbers == game.formattedNumbers) {
+      return games[gameIndex];
+    }
+    return game;
+  }
+
+  void _setPlayed(BuildContext context, bool played) {
+    HapticService.selectionClick();
+    final l10n = AppLocalizations.of(context);
+    final games = context.read<GameProvider>();
+    final limit = context.read<SpendingProvider>().monthlyLimit;
+    games.setPlayed(gameIndex, played);
+    if (!played || limit == null) return;
+    final staked = Spending.stakedThisMonth(games.generatedGames, DateTime.now());
+    if (staked > limit) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(l10n.spendingOverLimit(formatBrl(limit), formatBrl(staked))),
+        duration: const Duration(seconds: 6),
+      ));
     }
   }
 
@@ -283,6 +312,12 @@ class GameDetailScreen extends StatelessWidget {
                   ),
                 ),
 
+                const SizedBox(height: 12),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: _PlayedToggle(game: _current(context), onChanged: (v) => _setPlayed(context, v)),
+                ),
+
                 const SizedBox(height: 24),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
@@ -335,6 +370,44 @@ class GameDetailScreen extends StatelessWidget {
           label: l10n.deleteGameUndoLabel,
           onPressed: () => provider.addGames([removed]),
         ),
+      ),
+    );
+  }
+}
+
+class _PlayedToggle extends StatelessWidget {
+  final Game game;
+  final ValueChanged<bool> onChanged;
+  const _PlayedToggle({required this.game, required this.onChanged});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final s = LotoSurface.of(context);
+    return Container(
+      padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
+      decoration: BoxDecoration(
+        color: s.surface,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: s.cardBorder, width: 1.5),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l10n.detailPlayed, style: LotoTokens.sans(size: 14, weight: FontWeight.w700, color: s.textPrimary)),
+                const SizedBox(height: 2),
+                Text(
+                  l10n.detailPlayedHint(formatBrl(BetOdds.cost(game.numbers.length))),
+                  style: LotoTokens.sans(size: 11, color: s.textMuted),
+                ),
+              ],
+            ),
+          ),
+          LimeSwitch(value: game.playedAt != null, onChanged: onChanged),
+        ],
       ),
     );
   }

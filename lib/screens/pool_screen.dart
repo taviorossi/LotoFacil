@@ -75,7 +75,7 @@ class _PoolScreenState extends State<PoolScreen> {
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
                 children: [
-                  _Card(
+                  LotoCard(
                     child: Row(
                       children: [
                         Expanded(child: Eyebrow(l10n.poolParticipants, size: 10)),
@@ -98,7 +98,7 @@ class _PoolScreenState extends State<PoolScreen> {
                     ),
                   ),
                   const SizedBox(height: 12),
-                  _Card(
+                  LotoCard(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -185,25 +185,6 @@ class _PoolScreenState extends State<PoolScreen> {
           ],
         ),
       ),
-    );
-  }
-}
-
-class _Card extends StatelessWidget {
-  final Widget child;
-  const _Card({required this.child});
-
-  @override
-  Widget build(BuildContext context) {
-    final s = LotoSurface.of(context);
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: s.surface,
-        borderRadius: BorderRadius.circular(LotoTokens.rMd),
-        border: Border.all(color: s.cardBorder, width: 1.5),
-      ),
-      child: child,
     );
   }
 }

@@ -1798,4 +1798,76 @@ class AppLocalizationsPt extends AppLocalizations {
   String poolSharePerPerson(String amount) {
     return 'Cada um: $amount';
   }
+
+  @override
+  String get spendingEyebrow => 'CONTROLE DE GASTOS';
+
+  @override
+  String get spendingTitle => 'Controle de gastos';
+
+  @override
+  String get spendingStakedThisMonth => 'apostados este mês';
+
+  @override
+  String get spendingSetLimit => 'Definir limite mensal';
+
+  @override
+  String get spendingEditLimit => 'Alterar limite mensal';
+
+  @override
+  String get spendingLimitTitle => 'Limite mensal';
+
+  @override
+  String get spendingLimitHint => 'Ex.: 100';
+
+  @override
+  String get spendingLimitRemove => 'Remover';
+
+  @override
+  String spendingLeft(String left, String limit) {
+    return 'Restam $left do limite de $limit';
+  }
+
+  @override
+  String spendingOverLimitShort(String over) {
+    return '$over acima do seu limite';
+  }
+
+  @override
+  String spendingOverLimit(String limit, String staked) {
+    return 'Você passou do seu limite mensal de $limit: $staked apostados este mês.';
+  }
+
+  @override
+  String get spendingHistoryEyebrow => 'POR MÊS';
+
+  @override
+  String spendingMonthLine(int count, String staked, String won) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count jogos',
+      one: '1 jogo',
+    );
+    return '$_temp0 · apostado $staked · ganho $won';
+  }
+
+  @override
+  String get spendingEmpty =>
+      'Nenhum jogo marcado como jogado ainda. Ative \"Joguei este jogo\" nos jogos que você apostou — os lidos de recibo entram automaticamente.';
+
+  @override
+  String get spendingResponsible =>
+      'Loteria é entretenimento, não investimento: no longo prazo, o valor apostado é maior que o ganho. Jogue só o que pode perder.';
+
+  @override
+  String get detailPlayed => 'Joguei este jogo';
+
+  @override
+  String detailPlayedHint(String cost) {
+    return 'Conta no controle de gastos · $cost';
+  }
+
+  @override
+  String get save => 'Salvar';
 }

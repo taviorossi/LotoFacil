@@ -392,9 +392,22 @@ class GameProvider with ChangeNotifier {
   /// receipt's contest is already known, they are saved checked against it.
   /// Returns how many were added (repeats of saved games are skipped).
   int addTicketGames(List<Game> games, {LotteryResult? result}) {
+    // A receipt is a bet that was actually made.
+    final now = DateTime.now();
     return addGames([
-      for (final game in games) result == null ? game : _checkedAgainst(game, result),
+      for (final game in games)
+        (result == null ? game : _checkedAgainst(game, result)).copyWith(playedAt: now),
     ]);
+  }
+
+  /// Marks the game at [index] as actually bet on (or not), for spending
+  /// control.
+  void setPlayed(int index, bool played) {
+    if (index < 0 || index >= _generatedGames.length) return;
+    _generatedGames[index] =
+        _generatedGames[index].copyWith(playedAt: played ? DateTime.now() : null);
+    _saveGames();
+    notifyListeners();
   }
 
   void clearChecks() {

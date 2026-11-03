@@ -2462,5 +2462,114 @@
         "type": "String"
       }
     }
+  },
+  "spendingEyebrow": "CONTROLE DE GASTOS",
+  "@spendingEyebrow": {
+    "description": "spendingEyebrow"
+  },
+  "spendingTitle": "Controle de gastos",
+  "@spendingTitle": {
+    "description": "spendingTitle"
+  },
+  "spendingStakedThisMonth": "apostados este mês",
+  "@spendingStakedThisMonth": {
+    "description": "spendingStakedThisMonth"
+  },
+  "spendingSetLimit": "Definir limite mensal",
+  "@spendingSetLimit": {
+    "description": "spendingSetLimit"
+  },
+  "spendingEditLimit": "Alterar limite mensal",
+  "@spendingEditLimit": {
+    "description": "spendingEditLimit"
+  },
+  "spendingLimitTitle": "Limite mensal",
+  "@spendingLimitTitle": {
+    "description": "spendingLimitTitle"
+  },
+  "spendingLimitHint": "Ex.: 100",
+  "@spendingLimitHint": {
+    "description": "spendingLimitHint"
+  },
+  "spendingLimitRemove": "Remover",
+  "@spendingLimitRemove": {
+    "description": "spendingLimitRemove"
+  },
+  "spendingLeft": "Restam {left} do limite de {limit}",
+  "@spendingLeft": {
+    "description": "spendingLeft",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "spendingOverLimitShort": "{over} acima do seu limite",
+  "@spendingOverLimitShort": {
+    "description": "spendingOverLimitShort",
+    "placeholders": {
+      "over": {
+        "type": "String"
+      }
+    }
+  },
+  "spendingOverLimit": "Você passou do seu limite mensal de {limit}: {staked} apostados este mês.",
+  "@spendingOverLimit": {
+    "description": "spendingOverLimit",
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      },
+      "staked": {
+        "type": "String"
+      }
+    }
+  },
+  "spendingHistoryEyebrow": "POR MÊS",
+  "@spendingHistoryEyebrow": {
+    "description": "spendingHistoryEyebrow"
+  },
+  "spendingMonthLine": "{count, plural, =1{1 jogo} other{{count} jogos}} · apostado {staked} · ganho {won}",
+  "@spendingMonthLine": {
+    "description": "spendingMonthLine",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "staked": {
+        "type": "String"
+      },
+      "won": {
+        "type": "String"
+      }
+    }
+  },
+  "spendingEmpty": "Nenhum jogo marcado como jogado ainda. Ative \"Joguei este jogo\" nos jogos que você apostou — os lidos de recibo entram automaticamente.",
+  "@spendingEmpty": {
+    "description": "spendingEmpty"
+  },
+  "spendingResponsible": "Loteria é entretenimento, não investimento: no longo prazo, o valor apostado é maior que o ganho. Jogue só o que pode perder.",
+  "@spendingResponsible": {
+    "description": "spendingResponsible"
+  },
+  "detailPlayed": "Joguei este jogo",
+  "@detailPlayed": {
+    "description": "detailPlayed"
+  },
+  "detailPlayedHint": "Conta no controle de gastos · {cost}",
+  "@detailPlayedHint": {
+    "description": "detailPlayedHint",
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
+  "save": "Salvar",
+  "@save": {
+    "description": "save"
   }
 }
