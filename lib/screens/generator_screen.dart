@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
@@ -34,6 +35,33 @@ class _GeneratorScreenState extends State<GeneratorScreen> {
   ];
 
   bool _busy = false;
+
+  /// The strategy row opens scrolled to the current strategy (e.g. the one
+  /// picked on the home grid), which can be off-screen to the right.
+  final _strategyScroll = ScrollController();
+  final _strategyKeys = {for (final s in _strategies) s: GlobalKey()};
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _revealStrategy());
+  }
+
+  @override
+  void dispose() {
+    _strategyScroll.dispose();
+    super.dispose();
+  }
+
+  void _revealStrategy() {
+    final card = _strategyKeys[context.read<GameProvider>().strategy]?.currentContext?.findRenderObject();
+    if (card == null || !_strategyScroll.hasClients) return;
+    // Only the horizontal row moves (ensureVisible would scroll the page too).
+    final offset = RenderAbstractViewport.of(card).getOffsetToReveal(card, 0).offset;
+    final position = _strategyScroll.position;
+    // Keep the row's 20 px leading inset before the card.
+    _strategyScroll.jumpTo((offset - 20).clamp(position.minScrollExtent, position.maxScrollExtent));
+  }
 
   /// Games made by "Girar!": a preset pill, the slider or the stepper.
   int _batch = 1;
@@ -151,22 +179,29 @@ class _GeneratorScreenState extends State<GeneratorScreen> {
           ),
           SizedBox(
             height: 76,
-            child: ListView.separated(
+            // Not a lazy ListView: every card must be laid out for the row to
+            // scroll to the current one on open.
+            child: SingleChildScrollView(
+              controller: _strategyScroll,
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 20),
-              itemBuilder: (_, i) {
-                final strategy = _strategies[i];
-                return _StrategyCard(
-                  strategy: strategy,
-                  active: strategy == activeStrategy,
-                  onTap: () {
-                    HapticService.lightImpact();
-                    games.setStrategy(strategy);
-                  },
-                );
-              },
-              separatorBuilder: (_, __) => const SizedBox(width: 8),
-              itemCount: _strategies.length,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (final strategy in _strategies) ...[
+                    if (strategy != _strategies.first) const SizedBox(width: 8),
+                    _StrategyCard(
+                      key: _strategyKeys[strategy],
+                      strategy: strategy,
+                      active: strategy == activeStrategy,
+                      onTap: () {
+                        HapticService.lightImpact();
+                        games.setStrategy(strategy);
+                      },
+                    ),
+                  ],
+                ],
+              ),
             ),
           ),
           const SizedBox(height: 16),
@@ -469,7 +504,7 @@ class _StrategyCard extends StatelessWidget {
   final GenerationStrategy strategy;
   final bool active;
   final VoidCallback onTap;
-  const _StrategyCard({required this.strategy, required this.active, required this.onTap});
+  const _StrategyCard({super.key, required this.strategy, required this.active, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
