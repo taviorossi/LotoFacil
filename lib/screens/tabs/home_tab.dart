@@ -63,7 +63,7 @@ class _HomeTabState extends State<HomeTab> {
         return RefreshIndicator(
           color: LotoTokens.ink,
           backgroundColor: LotoTokens.lime,
-          onRefresh: stats.loadStatistics,
+          onRefresh: stats.refresh,
           child: ListView(
             physics: const AlwaysScrollableScrollPhysics(),
             padding: const EdgeInsets.only(top: 8, bottom: 140),

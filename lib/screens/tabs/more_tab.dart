@@ -269,7 +269,7 @@ class MoreTab extends StatelessWidget {
     final messenger = ScaffoldMessenger.of(context);
     final stats = context.read<StatisticsProvider>();
     messenger.showSnackBar(SnackBar(content: Text(l.statsLoading)));
-    await stats.loadStatistics();
+    await stats.refresh();
     messenger
       ..hideCurrentSnackBar()
       ..showSnackBar(SnackBar(

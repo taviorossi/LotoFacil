@@ -30,13 +30,19 @@ class StatisticsProvider with ChangeNotifier {
   /// placeholders and screens should show a loading/empty state instead.
   bool get hasData => _service.historicalResults.isNotEmpty;
 
-  Future<void> loadStatistics() async {
-    final load = _service.loadStatisticsFromApi();
+  /// Loads the recent draws; cached past contests cost no network. Use
+  /// [refresh] when the user explicitly asks for new data.
+  Future<void> loadStatistics({bool forceRefresh = false}) async {
+    final load = _service.loadStatisticsFromApi(forceRefresh: forceRefresh);
     // The service marks itself loading synchronously; let screens show it.
     notifyListeners();
     await load;
     notifyListeners();
   }
+
+  /// User-requested update (pull-to-refresh, "Sincronizar"): always checks
+  /// the API for a newer draw.
+  Future<void> refresh() => loadStatistics(forceRefresh: true);
 
   List<NumberStatistics> getStatisticsSortedByFrequency() {
     return _service.getStatisticsSortedByFrequency();

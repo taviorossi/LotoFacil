@@ -61,7 +61,11 @@ class _ContestSelectorScreenState extends State<ContestSelectorScreen> {
     // The statistics already hold the recent draws; reuse them instead of
     // fetching 21 contests one by one.
     final stats = context.read<StatisticsProvider>();
-    if (refresh || !stats.hasData) await stats.loadStatistics();
+    if (refresh) {
+      await stats.refresh();
+    } else if (!stats.hasData) {
+      await stats.loadStatistics();
+    }
     if (!mounted) return;
     if (stats.hasData) {
       setState(() {

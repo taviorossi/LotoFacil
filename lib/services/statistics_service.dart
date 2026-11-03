@@ -100,7 +100,8 @@ class StatisticsService {
   }
 
   /// Carrega estatísticas da API e calcula frequências reais
-  Future<void> loadStatisticsFromApi({int maxResults = 100}) async {
+  /// [forceRefresh] skips the cached latest result (pull-to-refresh, sync).
+  Future<void> loadStatisticsFromApi({int maxResults = 100, bool forceRefresh = false}) async {
     if (_apiService == null) {
       debugPrint('StatisticsService: API service é null');
       return;
@@ -115,7 +116,10 @@ class StatisticsService {
     debugPrint('StatisticsService: Iniciando carregamento de estatísticas...');
     
     try {
-      final results = await _apiService!.getRecentResults(limit: maxResults);
+      final results = await _apiService!.getRecentResults(
+        limit: maxResults,
+        forceRefresh: forceRefresh,
+      );
       debugPrint('StatisticsService: Recebeu ${results.length} resultados da API');
       
       if (results.isNotEmpty) {
