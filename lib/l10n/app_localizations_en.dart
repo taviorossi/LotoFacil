@@ -832,9 +832,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Filters too restrictive: game generated without meeting all balance criteria.';
 
   @override
-  String get genCheaper => 'Cheapest';
-
-  @override
   String get genFixedTitle => 'FIXED · Always drawn';
 
   @override
@@ -1274,9 +1271,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get genHowManyNumbers => 'HOW MANY NUMBERS';
 
   @override
-  String get genPricier => '+ odds · + cost';
-
-  @override
   String get genStrategyEyebrow => 'STRATEGY';
 
   @override
@@ -1656,4 +1650,20 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get detailBalanceNote =>
       'Measures how much the game resembles real draws (sum, odd/even, spread). It doesn\'t change your odds: every combination is equally likely.';
+
+  @override
+  String genCost(String price, int bets) {
+    String _temp0 = intl.Intl.pluralLogic(
+      bets,
+      locale: localeName,
+      other: '$bets bets',
+      one: '1 bet',
+    );
+    return '$price · $_temp0';
+  }
+
+  @override
+  String genOdds(String anyPrize, String fifteen) {
+    return 'Any prize: 1 in $anyPrize\n15 points: 1 in $fifteen';
+  }
 }

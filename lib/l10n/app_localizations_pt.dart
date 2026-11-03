@@ -837,9 +837,6 @@ class AppLocalizationsPt extends AppLocalizations {
       'Filtros muito restritivos: jogo gerado sem atender todos os critérios de balanceamento.';
 
   @override
-  String get genCheaper => 'Mais econômico';
-
-  @override
   String get genFixedTitle => 'FIXOS · Sempre saem';
 
   @override
@@ -1281,9 +1278,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get genHowManyNumbers => 'QUANTOS NÚMEROS';
 
   @override
-  String get genPricier => '+ chance · + caro';
-
-  @override
   String get genStrategyEyebrow => 'ESTRATÉGIA';
 
   @override
@@ -1663,4 +1657,20 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get detailBalanceNote =>
       'Mede o quanto o jogo se parece com os sorteios reais (soma, pares/ímpares, distribuição). Não muda a chance de ganhar: todas as combinações têm a mesma probabilidade.';
+
+  @override
+  String genCost(String price, int bets) {
+    String _temp0 = intl.Intl.pluralLogic(
+      bets,
+      locale: localeName,
+      other: '$bets apostas',
+      one: '1 aposta',
+    );
+    return '$price · $_temp0';
+  }
+
+  @override
+  String genOdds(String anyPrize, String fifteen) {
+    return 'Prêmio: 1 em $anyPrize\n15 pontos: 1 em $fifteen';
+  }
 }

@@ -1077,10 +1077,6 @@
   "@genFiltersTooRestrictive": {
     "description": "genFiltersTooRestrictive"
   },
-  "genCheaper": "Mais econômico",
-  "@genCheaper": {
-    "description": "genCheaper"
-  },
   "genFixedTitle": "FIXOS · Sempre saem",
   "@genFixedTitle": {
     "description": "genFixedTitle"
@@ -1716,10 +1712,6 @@
   "@genHowManyNumbers": {
     "description": "genHowManyNumbers"
   },
-  "genPricier": "+ chance · + caro",
-  "@genPricier": {
-    "description": "genPricier"
-  },
   "genStrategyEyebrow": "ESTRATÉGIA",
   "@genStrategyEyebrow": {
     "description": "genStrategyEyebrow"
@@ -2272,5 +2264,29 @@
   "detailBalanceNote": "Mede o quanto o jogo se parece com os sorteios reais (soma, pares/ímpares, distribuição). Não muda a chance de ganhar: todas as combinações têm a mesma probabilidade.",
   "@detailBalanceNote": {
     "description": "detailBalanceNote"
+  },
+  "genCost": "{price} · {bets, plural, =1{1 aposta} other{{bets} apostas}}",
+  "@genCost": {
+    "description": "genCost",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "bets": {
+        "type": "int"
+      }
+    }
+  },
+  "genOdds": "Prêmio: 1 em {anyPrize}\n15 pontos: 1 em {fifteen}",
+  "@genOdds": {
+    "description": "genOdds",
+    "placeholders": {
+      "anyPrize": {
+        "type": "String"
+      },
+      "fifteen": {
+        "type": "String"
+      }
+    }
   }
 }

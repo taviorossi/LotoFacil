@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import '../exceptions/game_exception.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/strategy_labels.dart';
+import '../models/bet_odds.dart';
 import '../models/generation_strategy.dart';
 import '../providers/game_provider.dart';
 import '../services/haptic_service.dart';
+import '../services/money_format.dart';
 import '../theme/design_tokens.dart';
 import '../widgets/design/loto_widgets.dart';
 import 'reveal_screen.dart';
@@ -149,15 +152,10 @@ class _GeneratorScreenState extends State<GeneratorScreen> {
               ],
             ),
           ),
+          // Real cost and odds of the selected size (C(n,15) bets).
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(l10n.genCheaper, style: LotoTokens.sans(size: 11, color: s.textMuted)),
-                Text(l10n.genPricier, style: LotoTokens.sans(size: 11, color: s.textMuted)),
-              ],
-            ),
+            child: _CostAndOdds(numbers: games.quantity),
           ),
 
           // Strategy
@@ -323,6 +321,38 @@ class _GeneratorScreenState extends State<GeneratorScreen> {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _CostAndOdds extends StatelessWidget {
+  final int numbers;
+  const _CostAndOdds({required this.numbers});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final s = LotoSurface.of(context);
+    final count = NumberFormat.decimalPattern(Localizations.localeOf(context).toLanguageTag());
+    String oneIn(double x) => count.format(x < 100 ? double.parse(x.toStringAsFixed(1)) : x.round());
+    final style = LotoTokens.sans(size: 11, color: s.textMuted);
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(
+          child: Text(
+            l10n.genCost(formatBrl(BetOdds.cost(numbers)), BetOdds.bets(numbers)),
+            style: LotoTokens.sans(size: 11, weight: FontWeight.w700, color: s.textPrimary),
+          ),
+        ),
+        Flexible(
+          child: Text(
+            l10n.genOdds(oneIn(BetOdds.oneInAnyPrize(numbers)), oneIn(BetOdds.oneInFifteen(numbers))),
+            textAlign: TextAlign.right,
+            style: style,
+          ),
+        ),
+      ],
     );
   }
 }

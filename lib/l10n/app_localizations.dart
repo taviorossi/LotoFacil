@@ -1618,12 +1618,6 @@ abstract class AppLocalizations {
   /// **'Filtros muito restritivos: jogo gerado sem atender todos os critérios de balanceamento.'**
   String get genFiltersTooRestrictive;
 
-  /// genCheaper
-  ///
-  /// In pt, this message translates to:
-  /// **'Mais econômico'**
-  String get genCheaper;
-
   /// genFixedTitle
   ///
   /// In pt, this message translates to:
@@ -2368,12 +2362,6 @@ abstract class AppLocalizations {
   /// **'QUANTOS NÚMEROS'**
   String get genHowManyNumbers;
 
-  /// genPricier
-  ///
-  /// In pt, this message translates to:
-  /// **'+ chance · + caro'**
-  String get genPricier;
-
   /// genStrategyEyebrow
   ///
   /// In pt, this message translates to:
@@ -2979,6 +2967,18 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Mede o quanto o jogo se parece com os sorteios reais (soma, pares/ímpares, distribuição). Não muda a chance de ganhar: todas as combinações têm a mesma probabilidade.'**
   String get detailBalanceNote;
+
+  /// genCost
+  ///
+  /// In pt, this message translates to:
+  /// **'{price} · {bets, plural, =1{1 aposta} other{{bets} apostas}}'**
+  String genCost(String price, int bets);
+
+  /// genOdds
+  ///
+  /// In pt, this message translates to:
+  /// **'Prêmio: 1 em {anyPrize}\n15 pontos: 1 em {fifteen}'**
+  String genOdds(String anyPrize, String fifteen);
 }
 
 class _AppLocalizationsDelegate

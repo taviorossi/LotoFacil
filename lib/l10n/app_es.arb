@@ -597,10 +597,6 @@
   "@genFiltersTooRestrictive": {
     "description": "genFiltersTooRestrictive"
   },
-  "genCheaper": "Más económico",
-  "@genCheaper": {
-    "description": "genCheaper"
-  },
   "genFixedTitle": "FIJOS · Siempre salen",
   "@genFixedTitle": {
     "description": "genFixedTitle"
@@ -879,7 +875,6 @@
   "genEyebrow": "GENERADOR",
   "genTitle": "Nuevo juego",
   "genHowManyNumbers": "CUÁNTOS NÚMEROS",
-  "genPricier": "+ chance · + caro",
   "genStrategyEyebrow": "ESTRATEGIA",
   "genSpinEyebrow": "{count} NÚMEROS · {strategy}",
   "genFiltersEyebrow": "FILTROS",
@@ -980,5 +975,7 @@
   "strategyOther": "Otro",
   "homeTileAggressiveSub": "Números menos sorteados",
   "balanceBadge": "EQ{score}",
-  "detailBalanceNote": "Mide cuánto se parece el juego a los sorteos reales (suma, pares/impares, distribución). No cambia la probabilidad de ganar: todas las combinaciones son igual de probables."
+  "detailBalanceNote": "Mide cuánto se parece el juego a los sorteos reales (suma, pares/impares, distribución). No cambia la probabilidad de ganar: todas las combinaciones son igual de probables.",
+  "genCost": "{price} · {bets, plural, =1{1 apuesta} other{{bets} apuestas}}",
+  "genOdds": "Premio: 1 en {anyPrize}\n15 aciertos: 1 en {fifteen}"
 }

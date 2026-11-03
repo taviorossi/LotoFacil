@@ -597,10 +597,6 @@
   "@genFiltersTooRestrictive": {
     "description": "genFiltersTooRestrictive"
   },
-  "genCheaper": "Cheapest",
-  "@genCheaper": {
-    "description": "genCheaper"
-  },
   "genFixedTitle": "FIXED · Always drawn",
   "@genFixedTitle": {
     "description": "genFixedTitle"
@@ -879,7 +875,6 @@
   "genEyebrow": "GENERATOR",
   "genTitle": "New game",
   "genHowManyNumbers": "HOW MANY NUMBERS",
-  "genPricier": "+ odds · + cost",
   "genStrategyEyebrow": "STRATEGY",
   "genSpinEyebrow": "{count} NUMBERS · {strategy}",
   "genFiltersEyebrow": "FILTERS",
@@ -980,5 +975,7 @@
   "strategyOther": "Other",
   "homeTileAggressiveSub": "Least drawn numbers",
   "balanceBadge": "BAL{score}",
-  "detailBalanceNote": "Measures how much the game resembles real draws (sum, odd/even, spread). It doesn't change your odds: every combination is equally likely."
+  "detailBalanceNote": "Measures how much the game resembles real draws (sum, odd/even, spread). It doesn't change your odds: every combination is equally likely.",
+  "genCost": "{price} · {bets, plural, =1{1 bet} other{{bets} bets}}",
+  "genOdds": "Any prize: 1 in {anyPrize}\n15 points: 1 in {fifteen}"
 }

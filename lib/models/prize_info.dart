@@ -1,3 +1,4 @@
+import 'bet_odds.dart';
 import 'lottery_result.dart';
 
 class PrizeInfo {
@@ -54,7 +55,7 @@ class PrizeInfo {
   static Map<int, int> winningBets(int gameSize, int hits) {
     final bets = <int, int>{};
     for (var k = 15; k >= 11; k--) {
-      final count = _choose(hits, k) * _choose(gameSize - hits, 15 - k);
+      final count = BetOdds.choose(hits, k) * BetOdds.choose(gameSize - hits, 15 - k);
       if (count > 0) bets[k] = count;
     }
     return bets;
@@ -68,15 +69,6 @@ class PrizeInfo {
     var total = 0.0;
     bets.forEach((points, count) => total += count * (tierPrize(result, points) ?? 0));
     return total;
-  }
-
-  static int _choose(int n, int k) {
-    if (k < 0 || n < 0 || k > n) return 0;
-    var result = 1;
-    for (var i = 1; i <= k; i++) {
-      result = result * (n - k + i) ~/ i;
-    }
-    return result;
   }
 
   /// Prefer the real per-contest tier when supplied; fall back to typical.
