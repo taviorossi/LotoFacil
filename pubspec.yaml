@@ -33,17 +33,21 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^5.0.0
-  flutter_launcher_icons: ^0.13.1
+  flutter_launcher_icons: ^0.14.4
 
 flutter:
   uses-material-design: true
   generate: true
-  # assets/icon/icon.png is read by flutter_launcher_icons from disk; it's
-  # not bundled because the app never loads it at runtime.
+  # assets/icon/*.png are read by flutter_launcher_icons from disk; they're
+  # not bundled because the app never loads them at runtime.
 
 flutter_launcher_icons:
   android: true
   ios: false
   image_path: "assets/icon/icon.png"
-  adaptive_icon_background: "#00A859"
-  adaptive_icon_foreground: "assets/icon/icon.png"
+  adaptive_icon_background: "assets/icon/icon_background.png"
+  adaptive_icon_foreground: "assets/icon/icon_foreground.png"
+  adaptive_icon_monochrome: "assets/icon/icon_monochrome.png"
+  # The layers are drawn for the full 108dp canvas (art inside the 72dp
+  # visible area), so no extra inset.
+  adaptive_icon_foreground_inset: 0
