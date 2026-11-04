@@ -34,7 +34,9 @@ class MoreTab extends StatelessWidget {
         final best = games.bestScore;
 
         return ListView(
-          padding: const EdgeInsets.only(top: 8, bottom: 140),
+          // Ends above the dock: with extendBody the bottom padding is the dock's
+          // real height (system navigation bar included).
+          padding: EdgeInsets.only(top: 8, bottom: MediaQuery.paddingOf(context).bottom + 24),
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 8, 16, 12),

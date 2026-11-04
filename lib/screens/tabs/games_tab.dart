@@ -278,7 +278,9 @@ class _GamesTabState extends State<GamesTab> {
 
         // Built lazily: a wheel can add hundreds of games.
         return ListView.builder(
-          padding: const EdgeInsets.only(top: 8, bottom: 140),
+          // Ends above the dock: with extendBody the bottom padding is the dock's
+          // real height (system navigation bar included).
+          padding: EdgeInsets.only(top: 8, bottom: MediaQuery.paddingOf(context).bottom + 24),
           itemCount: header.length + filtered.length,
           itemBuilder: (context, i) {
             if (i < header.length) return header[i];

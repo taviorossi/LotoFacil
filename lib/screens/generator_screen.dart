@@ -143,7 +143,7 @@ class _GeneratorScreenState extends State<GeneratorScreen> {
       backgroundColor: s.pageBg,
       appBar: _topBar(context, l10n.genEyebrow, l10n.genTitle),
       body: ListView(
-        padding: const EdgeInsets.only(bottom: 32),
+        padding: EdgeInsets.only(bottom: 32 + MediaQuery.paddingOf(context).bottom),
         children: [
           // Quantity chips
           Padding(

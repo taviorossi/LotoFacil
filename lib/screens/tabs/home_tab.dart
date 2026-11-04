@@ -57,7 +57,9 @@ class _HomeTabState extends State<HomeTab> {
           onRefresh: stats.refresh,
           child: ListView(
             physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.only(top: 8, bottom: 140),
+            // Ends above the dock: with extendBody the bottom padding is the dock's
+            // real height (system navigation bar included).
+            padding: EdgeInsets.only(top: 8, bottom: MediaQuery.paddingOf(context).bottom + 24),
             children: [
               _Header(pendingChecks: pendingChecks),
               const SizedBox(height: 12),

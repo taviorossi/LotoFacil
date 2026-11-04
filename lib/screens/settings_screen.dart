@@ -51,7 +51,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         title: Text(l10n.settings),
       ),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: EdgeInsets.fromLTRB(16, 16, 16, 16 + MediaQuery.paddingOf(context).bottom),
         children: [
           _buildSectionHeader(context, l10n.general),
           const SizedBox(height: 8),

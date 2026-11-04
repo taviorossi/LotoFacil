@@ -55,7 +55,7 @@ class _ContestSelectorScreenState extends State<ContestSelectorScreen> {
               : ErrorDisplay(
                   message: l10n.couldNotLoadContests, onRetry: stats.refresh)
           : ListView.builder(
-              padding: const EdgeInsets.all(16),
+              padding: EdgeInsets.fromLTRB(16, 16, 16, 16 + MediaQuery.paddingOf(context).bottom),
               itemCount: contests.length,
               itemBuilder: (context, index) {
                 final contest = contests[index];

@@ -67,7 +67,9 @@ class _StatisticsTabState extends State<StatisticsTab> {
 
         final l10n = AppLocalizations.of(context);
         return ListView(
-          padding: const EdgeInsets.only(top: 8, bottom: 140),
+          // Ends above the dock: with extendBody the bottom padding is the dock's
+          // real height (system navigation bar included).
+          padding: EdgeInsets.only(top: 8, bottom: MediaQuery.paddingOf(context).bottom + 24),
           children: [
             LotoTopBar(
               eyebrow: l10n.statsAnalysisEyebrow,
