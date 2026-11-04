@@ -1,140 +1,62 @@
 # LotoGenius
 
-A smart Flutter application for the Brazilian Lotofácil lottery. Features a local Machine Learning engine with real-time visualization, statistical analysis (hot/cold numbers), and advanced pattern filtering.
+An Android app, built with Flutter, for generating, organizing and checking games for the Brazilian Lotofácil lottery (pick 15–20 of 25 numbers). The interface is available in Portuguese, English and Spanish.
 
-## Description
-
-**LotoGenius** is an intelligent application for generating Lotofácil lottery games based on advanced statistics and multiple generation strategies. The app uses machine learning, genetic algorithms, Monte Carlo simulation, and pattern analysis to help users create more strategic game combinations.
+Every Lotofácil draw is independent and all combinations are equally likely. In a backtest on 400 real draws, every generation strategy performed the same as random picks. The app helps you organize your bets and keep track of them; it does not predict results.
 
 ## Features
 
-### Core Features
-- **Game Generation**: Select quantity of numbers (15-20) and generate single or multiple games
-- **Multiple Generation Strategies**: Various algorithms including genetic algorithm, Monte Carlo simulation, wheel generator, and pattern-based generation
-- **Statistics Analysis**: 
-  - Hot and cold number tracking
-  - Trend analysis
-  - Position analysis
-  - Coverage analysis
-  - Diversity analysis
-  - Gap analysis
+- **Game generator**: 15–20 numbers per game, generated one at a time or in batches. Filters cover fixed and excluded numbers, low/high numbers and decades. An optional balance check rejects games whose odd/even split, sum, primes, Fibonacci numbers, consecutive runs or repeats from the last draw fall outside what is typical of ~2000 real draws. The generator shows the exact cost and odds for each ticket size.
+- **Strategies**: Conservative (hot numbers), Smart (mix of hot and cold), Aggressive (cold numbers) and Coverage (diversity across your saved games). They organize picks; they don't improve the odds.
+- **Guaranteed wheels** (desdobramentos): pick 16–20 numbers and a guarantee. The app builds the smallest set of games it can find that guarantees that score when all 15 drawn numbers are among yours, and shows how likely that condition is.
+- **Results and prize checking**: results come from CAIXA's public API. You can check saved games against any contest, including the prizes for 16–20-number bets, and compare a game across contests.
+- **Statistics**: hot/cold numbers, a frequency heat map, trends and distributions (odd/even, sum, decades) over a selectable range of draws. These are descriptive only.
+- **Receipt import**: scan a CAIXA receipt. The QR code gives the contest, and on-device text recognition reads the numbers, which you confirm on editable grids.
+- **Spending control**: mark games as played to track what you bet and won each month against an optional monthly limit.
+- **Pool (bolão) calculator**: split the cost and prizes of selected games among participants.
+- **Export/import**: JSON, CSV, PDF and QR code.
+- **Draw reminders**: local notifications for upcoming draws (held Monday–Saturday at about 20:00 BRT).
+- Light and dark themes.
 
-### Advanced Intelligence
-- **Machine Learning Predictor**: Local ML engine for number prediction
-- **Pattern Recognition**: Advanced pattern analysis and filtering
-- **Game Quality Analyzer**: Quality scoring for generated games
-- **Prize Calculator**: Calculate potential prizes for your games
-- **Smart Filters**:
-  - Fixed numbers (Teimosinha/Anchor numbers)
-  - Excluded numbers
-  - Pattern-based filtering
+## Getting started
 
-### User Experience
-- **Game Persistence**: Automatically save and load generated games
-- **Export/Import**: Share games via PDF, text, or QR codes
-- **Result Checking**: Compare games against lottery results
-- **Real-time Visualization**: Charts and graphs for statistical data
-- **Dark/Light Theme**: Support for both themes with theme persistence
-- **Haptic Feedback**: Vibration feedback for better interaction
-- **Modern UI**: Intuitive and beautiful interface with animations
+Requirements: Flutter SDK (Dart >=3.0.0 <4.0.0) and an Android device or emulator. The app is Android-only; there is no iOS project.
 
-### Statistics & Analytics
-- Historical data analysis
-- Number frequency tracking
-- Contest selector to view specific draw results
-- Visual statistics display with charts
-
-## Getting Started
-
-### Prerequisites
-- Flutter SDK (>=3.0.0)
-- Dart SDK
-- Android Studio / Xcode (for mobile development)
-
-### Installation
-
-1. Clone the repository:
-```bash
-git clone <repository-url>
-cd LotoFacil
-```
-
-2. Install dependencies:
 ```bash
 flutter pub get
-```
-
-3. Run the application:
-```bash
 flutter run
 ```
 
-## Project Structure
+## Development
+
+```bash
+flutter analyze                    # static analysis
+flutter test                       # run all tests
+flutter build apk --release        # release APK
+flutter gen-l10n                   # regenerate localizations after editing lib/l10n/*.arb
+dart run flutter_launcher_icons    # regenerate launcher icons from assets/icon/
+dart run tool/calibrate_balance.dart [count]   # recompute balance thresholds from CAIXA history
+```
+
+## Project structure
 
 ```
 lib/
-├── exceptions/          # Custom exception classes
-├── models/              # Data models (Game, LotteryResult, PrizeInfo, etc.)
-├── providers/           # State management (GameProvider, StatisticsProvider, ThemeProvider)
-├── screens/             # Application screens
-│   └── tabs/           # Tab screens (Games, Home, Statistics, More)
-├── services/            # Business logic services
-│   ├── coverage_analyzer.dart
-│   ├── diversity_analyzer.dart
-│   ├── export_service.dart
-│   ├── game_quality_analyzer.dart
-│   ├── genetic_algorithm.dart
-│   ├── lottery_api_service.dart
-│   ├── lotofacil_service.dart
-│   ├── ml_predictor.dart
-│   ├── monte_carlo.dart
-│   ├── pattern_analyzer.dart
-│   └── statistics_service.dart
-├── theme/               # App theme configuration
-├── widgets/             # Reusable UI components
-│   └── animations/     # Animation widgets
-└── main.dart            # Application entry point
+├── exceptions/   # API and game exceptions
+├── l10n/         # ARB files (pt template, en, es) and generated AppLocalizations
+├── models/       # Game, LotteryResult, BalanceCriteria, BetOdds, PrizeInfo, Pool, Spending…
+├── providers/    # ChangeNotifier state: games, statistics, spending, notifications, theme, locale
+├── screens/      # Screens; tabs/ holds the bottom-navigation tabs
+├── services/     # Generation, wheels, statistics, CAIXA API + cache, receipt parsing, export…
+├── theme/        # Theme and design tokens (light/dark)
+├── widgets/      # Shared widgets; design/ holds the design-system components
+└── main.dart
+tool/             # Scripts that calibrate the balance thresholds from historical draws
+test/             # Unit tests for models, providers and services
 ```
 
-## How to Use
-
-1. **Generate a Game**:
-   - Select the number of numbers (15-20) using the slider
-   - Choose a generation strategy
-   - Click "Gerar Jogo" to create a single game
-   - Or click "Múltiplos" to generate 5, 10, or 15 games at once
-
-2. **Apply Filters**:
-   - Set fixed numbers that should always appear
-   - Exclude specific numbers
-   - Apply pattern-based filters
-
-3. **View Statistics**:
-   - Access the Statistics tab to see hot/cold numbers
-   - View trend analysis and patterns
-   - Check historical data
-
-4. **Export Games**:
-   - Use the export feature to save games as PDF or text
-   - Generate QR codes for easy sharing
-   - Import previously saved games
-
-## Dependencies
-
-- `provider` - State management
-- `shared_preferences` - Local storage
-- `share_plus` - Share functionality
-- `http` - API calls
-- `pdf` - PDF generation
-- `qr_flutter` - QR code generation
-- `fl_chart` - Charts and graphs
-- `connectivity_plus` - Network status
-- `flutter_local_notifications` - Local notifications
+See `CLAUDE.md` for architecture notes.
 
 ## License
 
 This project is not published (`publish_to: 'none'`).
-
-## Version
-
-1.0.0+1
